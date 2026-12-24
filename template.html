@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>kickillion.io · The Daily Kick Off</title><style>/*STYLE*/</style></head>
+<body>
+<canvas id="world"></canvas>
+<main id="stage" class="opening">
+<h1 id="brand" aria-label="kickillion.io"><!--LOGO--></h1>
+<section id="home">
+<nav><button id="sound" aria-label="Mute sounds">SFX</button><button id="stats" aria-label="Personal stats"><svg viewBox="0 0 24 24"><path d="M3 21V11h4v10zm7 0V3h4v18zm7 0V7h4v14z"/></svg></button><button id="help" aria-label="How to play">?</button></nav>
+<header><h2>The Daily Kick Off</h2></header>
+<footer><p>Seven kicks. How far can you take it?</p><button id="play">PLAY</button><small>SEVEN-KICK PRACTICE</small></footer>
+</section>
+<section id="quiz" hidden>
+<div id="prompt">
+<div class="panel"><div id="question"></div><small id="scope"></small></div>
+<div class="chips"><span id="time">3</span><div id="track"><div id="fill"></div></div><span id="round">1/7</span><button id="mute" aria-label="Mute sounds">SFX</button></div><div id="score">0 pts</div></div>
+<div id="count"></div>
+<form id="guess"><div id="notice" role="status"></div><input id="answer" placeholder="Player name" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Player name" maxlength="42" enterkeyhint="go"><button id="kick" aria-label="Kick">&gt;</button></form>
+</section>
+<section id="result" hidden><div id="confetti"></div><div id="reward" role="status"><small id="name"></small><strong id="award"></strong><small id="points"></small><span id="gain"></span></div>
+<footer id="actions" hidden><button id="again">Click to continue</button><button class="link" id="ticket" hidden>Match ticket</button><button class="link" id="list" hidden>All answers</button><button class="link" id="back">Home</button></footer></section>
+<dialog id="modal"><div class="modalTop"><!--LOGO--><button id="close" aria-label="Close">×</button></div><article id="details"></article><div id="sharing" hidden><button id="share">Share card</button><button class="link" id="download" disabled>Save PNG</button> <button class="link" id="textShare">Share text</button><textarea id="copy" aria-label="Copy result" hidden readonly></textarea><p id="feedback" role="status"></p></div></dialog>
+</main><script>/*SCRIPT*/</script><!-- LICENSES --></body></html>
