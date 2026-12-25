@@ -3,16 +3,18 @@ export const tiers=cards[0].groups.map((names,i)=>({names,title:['Grasscutter','
 export const sheet=i=>cards[i].groups.map((names,l)=>({...tiers[l],names}))
 function clean(s){return s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/ß/g,'ss').replace(/ø/g,'o').replace(/ł/g,'l').replace(/đ/g,'d').replace(/&/g,' and ').replace(/[’.'‐‑‒–—-]/g,' ').replace(/\s+/g,' ').trim()}
 const aliases={
+ 'Harry Maguire':'Slabhead','Jude Bellingham':'Jude','Jordan Henderson':'Hendo','Marcus Rashford':'Rashy','Bukayo Saka':'Starboy','James Maddison':'Madders','Raheem Sterling':'Raz','Kylian Mbappé':'Kiki|Mbappe','Kevin De Bruyne':'KDB|De Bruyne','Virgil van Dijk':'VVD','Erling Haaland':'Haaland|Haland','Burnley':'Clarets|The Clarets','Brentford':'Bees|The Bees','Everton':'Toffees|The Toffees','Fulham':'Cottagers',
+
  "Sergio Agüero":"Kun Aguero|Kun",
  "Son Heung-min":"Son|Heung Min Son",
  "Andy Cole":"Andrew Cole",
  "Jimmy Floyd Hasselbaink":"JFH",
  "Inter Miami":"Inter|Inter Miami CF",
- "Lionel Messi":"Leo Messi|LM10",
+ "Lionel Messi":"Leo|La Pulga|Pulga|Leo Messi|LM10",
  "Lisandro Martínez":"Licha|Licha Martinez",
- "Lautaro Martínez":"Lautaro",
+ "Lautaro Martínez":"Lautaro|El Toro",
  "Cristian Romero":"Cuti Romero|Cuti",
- "Julián Álvarez":"Julian Alvarez|La Araña",
+ "Julián Álvarez":"Julian Alvarez|Araña|La Araña",
  "Emiliano Martínez":"Dibu|Dibu Martinez|Emi Martinez|Damian Emiliano Martinez",
  "Cristiano Ronaldo":"CR7|Cristiano|Cristiano Ronaldo dos Santos Aveiro",
  "Zinedine Zidane":"Zizou|Zinedine Yazid Zidane",
@@ -42,15 +44,15 @@ const aliases={
  "Denmark":"DEN|Danmark",
  "Scotland":"SCO",
  "Azerbaijan":"AZE|Azərbaycan|Azerbaidjan",
- "Arsenal":"Arsenal FC",
+ "Arsenal":"Arsenal FC|Gunners|The Gunners",
  "Liverpool":"LFC",
  "Chelsea":"CFC",
  "Tottenham Hotspur":"Spurs|Tottenham|Tottenham Hotspurs|THFC",
- "West Ham United":"West Ham|WHUFC|West Ham Utd",
+ "West Ham United":"Hammers|West Ham|WHUFC|West Ham Utd",
  "Newcastle United":"Newcastle|Newcastle Utd|NUFC",
  "Aston Villa":"Villa|AVFC",
  "Brighton & Hove Albion":"Brighton|Brighton and Hove Albion|BHAFC",
- "Nottingham Forest":"Forest|Nottm Forest|Notts Forest|NFFC",
+ "Nottingham Forest":"Nottingham|Forest|Nottm Forest|Notts Forest|NFFC",
  "Wolverhampton Wanderers":"Wolves|Wolverhampton",
  "Sevilla":"Seville",
  "Napoli":"SSC Napoli",
@@ -65,7 +67,7 @@ const aliases={
  "Dele Alli":"Dele",
  "Ruben Loftus-Cheek":"RLC",
  "Luton Town":"Luton",
- "Sheffield United":"Sheffield Utd|Sheff Utd|Sheff United",
+ "Sheffield United":"Sheffield|Sheff|Blades|The Blades|SUFC|Sheffield Utd|Sheff Utd|Sheff United",
  "Bournemouth":"AFC Bournemouth",
  "Crystal Palace":"Palace",
  "Alejandro Gómez":"Papu Gomez|Papu",
@@ -77,10 +79,10 @@ const aliases={
  "Alexis Mac Allister":"Mac Allister|Macallister",
  "N’Golo Kanté":"Ngolo Kante",
  "Steven Nzonzi":"Steven N'Zonzi|N Zonzi|Nzonzi",
- "Kylian Mbappé":"Mbappe",
+
  "West Germany":"FRG|Federal Republic of Germany|Westdeutschland|BRD|W Germany",
  "Yugoslavia":"SFR Yugoslavia|Jugoslavija|YUG",
- "Ronaldo Nazário":"R9|Ronaldo Fenomeno|Brazilian Ronaldo|Ronaldo Luis Nazario de Lima|Ronaldo Nazario de Lima|Ronaldo R9|O Fenomeno",
+ "Ronaldo Nazário":"Fenomeno|R9|Ronaldo Fenomeno|Brazilian Ronaldo|Ronaldo Luis Nazario de Lima|Ronaldo Nazario de Lima|Ronaldo R9|O Fenomeno",
  "Rodri":"Rodrigo Hernandez|Rodrigo Hernandez Cascante|Rodri Hernandez",
  "Lothar Matthäus":"Matthaeus|Lothar Matthaeus",
  "Hristo Stoichkov":"Stoitchkov",
@@ -100,7 +102,7 @@ const aliases={
  "Júnior":"Junior|Jenilson Angelo de Souza|Jenilson Angelo de Sousa",
  "Belletti":"Juliano Belletti",
  "Rogério Ceni":"Ceni",
- "Manchester United":"Man United|Man Utd|Manchester Utd|Man U|MUFC|ManUtd",
+ "Manchester United":"Red Devils|Man United|Man Utd|Manchester Utd|Man U|MUFC|ManUtd",
  "Manchester City":"Man City|MCFC",
  "Paris Saint-Germain":"PSG|Paris Saint Germain|Paris|Paris SG|Paris St Germain",
  "Real Madrid":"Real Madrid CF",
@@ -109,7 +111,7 @@ const aliases={
  "Marseille":"Olympique de Marseille|OM",
  "Borussia Dortmund":"BVB|Dortmund",
  "Bayern Munich":"Bayern|Bayern München|FC Bayern München|Bayern Munchen|FC Bayern Munich|FC Bayern",
- "Red Star Belgrade":"Crvena Zvezda|Red Star|Crvena Zvezda Beograd|FK Crvena Zvezda|Red Star Belgrad|Црвена звезда",
+ "Red Star Belgrade":"Belgrade|Belgrad|Beograd|Zvezda|Crvena Zvezda|Red Star|Crvena Zvezda Beograd|FK Belgrade|Belgrad|Beograd|Zvezda|Crvena Zvezda|Red Star Belgrad|Црвена звезда",
  "Steaua București":"Steaua|Steaua Bucharest",
  "PSV Eindhoven":"PSV",
  "Juventus":"Juve",
@@ -143,7 +145,15 @@ const keys=new Map()
 for(const [level,tier] of sheet(q).entries())for(const name of tier.names){
  const words=name.split(' ')
  const options=[name,...(aliases[name]||'').split('|'),...(card.aliases?.[name]||[])]
+ if(card.kind==='Club'){
+  for(const word of words)if(word.length>=4&&!/^(united|city|town|real|club|star|sporting|wanderers|athletic|albion|racing|olympic|athletico|atletico|atlético|borussia|union|boys|young|bull|dynamo|hotspur)$/i.test(word))options.push(word)
+ }
  if(card.kind==='Player'){
+  if(words.length>1){
+   const surname=words.at(-1)
+   options.push(words.length>2?words.slice(1).join(' '):'',surname+' '+words.slice(0,-1).join(' '),words[0][0]+' '+surname)
+   if(surname.includes('-')&&surname!=='Heung-min')options.push(...surname.split('-').filter(w=>w.length>=4))
+  }
   if(!['Heung-min','Júnior','Allister','Paul','María'].includes(words.at(-1)))options.push(words.at(-1))
   if(words.includes('van'))options.push(words.slice(1).join(' '))
   if(name.startsWith('Son '))options.push('Son')
@@ -188,15 +198,17 @@ export function lookup(raw,q=0){
   const bare=s.replace(/^f ?c /,'').replace(/ f ?c$/,'')
   if(keys.has(bare))return keys.get(bare)
  }
- if(s.length<4||s.length>36||/[^a-z ]/.test(s)||['kane harry','sane','haaland jr','kone','bale','cole palmer','keane','michael keane','manea','joe cole','andy carroll','rooney','danny ings','saha','kaka','saka','dier','messi','hazard','kane and son'].includes(s))return null
+ if(s.length<3||s.length>48||/[^a-z0-9 ]/.test(s)||['sane','haaland jr', 'kone','bale','cole palmer','keane','michael keane','manea','joe cole','andy carroll','rooney','danny ings','saha','kaka','saka','dier','messi','hazard','kane and son'].includes(s))return null
  const best=new Map()
  for(const [key,value] of keys){
- if(value.message||key.length<4||key==='cole'||key==='ronaldo')continue
+ if(value.message||key.length<3||key==='cole'||key==='ronaldo')continue
+ if(Math.abs(s.length-key.length)>4)continue
+ if(s.length===3&&(key.length!==4||s[0]!==key[0]))continue
  const dist=distance(s,key)
  if(dist<(best.get(value.name)?.dist??Infinity))best.set(value.name,{value,dist})
  }
  const [a,b]=[...best.values()].sort((a,b)=>a.dist-b.dist)
- if(!a||a.dist>Math.min(3,Math.floor(s.length/4),s.length<=12?2:3))return null
+ if(!a||a.dist>(s.length<6?1:s.length<10?2:s.length<15?3:4))return null
  if(a.dist===b?.dist)return {message:'Please add more of the name.'}
  return {...a.value,confirm:true}
 }

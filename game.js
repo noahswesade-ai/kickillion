@@ -43,7 +43,7 @@ let saved={entries:[],until:0}
 function readSave(){
  try{
   const data=JSON.parse(localStorage.getItem(key))
-  if(data&&Array.isArray(data.entries)&&data.entries.length<=7&&data.entries.every((e,i)=>e===null||cards[i].groups[e.level]?.includes(e.name)))saved=data
+  if(data&&Array.isArray(data.entries)&&data.entries.length<=7&&data.entries.every((e,i)=>e===null||Number.isInteger(e.level)&&tiers[e.level]&&cards[i].groups.flat().includes(e.name)))saved=data
  }catch{}
 }
 function persist(until=0,accepted=false){

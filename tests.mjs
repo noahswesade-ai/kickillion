@@ -278,3 +278,13 @@ test('email registration, invalid codes, verification and local logout',async()=
  nodes.otp.value='123456';await send();assert.equal(nodes.account.textContent,'Account')
  await send();assert.equal(scope,'local');assert.equal(nodes.account.textContent,'Sign in')
 })
+test('short forms, nicknames and corrections',()=>{
+ for(const [q,term,name] of [[1,'Sheffield','Sheffield United'],[1,'Blades','Sheffield United'],[5,'Belgrade','Red Star Belgrade'],[2,'Pulga','Lionel Messi'],[0,'Hendo','Jordan Henderson'],[0,'Arnold','Trent Alexander-Arnold'],[0,'Kane Harry','Harry Kane']]){
+  assert.equal(lookup(term,q)?.name,name,term);assert.ok(!lookup(term,q).confirm)
+ }
+ for(const [q,term] of [[1,'sheffild'],[5,'belgrdae'],[0,'belinghm']])assert.equal(lookup(term,q)?.confirm,true,term)
+ assert.ok(lookup('manchester',1).message)
+ assert.equal(lookup('austria',3).points,45)
+ assert.equal(lookup('sheffield',1).points,45)
+ assert.equal(lookup('burnley',1).points,100)
+})
