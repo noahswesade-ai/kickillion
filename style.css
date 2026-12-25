@@ -188,3 +188,6 @@ h3{font-size:17px;line-height:1.5}#close{font-size:16px;padding:3px}
 @media(max-width:370px){.review .filters button{padding:4px;font-size:8px}}
 #question,.review h3{text-wrap:balance}
 .year{color:#ab1426;font-size:1em;white-space:nowrap}
+#again[hidden]{display:none}
+#play.saved{font-size:clamp(14px,4vw,20px)}
+#details .recap{font:700 14px Body;display:flex;justify-content:space-between;gap:8px;padding:5px;border-bottom:1px solid #fff3;text-align:left;width:100%}

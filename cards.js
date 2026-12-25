@@ -1,7 +1,7 @@
 function card(kind,label,prompt,note,...rows){
  return {kind,label,prompt,note,groups:rows.map(row=>row.split('|'))}
 }
-export const cards=[
+export const cards=globalThis.kickSheet?.cards??[
 card('Player','Three Lions','Who made England’s 2018 or 2022 World Cup squad?','Men’s final squads · Unused subs count',
 'Harry Kane|Jude Bellingham|Bukayo Saka|Phil Foden|Harry Maguire|Jordan Pickford|Marcus Rashford|Kyle Walker|Raheem Sterling|John Stones|Trent Alexander-Arnold|Jack Grealish|Jordan Henderson|Kieran Trippier|Luke Shaw|Declan Rice',
 'Dele Alli|Eric Dier|Jamie Vardy|Jesse Lingard|Mason Mount|James Maddison|Nick Pope|Aaron Ramsdale|Ben White|Callum Wilson',
@@ -30,7 +30,7 @@ card('Player','Golden ball','Who won the men’s Ballon d’Or from 1990 to 2024
 'Lionel Messi|Cristiano Ronaldo|Luka Modrić|Rodri|Karim Benzema|Ronaldinho|Kaká|Ronaldo Nazário|Zinedine Zidane|Rivaldo',
 'Luís Figo|Fabio Cannavaro|Andriy Shevchenko|Michael Owen|George Weah',
 'Pavel Nedvěd|Roberto Baggio|Marco van Basten',
-'Jean-Pierre Papin|Lothar Matthäus',
+'Jean-Pierre Papin|Lothar Matthäus|Matthias Sammer',
 'Hristo Stoichkov'),
 card('Club','European nights','Name a club in the 2023/24 Champions League group stage.','Men’s competition · Qualifying rounds excluded',
 'Real Madrid|Manchester City|Barcelona|Arsenal|Bayern Munich|Manchester United|Paris Saint-Germain|Borussia Dortmund|Inter Milan|AC Milan|Atlético Madrid|Napoli|Newcastle United|Porto',

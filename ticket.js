@@ -1,10 +1,11 @@
+import {number} from './daily.js'
 import {tiers} from './answers.js'
 import {football,logo} from './brand.js'
 import {colors} from './review.js'
 const symbols=['🟩','🟦','🟪','🟧','🟨']
 const total=run=>run.reduce((n,i)=>n+(tiers[i]?.points||0),0)
 export function shareText(run){
- return ['kickillion.io · The Daily Kick Off','Day 002 · '+total(run)+'/700 pts',run.map(i=>symbols[i]||'⬛').join(''),run.map(i=>tiers[i]?.points||0).join(' · ')+' pts','Can you beat my seven kicks?'].join('\n')
+ return ['kickillion.io · The Daily Kick Off', 'Day '+number+' · '+total(run)+'/700 pts',run.map(i=>symbols[i]||'⬛').join(''),run.map(i=>tiers[i]?.points||0).join(' · ')+' pts','Can you beat my seven kicks?'].join('\n')
 }
 // Frequencies indexed by whole score. Tied scores share the same top fraction.
 // The shipped demo is a fixed synthetic distribution, never a global result.
@@ -61,7 +62,7 @@ export function pitchCard(run){
  <path fill="#062c23" opacity=".88" d="M20 349H340V378H20Z"/>
  <path stroke="#fffcdd" stroke-dasharray="3 4" d="M25 344H335"/>
  ${kicks}
- <path d="M98 398H262V420H98Z" fill="#052f20"/>${label('DAY 002',180,403,1.55)}
+ <path d="M98 398H262V420H98Z" fill="#052f20"/>${label('DAY '+number,180,403,1.55)}
  </svg>`
 }
 export function ticket(run){

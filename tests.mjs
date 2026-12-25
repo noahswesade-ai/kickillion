@@ -29,7 +29,8 @@ test('round controller, retries, expiry and replay with simulated clock and rend
  const template=fs.readFileSync('template.html','utf8')
  const nodes=Object.fromEntries([...template.matchAll(/id="(\w+)"/g)].map(([,id])=>[id,{style:{},classList:{toggle(){}},blur(){},focus(){},select(){},reset(){}}]))
  let now=0,tick,renders=0
- const env={document:{getElementById:id=>nodes[id],createElement:()=>({getContext:()=>({fillRect(){},fillText(){}})})},
+ const storage=new Map()
+ const env={localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},document:{getElementById:id=>nodes[id],createElement:()=>({getContext:()=>({fillRect(){},fillText(){}})})},
   window:{addEventListener(){}},matchMedia:()=>({matches:false}),performance:{now:()=>now},innerHeight:844,innerWidth:390,visualViewport:null,devicePixelRatio:2,console,requestAnimationFrame:cb=>tick=cb,
   FakeRenderer:class{domElement={width:390,height:844};setRenderTarget(){} setPixelRatio(){} setSize(){}render(scene,camera){camera.updateMatrixWorld();scene.updateMatrixWorld();renders++;assert.ok(camera.matrixWorld.elements.every(Number.isFinite))}}}
  const bundle=await build({entryPoints:['game.js'],bundle:true,write:false,plugins:[{name:'noGPU',setup(b){b.onLoad({filter:/pitch\.js$/},()=>({contents:fs.readFileSync('pitch.js','utf8').replace('new T.WebGLRenderer','new FakeRenderer')}))}}]})
@@ -38,7 +39,7 @@ test('round controller, retries, expiry and replay with simulated clock and rend
  function submit(name){nodes.answer.value=name;nodes.guess.onsubmit({preventDefault(){}})}
  advance(80)
  for(const name of ['Kane','Vardy','Jones','Delph','Butland',null]){
-  nodes.play.onclick();advance(1201);advance(2999);assert.ok(nodes.answer.disabled)
+  storage.clear();runInNewContext(bundle.outputFiles[0].text,env);nodes.play.onclick();advance(1201);advance(2999);assert.ok(nodes.answer.disabled)
   advance(1);assert.equal(nodes.time.textContent,'25s')
   submit('kanes');assert.equal(nodes.answer.value,'Harry Kane');assert.match(nodes.notice.textContent,/Did you mean/)
   nodes.answer.oninput()
@@ -55,7 +56,7 @@ test('round controller, retries, expiry and replay with simulated clock and rend
   assert.equal(nodes.result.hidden,false)
  }
  assert.ok(renders>300)
- nodes.play.onclick();advance(1201)
+ storage.clear();runInNewContext(bundle.outputFiles[0].text,env);nodes.play.onclick();advance(1201)
  for(let i=0;i<7;i++){
   assert.equal(nodes.list.hidden,true)
   assert.equal(nodes.question.innerHTML.replace(/<[^>]+>/g,''),cards[i].prompt)
@@ -85,8 +86,16 @@ test('round controller, retries, expiry and replay with simulated clock and rend
  assert.match(nodes.details.innerHTML,/Brentford/)
  tap({pitch:''})
  assert.match(nodes.details.innerHTML,/data-kick="6"/)
- nodes.again.onclick();assert.equal(nodes.score.textContent,'0 pts')
- assert.equal(nodes.list.hidden,true)
+ assert.equal(nodes.again.hidden,true)
+ nodes.again.onclick();assert.equal(nodes.list.hidden,false)
+ runInNewContext(bundle.outputFiles[0].text,env)
+ assert.match(nodes.play.textContent,/RESULTS · 700/)
+ nodes.play.onclick();assert.match(nodes.details.innerHTML,/Jack Butland/)
+ assert.equal(nodes.again.hidden,true)
+ storage.set('kickillion:daily:2026-12-25',JSON.stringify({entries:[null],until:1}))
+ runInNewContext(bundle.outputFiles[0].text,env);nodes.play.onclick()
+ assert.match(nodes.points.textContent,/Total 0/)
+ assert.equal(JSON.parse(storage.get('kickillion:daily:2026-12-25')).entries.length,2)
 })
 test('distance, height, zoom and reduced-motion effects',()=>{
  let previous=0
@@ -110,7 +119,7 @@ test('all seven prompts and increasing suspense',()=>{
  cards.forEach((card,q)=>card.groups.forEach((group,i)=>group.forEach(name=>{
   entries++;assert.equal(lookup(name,q)?.level,i,name)
  })))
- assert.equal(entries,226)
+ assert.equal(entries,227)
  for(let i=1;i<5;i++)assert.ok(runTimes[i]>runTimes[i-1])
  assert.ok(flightTimes[4]>3.4)
  assert.ok(!shot(4,5).landed)
@@ -199,7 +208,7 @@ test('dates appear in the main question during play and review',()=>{
  })
 })
 test('Day 2 squads, ambiguous names and no stale aliases',()=>{
- assert.deepEqual(cards.map(c=>new Set(c.groups.flat()).size),[37,20,72,21,21,32,23])
+ assert.deepEqual(cards.map(c=>new Set(c.groups.flat()).size),[37,20,72,21,22,32,23])
  assert.equal(lookup('CR7',0),null)
  assert.equal(lookup('R9',4).name,'Ronaldo Nazário')
  assert.ok(lookup('Ronaldo',4).message)
@@ -207,4 +216,36 @@ test('Day 2 squads, ambiguous names and no stale aliases',()=>{
  assert.equal(lookup('Mac Allister',2).name,'Alexis Mac Allister')
  assert.equal(lookup('Dibu',2).name,'Emiliano Martínez')
  assert.equal(lookup('Almada',2).name,'Thiago Almada')
+})
+import {vienna,valid} from './daily.js'
+test('Vienna midnight and staged sheet validation',()=>{
+ assert.equal(vienna(new Date('2026-12-25T22:59:59Z')),'2026-12-25')
+ assert.equal(vienna(new Date('2026-12-25T23:00:00Z')),'2026-12-26')
+ assert.equal(vienna(new Date('2027-07-14T22:00:00Z')),'2027-07-15')
+ const sheet=JSON.parse(fs.readFileSync('docs/2026-12-26.json'))
+ assert.ok(valid(sheet,sheet.date))
+ assert.ok(!valid(sheet,'2026-12-25'))
+ sheet.cards[0].groups[0].pop()
+ assert.ok(!valid(sheet,sheet.date))
+})
+test('corrected Day 2 winner and accepted abbreviations',()=>{
+ assert.equal(lookup('Sammer',4).points,70)
+ assert.equal(lookup('Matthias Sammer',4).name,'Matthias Sammer')
+})
+test('the production launcher loads Day 3 before creating cards, counters and ticket',async()=>{
+ const nodes=Object.fromEntries([...fs.readFileSync('template.html','utf8').matchAll(/id="(\w+)"/g)].map(([,id])=>[id,{style:{},classList:{toggle(){}},blur(){},focus(){},select(){},reset(){}}]))
+ const data=JSON.parse(fs.readFileSync('docs/2026-12-26.json'))
+ let tick,now=0
+ const env={document:{addEventListener(){},getElementById:id=>nodes[id]},window:{addEventListener(){}},setInterval(){},AbortSignal,
+ Date:class extends Date{constructor(...a){super(...(a.length?a:['2026-12-25T23:00:02Z']))}},
+ location:{protocol:'https:'},fetch:async url=>({ok:url==='./2026-12-26.json',json:async()=>data}),
+ matchMedia:()=>({matches:false}),performance:{now:()=>now},innerHeight:844,innerWidth:390,requestAnimationFrame:cb=>tick=cb}
+ const bundle=await build({entryPoints:['launch.js'],bundle:true,minify:true,write:false,plugins:[{name:'noGPU',setup(b){b.onLoad({filter:/pitch\.js$/},()=>({contents:'export const pitch=()=>({resize(){},draw(){}})'}))}}]})
+ runInNewContext(bundle.outputFiles[0].text,env)
+ await new Promise(resolve=>setImmediate(resolve))
+ assert.match(nodes.edition.textContent,/DAY 003/)
+ nodes.play.onclick();tick(now=1300);tick(now=4400)
+ assert.match(nodes.question.innerHTML,/Spain/)
+ nodes.answer.value='Iniesta';nodes.guess.onsubmit({preventDefault(){}})
+ assert.equal(nodes.name.textContent,'Andrés Iniesta')
 })

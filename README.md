@@ -2,7 +2,7 @@
 
 Open Kickillion.html directly in a modern WebGL 2 browser. Embedded fonts and Three.js run offline. Use npm install and npm run build to regenerate it, then npm test for the rules, motion and simulated-controller checks.
 
-Day 002 (25 December 2026) contains 226 answer entries. Tiers are editorial estimates.
+Day 002 (25 December 2026) contains 227 answer entries. Tiers are editorial estimates.
 
 ## Quick review
 Try Kane, Vardy, Jones, Delph and Butland in separate runs. Use All answers on the result screen to inspect tiers.
@@ -31,3 +31,7 @@ All answers and Match ticket open the same interactive pitch after the seventh r
 
 ## Publishing
 Run npm run build and npm test, then commit docs/index.html alongside source changes. Configure GitHub Pages to deploy main from /docs.
+
+## Daily editions
+The hosted launcher selects Vienna calendar dates. 25 December 2026 is the bundled fallback for offline review. Later days use docs/YYYY-MM-DD.json, validated before the game starts. See docs/2026-12-26.json. Keep source records and editorial sign-off in the private Daily Questions tab. Do not include personal data or secrets in the public JSON. Static delivery exposes staged answers to source inspection.
+Each dated browser save stores the seven accepted identities and awarded levels, misses and the active deadline. The practice log cannot identify old games. Browser storage limits replays for casual play only. Competitive scoring requires server-side validation.

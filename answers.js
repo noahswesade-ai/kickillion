@@ -1,21 +1,148 @@
 import {cards} from './cards.js'
 export const tiers=cards[0].groups.map((names,i)=>({names,title:['Grasscutter','Curler','Screamer','Roof Raiser','One in a Kickillion'][i],points:[10,25,45,70,100][i]}))
 export const sheet=i=>cards[i].groups.map((names,l)=>({...tiers[l],names}))
-function clean(s){return s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[’.'-]/g,' ').replace(/\s+/g,' ').trim()}
+function clean(s){return s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/ß/g,'ss').replace(/ø/g,'o').replace(/ł/g,'l').replace(/đ/g,'d').replace(/&/g,' and ').replace(/[’.'‐‑‒–—-]/g,' ').replace(/\s+/g,' ').trim()}
 const aliases={
- 'Trent Alexander-Arnold':'Trent|TAA|Alexander Arnold','Ben White':'Benjamin White','Dele Alli':'Dele','Ruben Loftus-Cheek':'RLC','Tottenham Hotspur':'Spurs|Tottenham','West Ham United':'West Ham','Newcastle United':'Newcastle','Brighton & Hove Albion':'Brighton|Brighton and Hove Albion','Luton Town':'Luton','Wolverhampton Wanderers':'Wolves|Wolverhampton','Sheffield United':'Sheffield Utd|Sheff Utd|Sheff United','Bournemouth':'AFC Bournemouth','Aston Villa':'Villa','Crystal Palace':'Palace',
- 'Emiliano Martínez':'Dibu|Dibu Martinez|Emi Martinez','Alejandro Gómez':'Papu Gomez|Papu','Mario Götze':'Goetze','Benedikt Höwedes':'Hoewedes','Kevin Großkreutz':'Grosskreutz','Ángel Di María':'Di Maria','Rodrigo De Paul':'De Paul','Alexis Mac Allister':'Mac Allister|Macallister','N’Golo Kanté':'Ngolo Kante','Steven Nzonzi':"Steven N'Zonzi|N Zonzi",'Kylian Mbappé':'Mbappe','West Germany':'FRG|Federal Republic of Germany','Yugoslavia':'SFR Yugoslavia',
- 'Ronaldo Nazário':'R9|Ronaldo Fenomeno|Brazilian Ronaldo|Ronaldo Luis Nazario de Lima','Rodri':'Rodrigo Hernandez','Lothar Matthäus':'Matthaeus','Hristo Stoichkov':'Stoitchkov','Andriy Shevchenko':'Sheva','RB Leipzig':'Leipzig','Porto':'FC Porto','Inter Milan':'Inter|Internazionale|FC Internazionale','Copenhagen':'FC Copenhagen|Kobenhavn|FCK','Young Boys':'BSC Young Boys|Young Boys Bern','Lens':'RC Lens','Royal Antwerp':'Antwerp','Union Berlin':'1 FC Union Berlin','Braga':'SC Braga','Shakhtar Donetsk':'Shakhtar','Atlético Madrid':'Atletico|Atleti|Atletico de Madrid','Juninho Paulista':'Juninho','Roque Júnior':'Roque Junior','Júnior':'Junior|Junior Paulista|Jenilson Angelo de Souza','Belletti':'Juliano Belletti','Rogério Ceni':'Ceni',
-
- 'Manchester United':'Man United|Man Utd|Manchester Utd','Manchester City':'Man City','Paris Saint-Germain':'PSG|Paris Saint Germain','Real Madrid':'Real Madrid CF','Barcelona':'Barca|Barça|FC Barcelona','Hamburg':'HSV|Hamburger SV','Marseille':'Olympique de Marseille|OM','Borussia Dortmund':'BVB|Dortmund','Bayern Munich':'Bayern|Bayern München','Red Star Belgrade':'Crvena Zvezda|Red Star','Steaua București':'Steaua|Steaua Bucharest','PSV Eindhoven':'PSV','Nottingham Forest':'Forest','Juventus':'Juve','AC Milan':'Milan','Mamelodi Sundowns':'Sundowns','Monterrey':'Rayados','Espérance de Tunis':'ES Tunis|Esperance Tunis|Esperance','Red Bull Salzburg':'Salzburg|RB Salzburg','Al Hilal':'Al-Hilal',
- 'André Schürrle':'Schuerrle','Mesut Özil':'Oezil','Thomas Müller':'Mueller','Netherlands':'Holland|The Netherlands','United States':'USA|US|USMNT|United States of America','Saudi Arabia':'KSA','Cristiano Ronaldo':'CR7','Vinícius Júnior':'Vini Jr|Vinicius Jr|Vinicius|Vini','Pedro Rodríguez':'Pedro','Yannick Carrasco':'Ferreira Carrasco','Guillermo Ochoa':'Memo Ochoa','Filippo Inzaghi':'Pippo Inzaghi','Dani Alves':'Daniel Alves','Samuel Eto’o':'Etoo','Mohamed Salah':'Mo Salah','Robin van Persie':'RVP','Ruud van Nistelrooy':'RVN'
+ "Sergio Agüero":"Kun Aguero|Kun",
+ "Son Heung-min":"Son|Heung Min Son",
+ "Andy Cole":"Andrew Cole",
+ "Jimmy Floyd Hasselbaink":"JFH",
+ "Inter Miami":"Inter|Inter Miami CF",
+ "Lionel Messi":"Leo Messi|LM10",
+ "Lisandro Martínez":"Licha|Licha Martinez",
+ "Lautaro Martínez":"Lautaro",
+ "Cristian Romero":"Cuti Romero|Cuti",
+ "Julián Álvarez":"Julian Alvarez|La Araña",
+ "Emiliano Martínez":"Dibu|Dibu Martinez|Emi Martinez|Damian Emiliano Martinez",
+ "Cristiano Ronaldo":"CR7|Cristiano|Cristiano Ronaldo dos Santos Aveiro",
+ "Zinedine Zidane":"Zizou|Zinedine Yazid Zidane",
+ "Ronaldinho":"Ronaldinho Gaucho|Ronaldo de Assis Moreira",
+ "Kaká":"Ricardo Izecson dos Santos Leite",
+ "Roberto Carlos":"Roberto Carlos da Silva Rocha",
+ "Roque Júnior":"Roque Jr|Roque Junior",
+ "Gilberto Silva":"Gilberto",
+ "Dida":"Nelson Dida|Nelson de Jesus Silva",
+ "Denílson":"Denilson de Oliveira",
+ "Cafu":"Marcos Evangelista de Morais",
+ "England":"ENG|England national team",
+ "Germany":"GER|Deutschland|Alemania|Allemagne",
+ "Spain":"ESP|España",
+ "Italy":"ITA|Italia",
+ "France":"FRA",
+ "Switzerland":"SUI|Schweiz|Suisse|Svizzera",
+ "Poland":"POL|Polska",
+ "Sweden":"SWE|Sverige",
+ "Austria":"AUT|Österreich",
+ "Belgium":"BEL|Belgie|Belgique",
+ "Portugal":"POR",
+ "Hungary":"HUN|Magyarország",
+ "Russia":"RUS|Россия",
+ "Romania":"ROU|ROM",
+ "Ukraine":"UKR|Україна",
+ "Denmark":"DEN|Danmark",
+ "Scotland":"SCO",
+ "Azerbaijan":"AZE|Azərbaycan|Azerbaidjan",
+ "Arsenal":"Arsenal FC",
+ "Liverpool":"LFC",
+ "Chelsea":"CFC",
+ "Tottenham Hotspur":"Spurs|Tottenham|Tottenham Hotspurs|THFC",
+ "West Ham United":"West Ham|WHUFC|West Ham Utd",
+ "Newcastle United":"Newcastle|Newcastle Utd|NUFC",
+ "Aston Villa":"Villa|AVFC",
+ "Brighton & Hove Albion":"Brighton|Brighton and Hove Albion|BHAFC",
+ "Nottingham Forest":"Forest|Nottm Forest|Notts Forest|NFFC",
+ "Wolverhampton Wanderers":"Wolves|Wolverhampton",
+ "Sevilla":"Seville",
+ "Napoli":"SSC Napoli",
+ "Lazio":"SS Lazio",
+ "Benfica":"SL Benfica|Benfica Lisbon|Sport Lisboa e Benfica",
+ "Real Sociedad":"Real Sociedad de Futbol|La Real|Sociedad",
+ "Feyenoord":"Feyenoord Rotterdam",
+ "Galatasaray":"Galatasaray SK|Gala",
+ "Celtic":"Celtic Glasgow|Glasgow Celtic",
+ "Trent Alexander-Arnold":"Trent|TAA|Alexander Arnold",
+ "Ben White":"Benjamin White",
+ "Dele Alli":"Dele",
+ "Ruben Loftus-Cheek":"RLC",
+ "Luton Town":"Luton",
+ "Sheffield United":"Sheffield Utd|Sheff Utd|Sheff United",
+ "Bournemouth":"AFC Bournemouth",
+ "Crystal Palace":"Palace",
+ "Alejandro Gómez":"Papu Gomez|Papu",
+ "Mario Götze":"Goetze",
+ "Benedikt Höwedes":"Hoewedes",
+ "Kevin Großkreutz":"Grosskreutz",
+ "Ángel Di María":"Di Maria",
+ "Rodrigo De Paul":"De Paul",
+ "Alexis Mac Allister":"Mac Allister|Macallister",
+ "N’Golo Kanté":"Ngolo Kante",
+ "Steven Nzonzi":"Steven N'Zonzi|N Zonzi|Nzonzi",
+ "Kylian Mbappé":"Mbappe",
+ "West Germany":"FRG|Federal Republic of Germany|Westdeutschland|BRD|W Germany",
+ "Yugoslavia":"SFR Yugoslavia|Jugoslavija|YUG",
+ "Ronaldo Nazário":"R9|Ronaldo Fenomeno|Brazilian Ronaldo|Ronaldo Luis Nazario de Lima|Ronaldo Nazario de Lima|Ronaldo R9|O Fenomeno",
+ "Rodri":"Rodrigo Hernandez|Rodrigo Hernandez Cascante|Rodri Hernandez",
+ "Lothar Matthäus":"Matthaeus|Lothar Matthaeus",
+ "Hristo Stoichkov":"Stoitchkov",
+ "Andriy Shevchenko":"Sheva|Andrei Shevchenko|Andrij Schewtschenko",
+ "RB Leipzig":"Leipzig",
+ "Porto":"FC Porto",
+ "Inter Milan":"Inter|Internazionale|FC Internazionale|Internazionale Milano|Inter Milano|FC Internazionale Milano",
+ "Copenhagen":"FC Copenhagen|Kobenhavn|FCK|FC København|København|FC Kobenhavn",
+ "Young Boys":"BSC Young Boys|Young Boys Bern|BSC Young Boys Bern|Young Boys Berne",
+ "Lens":"RC Lens",
+ "Royal Antwerp":"Antwerp",
+ "Union Berlin":"1 FC Union Berlin",
+ "Braga":"SC Braga",
+ "Shakhtar Donetsk":"Shakhtar|Shakhtar Donets’k|Shakhtyor Donetsk|Шахтар Донецьк",
+ "Atlético Madrid":"Atletico|Atleti|Atletico de Madrid",
+ "Juninho Paulista":"Juninho|Osvaldo Giroldo Junior",
+ "Júnior":"Junior|Jenilson Angelo de Souza|Jenilson Angelo de Sousa",
+ "Belletti":"Juliano Belletti",
+ "Rogério Ceni":"Ceni",
+ "Manchester United":"Man United|Man Utd|Manchester Utd|Man U|MUFC|ManUtd",
+ "Manchester City":"Man City|MCFC",
+ "Paris Saint-Germain":"PSG|Paris Saint Germain|Paris|Paris SG|Paris St Germain",
+ "Real Madrid":"Real Madrid CF",
+ "Barcelona":"Barca|Barça|FC Barcelona",
+ "Hamburg":"HSV|Hamburger SV",
+ "Marseille":"Olympique de Marseille|OM",
+ "Borussia Dortmund":"BVB|Dortmund",
+ "Bayern Munich":"Bayern|Bayern München|FC Bayern München|Bayern Munchen|FC Bayern Munich|FC Bayern",
+ "Red Star Belgrade":"Crvena Zvezda|Red Star|Crvena Zvezda Beograd|FK Crvena Zvezda|Red Star Belgrad|Црвена звезда",
+ "Steaua București":"Steaua|Steaua Bucharest",
+ "PSV Eindhoven":"PSV",
+ "Juventus":"Juve",
+ "AC Milan":"Milan",
+ "Mamelodi Sundowns":"Sundowns",
+ "Monterrey":"Rayados",
+ "Espérance de Tunis":"ES Tunis|Esperance Tunis|Esperance",
+ "Red Bull Salzburg":"Salzburg|RB Salzburg|FC Salzburg",
+ "Al Hilal":"Al-Hilal",
+ "André Schürrle":"Schuerrle",
+ "Mesut Özil":"Oezil",
+ "Thomas Müller":"Mueller",
+ "Netherlands":"Holland|The Netherlands|NED|Nederland",
+ "United States":"USA|US|USMNT|United States of America",
+ "Saudi Arabia":"KSA",
+ "Vinícius Júnior":"Vini Jr|Vinicius Jr|Vinicius|Vini",
+ "Pedro Rodríguez":"Pedro",
+ "Yannick Carrasco":"Ferreira Carrasco",
+ "Guillermo Ochoa":"Memo Ochoa",
+ "Filippo Inzaghi":"Pippo Inzaghi",
+ "Dani Alves":"Daniel Alves",
+ "Samuel Eto’o":"Etoo",
+ "Mohamed Salah":"Mo Salah",
+ "Robin van Persie":"RVP",
+ "Ruud van Nistelrooy":"RVN",
+ "Jack Grealish":"Jack Peter Grealish"
 }
 const banks=cards.map((card,q)=>{
 const keys=new Map()
 
 for(const [level,tier] of sheet(q).entries())for(const name of tier.names){
  const words=name.split(' ')
- const options=[name,...(aliases[name]||'').split('|')]
+ const options=[name,...(aliases[name]||'').split('|'),...(card.aliases?.[name]||[])]
  if(card.kind==='Player'){
   if(!['Heung-min','Júnior','Allister','Paul','María'].includes(words.at(-1)))options.push(words.at(-1))
   if(words.includes('van'))options.push(words.slice(1).join(' '))
@@ -23,10 +150,19 @@ for(const [level,tier] of sheet(q).entries())for(const name of tier.names){
  }
 
  for(const key of options)if(key){
-  const k=clean(key)
-  keys.set(k,keys.has(k)&&keys.get(k).name!==name?{message:'Which player? Add a first name.'}:{name,level,...tier})
+  const normalized=clean(key)
+  for(const k of new Set([normalized,normalized.replaceAll(' ','')])){
+   if(!k)continue
+   const conflict=keys.has(k)&&keys.get(k).name!==name
+   const message=card.kind==='Player'?'Which player? Add a first name.':'Which team? Add more of the name.'
+   keys.set(k,conflict?{message}:{name,level,...tier})
+  }
  }
 
+}
+// A full, unique canonical name always wins over a generated alias.
+for(const [level,tier] of sheet(q).entries())for(const name of tier.names){
+ keys.set(clean(name),{name,level,...tier})
 }
 return keys
 })
@@ -46,7 +182,12 @@ export function lookup(raw,q=0){
   if(keys.has('cr7'))return {message:'Which Ronaldo? Try CR7 or R9.'}
   return keys.get('ronaldo nazario')
  }
+ if(s==='cole'&&keys.has('andy cole'))return {message:'Which player? Add a first name.'}
  if(keys.has(s))return keys.get(s)
+ if(cards[q].kind==='Club'){
+  const bare=s.replace(/^f ?c /,'').replace(/ f ?c$/,'')
+  if(keys.has(bare))return keys.get(bare)
+ }
  if(s.length<4||s.length>36||/[^a-z ]/.test(s)||['kane harry','sane','haaland jr','kone','bale','cole palmer','keane','michael keane','manea','joe cole','andy carroll','rooney','danny ings','saha','kaka','saka','dier','messi','hazard','kane and son'].includes(s))return null
  const best=new Map()
  for(const [key,value] of keys){
