@@ -89,9 +89,22 @@ test('round controller, retries, expiry and replay with simulated clock and rend
  assert.equal(nodes.again.hidden,true)
  nodes.again.onclick();assert.equal(nodes.list.hidden,false)
  runInNewContext(bundle.outputFiles[0].text,env)
- assert.match(nodes.play.textContent,/RESULTS · 700/)
+ assert.match(nodes.play.textContent,/View today’s results · 700/)
+ assert.equal(nodes.replayHome.hidden,false)
+ const before=JSON.stringify([...storage])
+ nodes.replayHome.onclick();assert.match(nodes.details.innerHTML,/Premium/)
+ assert.equal(JSON.stringify([...storage]),before)
  nodes.play.onclick();assert.match(nodes.details.innerHTML,/Jack Butland/)
+ nodes.replayEnd.onclick();assert.match(nodes.details.innerHTML,/4.99/)
+ assert.equal(JSON.stringify([...storage]),before)
  assert.equal(nodes.again.hidden,true)
+ const paid=bundle.outputFiles[0].text.replace('var premium = false','var premium = true')
+ assert.notEqual(paid===bundle.outputFiles[0].text,true)
+ runInNewContext(paid,env)
+ nodes.replayHome.onclick();advance(1201);advance(3001);submit('Kane');advance(20000)
+ assert.match(nodes.points.textContent,/Total 10 pts/)
+ assert.equal(JSON.stringify([...storage]),before)
+ nodes.back.onclick();assert.match(nodes.play.textContent,/700 pts/)
  storage.set('kickillion:daily:2026-12-25',JSON.stringify({entries:[null],until:1}))
  runInNewContext(bundle.outputFiles[0].text,env);nodes.play.onclick()
  assert.match(nodes.points.textContent,/Total 0/)
@@ -248,4 +261,20 @@ test('the production launcher loads Day 3 before creating cards, counters and ti
  assert.match(nodes.question.innerHTML,/Spain/)
  nodes.answer.value='Iniesta';nodes.guess.onsubmit({preventDefault(){}})
  assert.equal(nodes.name.textContent,'Andrés Iniesta')
+})
+import {setupAccount} from './account.js'
+test('email registration, invalid codes, verification and local logout',async()=>{
+ const nodes=Object.fromEntries([...fs.readFileSync('template.html','utf8').matchAll(/id="(\w+)"/g)].map(([,id])=>[id,{focus(){},showModal(){this.open=true},close(){this.open=false}}]))
+ const email='test@example.com'
+ let request,scope
+ setupAccount({onAuthStateChange:fn=>fn('INITIAL_SESSION',null),
+ signInWithOtp:async input=>{request=input;return {}},
+ verifyOtp:async ({token})=>token==='123456'?{data:{session:{user:{email}}}}:{error:{status:400}},
+ signOut:async opts=>{scope=opts.scope;return {}}},{getElementById:id=>nodes[id]})
+ const send=()=>nodes.loginForm.onsubmit({preventDefault(){}})
+ nodes.account.onclick();nodes.email.value=email;await send()
+ assert.equal(request.email,email);assert.equal(request.options.shouldCreateUser,true)
+ nodes.otp.value='000000';await send();assert.match(nodes.authMessage.textContent,/Could not verify/)
+ nodes.otp.value='123456';await send();assert.equal(nodes.account.textContent,'Account')
+ await send();assert.equal(scope,'local');assert.equal(nodes.account.textContent,'Sign in')
 })

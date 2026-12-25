@@ -34,6 +34,9 @@ function show(id){
  $('stage').classList.toggle('opening',id==='home')
  for(const el of ['home','quiz','result'])$(el).hidden=el!==id
 }
+let practice=false
+// Only enable after verified lifetime entitlement is available.
+const premium=false
 const key='kickillion:daily:'+day
 const label='DAY '+number+' · '+new Date(day).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}).toUpperCase()
 let saved={entries:[],until:0}
@@ -44,6 +47,7 @@ function readSave(){
  }catch{}
 }
 function persist(until=0,accepted=false){
+ if(practice)return
  const entries=picks.map(p=>p?{name:p.name,level:p.level}:null)
  if(accepted)entries.push({name:win.name,level:win.level})
  saved={entries,until}
@@ -57,10 +61,11 @@ function restore(){
  index=picks.length-1
 }
 function home(){
- state='home';show('home');readSave();restore()
+ practice=false;state='home';show('home');readSave();restore()
  const done=index===6
+ $('replayHome').hidden=!done
  $('play').classList.toggle('saved',done)
- $('play').textContent=done?'RESULTS · '+total+' PTS':saved.until||run.length?'RESUME':'PLAY'
+ $('play').textContent=done?'View today’s results · '+total+' pts':saved.until||run.length?'RESUME':'Play the Daily Kick Off'
 }
 $('edition').textContent=label
 home()
@@ -103,6 +108,17 @@ $('play').onclick=()=>{
 }
 $('again').onclick=()=>{if(state==='result'&&index<6)startRound(false)}
 $('back').onclick=()=>{stopEffects();home()}
+function previewPremium(){dialog('<div class="premiumPreview"><h3>Kickillion Premium</h3><b>$4.99 · One-time purchase</b><p>Replay today and every past Daily Kick Off as often as you like.</p><p>Earn 50% more XP on official runs, unlock a gold-framed item at every level and play ad-free.</p><p>Only your first run counts in the rankings.</p><strong>Coming soon</strong></div>')}
+$('premium').onclick=previewPremium
+for(const id of ['replayHome','replayEnd']){
+ $(id).classList.toggle('locked',!premium)
+ $(id).onclick=()=>{
+  if(saved.entries.length!==7||!['home','result'].includes(state))return
+  if(typeof location!=='undefined'&&location.protocol!=='file:'&&vienna()!==day)return location.reload()
+  if(!premium)return previewPremium()
+  practice=true;startRound(true)
+ }
+}
 function dialog(html,isTicket=false){
  $('sharing').hidden=!isTicket; $('feedback').textContent='';$('copy').hidden=true
  $('modal').className=isTicket?'match':''
@@ -128,6 +144,7 @@ function result(){
  total+=win?.points||0
  if(state==='answer'||$('result').hidden)reveal()
  persist();finishScreen()
+ if(practice)return
  history.push(win?.points||0)
  try{localStorage.setItem('kick:preview',JSON.stringify(history))}catch{}
 }
@@ -135,8 +152,10 @@ function finishScreen(){
  state='result'
  const last=index===cards.length-1
  $('again').hidden=last
+ $('replayEnd').hidden=!last
+ $('ticket').textContent=practice?'Practice ticket':'View today’s results'
  $('again').textContent=matchMedia('(pointer:coarse)').matches?'Tap to continue':'Click to continue'
- $('points').textContent=(last?'Full time ':'Total ')+total+' pts'
+ $('points').textContent=(last?(practice?'Practice ':'Full time '):'Total ')+total+' pts'
  $('list').hidden=$('ticket').hidden=!complete(state,run)
  $('actions').hidden=false
 }
@@ -236,7 +255,7 @@ $('details').onclick=e=>{
  if('kick' in d)openReview(Number(d.kick))
  if('move' in d)openReview((currentKick+Number(d.move)+cards.length)%cards.length)
  if('pitch' in d){
-  dialog(ticket(run)+picks.map((p,i)=>'<button class="recap" data-kick="'+i+'"><span>'+(i+1)+' · '+(p?.name||'No answer')+'</span><span>'+(p?.title||'Miss')+' · '+(p?.points||0)+'</span></button>').join(''),true)
+  $('ticket').onclick()
   $('details').querySelectorAll('[data-kick]')[currentKick].focus({preventScroll:true})
  }
  if('filter' in d){
@@ -250,7 +269,8 @@ $('list').onclick=$('ticket').onclick=async()=>{
  const request=++revision
  cardFile=null
  $('share').disabled=$('download').disabled=true
- dialog(ticket(run)+picks.map((p,i)=>'<button class="recap" data-kick="'+i+'"><span>'+(i+1)+' · '+(p?.name||'No answer')+'</span><span>'+(p?.title||'Miss')+' · '+(p?.points||0)+'</span></button>').join(''),true)
+ dialog((practice?'<h3>Practice · Unranked</h3>':'')+ticket(run)+picks.map((p,i)=>'<button class="recap" data-kick="'+i+'"><span>'+(i+1)+' · '+(p?.name||'No answer')+'</span><span>'+(p?.title||'Miss')+' · '+(p?.points||0)+'</span></button>').join(''),!practice)
+ if(practice)return
  try{
   const png=await makePNG(run)
   if(request!==revision)return

@@ -23,3 +23,6 @@ async function launch(){
  }
 }
 launch()
+if(typeof document.querySelector==='function'&&location.protocol==='https:'&&new URLSearchParams(location.search).get('accounts')==='preview'){
+ import('./account.js').then(m=>m.connect()).catch(()=>{document.getElementById('account').hidden=true})
+}

@@ -1,0 +1,51 @@
+import {createClient} from '@supabase/supabase-js'
+export function connect(){
+ const {auth}=createClient('https://cwmyyydmekfcyihisqaz.supabase.co','sb_publishable_RLTv9ZD20siVljBXQXdfIA_1VkNv7j8',{
+  auth:{storageKey:'kickillion-auth-v1',flowType:'pkce',detectSessionInUrl:false}
+ })
+ setupAccount(auth,document)
+}
+export function setupAccount(auth,doc){
+ const $=id=>doc.getElementById(id)
+ const open=$('account'),panel=$('login'),email=$('email'),code=$('otp'),submit=$('authSubmit'),msg=$('authMessage')
+ let address='',user=null
+ function render(){
+  open.textContent=user?'Account':'Sign in'
+  email.disabled=email.hidden=!!user||!!address
+  code.disabled=code.hidden=!!user||!address
+  $('changeEmail').hidden=code.hidden
+  $('authTitle').textContent=user?'Your account':address?'Check your email':'Sign in or join'
+  submit.textContent=user?'Sign out':address?'Verify code':'Send email code'
+  msg.textContent=user?'Signed in as '+user.email:address?'Enter the code sent to '+address:'Verifying a new email creates a free account. Your daily result stays on this browser.'
+ }
+ auth.onAuthStateChange((event,session)=>{
+  user=session?.user||null
+  if(user||event==='SIGNED_OUT'){address='';code.value='';email.value=''}
+  render()
+ })
+ open.hidden=false
+ open.onclick=()=>{render();panel.showModal();if(!user)(address?code:email).focus()}
+ $('dismissAuth').onclick=()=>panel.close()
+ $('changeEmail').onclick=()=>{address='';code.value='';render();email.focus()}
+ $('loginForm').onsubmit=async e=>{
+  e.preventDefault()
+  if(submit.disabled)return
+  const target=email.value.trim()
+  const verifying=!!address,logout=!!user
+  submit.disabled=$('changeEmail').disabled=true
+  msg.textContent='Please wait…'
+  try{
+   const {error,data}=logout?await auth.signOut({scope:'local'}):verifying?
+    await auth.verifyOtp({email:address,token:code.value.trim(),type:'email'}):
+    await auth.signInWithOtp({email:target,options:{shouldCreateUser:true}})
+   if(error)throw error
+   if(logout){user=null;address='';panel.close()}
+   else if(verifying){if(!data?.session)throw Error();user=data.session.user;address='';code.value='';email.value=''}
+   else address=target
+   render()
+   if(address&&panel.open)code.focus()
+  }catch(err){
+   msg.textContent=err?.status===429?'Too many requests. Wait a minute and try again.':logout?'Could not sign out. Try again.':verifying?'Could not verify this code. Check it or request another.':'Email unavailable. Try again later or play as a guest.'
+  }finally{submit.disabled=$('changeEmail').disabled=false}
+ }
+}
