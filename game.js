@@ -201,7 +201,7 @@ $('list').onclick=$('ticket').onclick=async()=>{
  try{
   const png=await makePNG(run)
   if(request!==revision)return
-  cardFile=new File([png],'kickillion-001.png',{type:'image/png'})
+  cardFile=new File([png],'kickillion-002.png',{type:'image/png'})
   $('share').disabled=$('download').disabled=false
  }catch{
   $('feedback').textContent='Image unavailable. Share the text instead.'

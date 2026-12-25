@@ -2,13 +2,13 @@
 
 Open Kickillion.html directly in a modern WebGL 2 browser. Embedded fonts and Three.js run offline. Use npm install and npm run build to regenerate it, then npm test for the rules, motion and simulated-controller checks.
 
-The Golden Boot sheet covers 1992/93 through 2024/25, including shared awards. The factual register is https://www.premierleague.com/en/news/1206108/premier-league-golden-boot-award-winners . Rarity tiers are editorial forecasts in the Kickillion.io Google Doc.
+Day 002 (25 December 2026) contains 226 answer entries. Tiers are editorial estimates.
 
 ## Quick review
-Try Messi first. The clock should keep counting. Then compare Kane, Owen, Yorke, Sutton and Dublin in separate runs. Use All answers on the result screen to inspect tiers. The help icon explains the clock. Practice stats stay in this browser.
+Try Kane, Vardy, Jones, Delph and Butland in separate runs. Use All answers on the result screen to inspect tiers.
 
 ## Scope
-Seven questions from the Daily Questions tab with Golden Boot first, no backend or network calls. One practice pitch reset between kicks with distance and elevation varying by tier. The future city route, sharing, live rankings, and account features are outside this build. Actual device rendering and text-input behaviour still need testing. For live competition move eligibility and the clock to the server.
+Seven fixed Day 2 questions, no backend or network calls. One practice pitch reset between kicks with distance and elevation varying by tier. The future city route, sharing, live rankings, and account features are outside this build. Actual device rendering and text-input behaviour still need testing. For live competition move eligibility and the clock to the server.
 
 ## Sound and motion
 The Play gesture enables embedded audio. Use the speaker control to mute or unmute. A whistle plays at kickoff. Crowd reactions play only on specific outcomes. There is no ambient loop. The motion preference on your device can suppress blur, shake and particle effects.

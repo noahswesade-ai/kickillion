@@ -4,7 +4,7 @@ import {colors} from './review.js'
 const symbols=['🟩','🟦','🟪','🟧','🟨']
 const total=run=>run.reduce((n,i)=>n+(tiers[i]?.points||0),0)
 export function shareText(run){
- return ['kickillion.io · The Daily Kick Off','Practice 001 · '+total(run)+'/700 pts',run.map(i=>symbols[i]||'⬛').join(''),run.map(i=>tiers[i]?.points||0).join(' · ')+' pts','Can you beat my seven kicks?'].join('\n')
+ return ['kickillion.io · The Daily Kick Off','Day 002 · '+total(run)+'/700 pts',run.map(i=>symbols[i]||'⬛').join(''),run.map(i=>tiers[i]?.points||0).join(' · ')+' pts','Can you beat my seven kicks?'].join('\n')
 }
 // Frequencies indexed by whole score. Tied scores share the same top fraction.
 // The shipped demo is a fixed synthetic distribution, never a global result.
@@ -16,7 +16,7 @@ export function rank(score,freq){
  return Math.max(1,Math.ceil(100*(ahead+1)/(count+1)))
 }
 // Fixed 5 x 7 glyphs keep scores pixel aligned, even on an offline PNG export.
-const type={
+const type={D:'1e11111111111e',Y:'11110a04040404',
  '0':'0e11131519110e','1':'040c040404040e','2':'0e11010204081f','3':'1e01010e01011e',
  '4':'02060a121f0202','5':'1f10101e01011e','6':'0e10101e11110e','7':'1f010204080808',
  '8':'0e11110e11110e','9':'0e11110f01010e',P:'1e11111e101010',T:'1f040404040404',
@@ -61,7 +61,7 @@ export function pitchCard(run){
  <path fill="#062c23" opacity=".88" d="M20 349H340V378H20Z"/>
  <path stroke="#fffcdd" stroke-dasharray="3 4" d="M25 344H335"/>
  ${kicks}
- <path d="M98 398H262V420H98Z" fill="#052f20"/>${label('PRACTICE 001',180,403,1.55)}
+ <path d="M98 398H262V420H98Z" fill="#052f20"/>${label('DAY 002',180,403,1.55)}
  </svg>`
 }
 export function ticket(run){
