@@ -190,13 +190,16 @@ export function lookup(raw,q=0){
  const s=clean(raw)
  if(s==='ronaldo'&&keys.has('ronaldo nazario')){
   if(keys.has('cr7'))return {message:'Which Ronaldo? Try CR7 or R9.'}
-  return keys.get('ronaldo nazario')
+  return {...keys.get('ronaldo nazario'),confirm:true}
  }
  if(s==='cole'&&keys.has('andy cole'))return {message:'Which player? Add a first name.'}
- if(keys.has(s))return keys.get(s)
+ if(keys.has(s)){
+  const match=keys.get(s)
+  return match.message||clean(match.name)===s?match:{...match,confirm:true}
+ }
  if(cards[q].kind==='Club'){
   const bare=s.replace(/^f ?c /,'').replace(/ f ?c$/,'')
-  if(keys.has(bare))return keys.get(bare)
+  if(keys.has(bare))return {...keys.get(bare),confirm:true}
  }
  if(s.length<3||s.length>48||/[^a-z0-9 ]/.test(s)||['sane','haaland jr', 'kone','bale','cole palmer','keane','michael keane','manea','joe cole','andy carroll','rooney','danny ings','saha','kaka','saka','dier','messi','hazard','kane and son'].includes(s))return null
  const best=new Map()

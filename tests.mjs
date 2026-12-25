@@ -46,7 +46,7 @@ test('round controller, retries, expiry and replay with simulated clock and rend
   advance(3900);submit('Messi');assert.equal(nodes.notice.textContent,'Not an accepted answer')
   advance(100);assert.equal(nodes.time.textContent,'21s')
   if(name){
-   submit(name);assert.equal(nodes.award.textContent,lookup(name).title)
+   submit(name);assert.match(nodes.notice.textContent,/Did you mean/);assert.equal(nodes.result.hidden,true);submit(nodes.answer.value);assert.equal(nodes.award.textContent,lookup(name).title)
    assert.equal(nodes.result.hidden,false);assert.equal(nodes.actions.hidden,true)
    nodes.again.onclick();assert.equal(nodes.result.hidden,false)
    for(let i=0;i<75;i++)advance(100)
@@ -101,7 +101,7 @@ test('round controller, retries, expiry and replay with simulated clock and rend
  const paid=bundle.outputFiles[0].text.replace('var premium = false','var premium = true')
  assert.notEqual(paid===bundle.outputFiles[0].text,true)
  runInNewContext(paid,env)
- nodes.replayHome.onclick();advance(1201);advance(3001);submit('Kane');advance(20000)
+ nodes.replayHome.onclick();advance(1201);advance(3001);submit('Harry Kane');advance(20000)
  assert.match(nodes.points.textContent,/Total 10 pts/)
  assert.equal(JSON.stringify([...storage]),before)
  nodes.back.onclick();assert.match(nodes.play.textContent,/700 pts/)
@@ -123,9 +123,9 @@ test('distance, height, zoom and reduced-motion effects',()=>{
   assert.equal(shot(level,runTimes[level]).hit,true)
  }
 })
-test('typos wait for confirmation, exact alternatives skip it',()=>{
- for(const s of ['Kanes','Butlnad','Jude Bellingam'])assert.equal(lookup(s).confirm,true)
- for(const s of ['Kane','Harry Kane','Butland','TAA'])assert.ok(!lookup(s).confirm)
+test('typos wait for confirmation, only full names skip it',()=>{
+ for(const s of ['Kanes','Butlnad','Jude Bellingam','Kane','Butland','TAA'])assert.equal(lookup(s).confirm,true)
+ for(const s of ['Harry Kane','Jack Butland'])assert.ok(!lookup(s).confirm)
 })
 test('all seven prompts and increasing suspense',()=>{
  let entries=0
@@ -260,6 +260,7 @@ test('the production launcher loads Day 3 before creating cards, counters and ti
  nodes.play.onclick();tick(now=1300);tick(now=4400)
  assert.match(nodes.question.innerHTML,/Spain/)
  nodes.answer.value='Iniesta';nodes.guess.onsubmit({preventDefault(){}})
+ assert.equal(nodes.answer.value,'Andrés Iniesta');nodes.guess.onsubmit({preventDefault(){}})
  assert.equal(nodes.name.textContent,'Andrés Iniesta')
 })
 import {setupAccount} from './account.js'
@@ -280,7 +281,7 @@ test('email registration, invalid codes, verification and local logout',async()=
 })
 test('short forms, nicknames and corrections',()=>{
  for(const [q,term,name] of [[1,'Sheffield','Sheffield United'],[1,'Blades','Sheffield United'],[5,'Belgrade','Red Star Belgrade'],[2,'Pulga','Lionel Messi'],[0,'Hendo','Jordan Henderson'],[0,'Arnold','Trent Alexander-Arnold'],[0,'Kane Harry','Harry Kane']]){
-  assert.equal(lookup(term,q)?.name,name,term);assert.ok(!lookup(term,q).confirm)
+  assert.equal(lookup(term,q)?.name,name,term);assert.ok(lookup(term,q).confirm);assert.ok(!lookup(name,q).confirm)
  }
  for(const [q,term] of [[1,'sheffild'],[5,'belgrdae'],[0,'belinghm']])assert.equal(lookup(term,q)?.confirm,true,term)
  assert.ok(lookup('manchester',1).message)
