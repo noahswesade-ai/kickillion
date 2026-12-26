@@ -1,7 +1,7 @@
 import {createClient} from '@supabase/supabase-js'
 export function connect(session){
  const client=createClient('https://cwmyyydmekfcyihisqaz.supabase.co','sb_publishable_RLTv9ZD20siVljBXQXdfIA_1VkNv7j8',{
-  auth:{storageKey:'kickillion-auth-v1',flowType:'pkce',detectSessionInUrl:false}
+  auth:{persistSession:true,autoRefreshToken:true,storageKey:'kickillion-auth-v1',flowType:'pkce',detectSessionInUrl:false}
  })
  setupAccount(client.auth,document)
  client.auth.onAuthStateChange((_,s)=>setTimeout(()=>session(client,s?.user?.id||null),0))
@@ -17,7 +17,7 @@ export function setupAccount(auth,doc){
   $('changeEmail').hidden=code.hidden
   $('authTitle').textContent=user?'Your account':address?'Check your email':'Sign in or join'
   submit.textContent=user?'Sign out':address?'Verify code':'Send email code'
-  msg.textContent=user?'Signed in as '+user.email:address?'Enter the code sent to '+address:'Verifying a new email creates a free account. Your daily result stays on this browser.'
+  msg.textContent=user?'Signed in as '+user.email:address?'Enter the code sent to '+address+'. No code? Check your spam or junk folder.':'Verifying a new email creates a free account. Check spam or junk if the code is missing.'
  }
  auth.onAuthStateChange((event,session)=>{
   user=session?.user||null
@@ -46,7 +46,7 @@ export function setupAccount(auth,doc){
    render()
    if(address&&panel.open)code.focus()
   }catch(err){
-   msg.textContent=err?.status===429?'Too many requests. Wait a minute and try again.':logout?'Could not sign out. Try again.':verifying?'Could not verify this code. Check it or request another.':'Email unavailable. Try again later or play as a guest.'
+   msg.textContent=err?.status===429?'Too many requests. Wait a minute and try again.':logout?'Could not sign out. Try again.':verifying?'Could not verify this code. Check your spam or junk folder for the latest code.':'Email unavailable. Try again later or play as a guest.'
   }finally{submit.disabled=$('changeEmail').disabled=false}
  }
 }

@@ -273,7 +273,9 @@ test('email registration, invalid codes, verification and local logout',async()=
  verifyOtp:async ({token})=>token==='123456'?{data:{session:{user:{email}}}}:{error:{status:400}},
  signOut:async opts=>{scope=opts.scope;return {}}},{getElementById:id=>nodes[id]})
  const send=()=>nodes.loginForm.onsubmit({preventDefault(){}})
- nodes.account.onclick();nodes.email.value=email;await send()
+ nodes.account.onclick();assert.match(nodes.authMessage.textContent,/spam or junk/)
+ nodes.email.value=email;await send()
+ assert.match(nodes.authMessage.textContent,/spam or junk/)
  assert.equal(request.email,email);assert.equal(request.options.shouldCreateUser,true)
  nodes.otp.value='000000';await send();assert.match(nodes.authMessage.textContent,/Could not verify/)
  nodes.otp.value='123456';await send();assert.equal(nodes.account.textContent,'Account')
