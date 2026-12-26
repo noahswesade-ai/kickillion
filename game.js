@@ -1,15 +1,19 @@
+import {trackDaily,preferences} from './analytics.js'
+import {xpAt,level,title,items,motif,owned,colors,rarity,paint,numberLevel} from './career.js'
 import {day,number,vienna} from './daily.js'
 import {ticket,shareText,makePNG} from './ticket.js'
 import {complete,review,answers} from './review.js'
 let run=[],picks=[],currentKick=0,filter=-1
 import {cards,questionHTML} from './cards.js'
-import {kickoff,toggle,stopEffects,strike,crowd} from './sound.js'
+import {uiClick,kickoff,toggle,stopEffects,strike,crowd} from './sound.js'
 import {pitch} from './pitch.js'
 import {tiers,lookup} from './answers.js'
 import {ease,ready,shot} from './motion.js'
 const $=id=>document.getElementById(id)
+const starter={name:'RAREALDO',country:'',num:47,kit:0,boots:98,hair:98,mode:0,xp:0,hits:0,gifts:[]}
+const profile={...starter}
 let world
-try{world=pitch($('world'))}catch(error){
+try{world=pitch($('world'),profile)}catch(error){
  $('play').disabled=true
  $('play').textContent='WebGL 2 required'
  document.querySelector('footer p').textContent='Open this file in a browser with graphics acceleration.'
@@ -36,7 +40,7 @@ function show(id){
 }
 let practice=false
 // Only enable after verified lifetime entitlement is available.
-const premium=false
+let premium=false
 const key='kickillion:daily:'+day
 const label='DAY '+number+' · '+new Date(day).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}).toUpperCase()
 let saved={entries:[],until:0}
@@ -99,7 +103,7 @@ $('play').onclick=()=>{
   win=picks[6];start=performance.now()-30000;reveal();finishScreen();$('ticket').onclick();return
  }
  const until=saved.until
- if(!until&&!run.length)return startRound(true)
+ if(!until&&!run.length){trackDaily('daily_start');return startRound(true)}
  kickoff();startRound(false)
  if(until){
   deadline=performance.now()+Math.min(28000,until-Date.now())-25000
@@ -108,7 +112,7 @@ $('play').onclick=()=>{
 }
 $('again').onclick=()=>{if(state==='result'&&index<6)startRound(false)}
 $('back').onclick=()=>{stopEffects();home()}
-function previewPremium(){dialog('<div class="premiumPreview"><h3>Kickillion Premium</h3><b>$4.99 · One-time purchase</b><p>Replay today and every past Daily Kick Off as often as you like.</p><p>Earn 50% more XP on official runs, unlock a gold-framed item at every level and play ad-free.</p><p>Only your first run counts in the rankings.</p><strong>Coming soon</strong></div>')}
+function previewPremium(){if(premium)return track();dialog('<div class="premiumPreview"><h3>Kickillion Premium</h3><b>$4.99 · One-time purchase</b><p>Replay today and every past Daily Kick Off as often as you like.</p><p>Earn 50% more XP on official runs, unlock a gold-framed item at every level and play ad-free.</p><p>Only your first run counts in the rankings.</p><strong>Coming soon</strong></div>')}
 $('premium').onclick=previewPremium
 for(const id of ['replayHome','replayEnd']){
  $(id).classList.toggle('locked',!premium)
@@ -129,7 +133,13 @@ function dialog(html,isTicket=false){
 $('close').onclick=()=>$('modal').close()
 $('modal').onclose=()=>{$('details').innerHTML=''}
 $('stats').onclick=()=>dialog('<h3>Kick stats</h3>'+history.length+' kicks · Best kick '+Math.max(0,...history)+' pts<p>'+tiers.map(t=>t.title+' × '+history.filter(n=>n===t.points).length).join('<br>')+'</p>On this device only.')
-$('help').onclick=()=>dialog('<h3>How to play</h3>Play seven daily questions. Click to continue after each kick. Read for 3 seconds, then take 25 seconds to submit an answer. You can retry until your first accepted answer. Unusual answers fly farther.<p>'+tiers.map(t=>'<b>'+t.points+'</b> · '+t.title).join('<br>')+'</p>One run per browser each day. Results stay here. New questions at midnight in Vienna.')
+$('help').onclick=()=>{dialog('<h3>How to play</h3>Play seven daily questions. Click to continue after each kick. Read for 3 seconds, then take 25 seconds to submit an answer. You can retry until your first accepted answer. Unusual answers fly farther.<p>'+tiers.map(t=>'<b>'+t.points+'</b> · '+t.title).join('<br>')+'</p>One run per browser each day. Results stay here. New questions at midnight in Vienna.<p><button id="privacyPrefs">Analytics settings</button></p>')
+ const prefs=$('privacyPrefs')
+ if(prefs){
+  prefs.hidden=typeof location==='undefined'||!['kickillion.io','www.kickillion.io'].includes(location.hostname)||!!location.search||!!location.hash
+  prefs.onclick=preferences
+ }
+}
 function reveal(){
  show('result');$('answer').blur()
  $('result').className=win?'r'+win.level:'miss'
@@ -145,6 +155,7 @@ function result(){
  if(state==='answer'||$('result').hidden)reveal()
  persist();finishScreen()
  if(practice)return
+ if(index===6){trackDaily('daily_complete');claim()}
  history.push(win?.points||0)
  try{localStorage.setItem('kick:preview',JSON.stringify(history))}catch{}
 }
@@ -269,10 +280,16 @@ $('list').onclick=$('ticket').onclick=async()=>{
  const request=++revision
  cardFile=null
  $('share').disabled=$('download').disabled=true
- dialog((practice?'<h3>Practice · Unranked</h3>':'')+ticket(run)+picks.map((p,i)=>'<button class="recap" data-kick="'+i+'"><span>'+(i+1)+' · '+(p?.name||'No answer')+'</span><span>'+(p?.title||'Miss')+' · '+(p?.points||0)+'</span></button>').join(''),!practice)
+ let badge
+ if(typeof document.querySelector==='function'){
+ const face=document.createElement('canvas')
+ face.width=240;face.height=304
+ world.portrait(face,profile,-.24)
+ badge={image:face.toDataURL('image/png'),name:profile.name,num:profile.num,country:profile.country||''}}
+ dialog((practice?'<h3>Practice · Unranked</h3>':'')+ticket(run,badge)+picks.map((p,i)=>'<button class="recap" data-kick="'+i+'"><span>'+(i+1)+' · '+(p?.name||'No answer')+'</span><span>'+(p?.title||'Miss')+' · '+(p?.points||0)+'</span></button>').join(''),!practice)
  if(practice)return
  try{
-  const png=await makePNG(run)
+  const png=await makePNG(run,badge)
   if(request!==revision)return
   cardFile=new File([png],'kickillion-'+number+'.png',{type:'image/png'})
   $('share').disabled=$('download').disabled=false
@@ -313,3 +330,154 @@ $('textShare').onclick=async()=>{
   $('feedback').textContent='Copy this to your group chat.'
  }
 }
+
+const lv=()=>level(profile.xp)
+const progress=()=>lv()===100?'MAX':(profile.xp-xpAt(lv()))+' / '+(xpAt(lv()+1)-xpAt(lv()))+' XP'
+let client,uid,version=0,queue=Promise.resolve()
+function refreshBadge(){
+ $('identity').textContent=profile.mode?'LV '+lv():'Career'
+ for(const id of ['replayHome','replayEnd'])$(id).classList.toggle('locked',!premium)
+}
+function demo(html){dialog(html);$('modal').className='demo'}
+function hasNumber(n){return numberLevel(n)<=lv()||profile.gifts.includes('num:'+n)}
+function update(p){
+ premium=!!p.premium
+ Object.assign(profile,starter,{gifts:p.gifts,xp:p.xp,hits:p.hits,mode:premium?2:1},p.outfit)
+ for(const a of items)if(profile[a[0]]===a[1]&&!allowed(a))profile[a[0]]=starter[a[0]]
+ if(!hasNumber(profile.num))profile.num=47
+ world.change();refreshBadge()
+}
+async function rpc(args={},epoch=version){
+ if(epoch!==version||!uid)return
+ const {data,error}=await client.rpc('kick_career',args)
+ if(epoch!==version)return
+ if(error||!data){$('edition').textContent=label+' · '+(args.answers?'XP pending · reload to retry':'Career sync unavailable');return}
+ if(data.banned){premium=false;Object.assign(profile,starter);refreshBadge();world.change();$('edition').textContent='Account restricted';return}
+ update(data);$('edition').textContent=label
+}
+function sync(args){
+ const epoch=version
+ queue=queue.then(()=>rpc(args,epoch)).catch(()=>{if(epoch===version)$('edition').textContent=label+' · Career sync unavailable'})
+}
+function claim(){
+ if(uid&&saved.entries.length===7)sync({played:day,answers:saved.entries.map(a=>a?.name||null)})
+}
+function session(c,id){
+ if(uid===id&&client===c)return
+ version++;client=c;uid=id;premium=false;Object.assign(profile,starter);refreshBadge();world.change()
+ $('edition').textContent=label
+ if($('modal').className.includes('wardrobe'))$('modal').close()
+ if(uid){sync({});claim()}
+}
+$('identity').onclick=track
+refreshBadge()
+
+export {session}
+const flag=c=>c?Array.from(c,s=>String.fromCodePoint(s.charCodeAt(0)+127397)).join(''):''
+let section='kit',angle=-.32,inspect=null,page='locker'
+const allowed=a=>profile.gifts.includes(a[0]+':'+a[1])||owned(a,lv(),premium,profile.hits)
+const names={kit:'Kits',boots:'Boots',hair:'Hair',num:'Number',id:'Profile'}
+function icon(a){
+ const [k,,l,,base,,,s,t]=a
+ let pattern=''
+ if(k==='kit')for(let x=0;x<16;x++)for(let y=0;y<16;y++)if(motif(s,x,y))pattern+='<path d="M'+x+' '+y+'h1v1h-1z"/>'
+ const hair=['M3 9V4H5V2H15V4H17V9H14V6H6V9Z','M3 7V4H5V3H15V4H17V7Z','M3 9V3H1V1H14V3H17V9H14V6H5V9Z','M2 9V4H4V2H7V1H12V2H16V4H18V9H14V7H6V9Z','M8 11V4H9V0H12V4H13V11Z','M3 15V3H17V15H15V7H13V15H11V7H9V15H7V7H5V15Z','M3 8V0H17V8Z','M2 14V4H4V2H16V4H18V14H14V6H6V14Z','M3 9V4H5V0H8V5H12V0H15V4H17V9Z','M7 11V3H9V0H12V3H14V11Z'][s]
+ return '<svg viewBox="0 0 20 18" shape-rendering="crispEdges" aria-hidden="true" fill="#'+base+'">'+(k==='kit'?'<path d="M2 3H5V1H15V3H18V5H20V10H16V17H4V10H0V5H2Z"/><g transform="translate(4 1) scale(.75 1)" fill="#'+t+'">'+pattern+'</g><path fill="#101c33" d="M7 1h6v2h-1v1H8V3H7Z"/><path fill="#'+t+'" d="M0 9h4v1H0zM16 9h4v1h-4z"/>' : k==='boots'?'<path d="M1 4h5v2h4V4h2v3h3v2h4v5H1Z"/><path fill="#'+t+'" d="M1 12h18v2h-2v2h-2v-2H6v2H4v-2H1Z'+Array.from({length:1+s%4},(_,i)=>'M'+(3+i*3)+' 11l'+(s%3-1)*2+' -4h2l'+(1-s%3)*2+' 4Z').join('')+'"/>' : '<path fill="#e69c62" d="M4 5h12v8h-2v2H6v-2H4Z"/><path d="'+hair+'"/>')+'</svg>'
+}
+function tile(a,track=false){
+ const active=track?inspect===a:profile[a[0]]===a[1]
+ return '<button data-pick="'+items.indexOf(a)+'" class="gear '+(active?'worn ':'')+(a[6]?'paid':'')+'" style="--rare:'+colors[a[5]]+'">'+icon(a)+'<span>'+a[3]+'<small>'+(track?(allowed(a)?'Owned':'Locked')+' · '+names[a[0]]:active?'Equipped':rarity[a[5]])+'</small></span></button>'
+}
+function locker(){page='locker';inspect=null;section='kit';room()}
+function track(){page='track';inspect=null;room()}
+function portrait(){
+ if(!$('avatar'))return
+ const data={...profile}
+ if(inspect)data[inspect[0]]=inspect[1]
+ world.portrait($('avatar'),data,angle)
+}
+function room(){
+ const l=lv(),path=page==='track'
+ const stage=[9,24,49,74,99,100].findIndex(x=>l<=x)
+ demo('<div class="club"><div class="switcher"><button data-view="locker" class="'+(!path?'on':'')+'">Locker</button><button data-view="track" class="'+(path?'on':'')+'">Progression</button></div><div class="squad"><aside style="--wood:'+['#805239','#426380','#284e95','#594a97','#a06d3a','#d7a93e'][stage]+'"><div class="plate"></div><canvas id="avatar" tabindex="0" aria-label="Rotate player by dragging or using arrow keys" width="240" height="304"></canvas><small class="tip">Drag to rotate</small><div id="caption"></div></aside><section class="gearbox"><div class="status"><b>LV '+l+'</b><strong>'+title(l)+'</strong><span>'+progress()+'</span></div><progress max="'+(xpAt(l+1)-xpAt(l))+'" value="'+(l===100?2000:profile.xp-xpAt(l))+'"></progress><div id="collection"></div></section></div></div>')
+ $('modal').className='demo wardrobe'
+ if(!$('collection'))return
+ document.querySelector('.plate').textContent=flag(profile.country)+' '+profile.name+'  #'+profile.num
+ const out=$('collection')
+ if(path){
+ const fraction=l===100?0:(profile.xp-xpAt(l))/(xpAt(l+1)-xpAt(l))
+ out.innerHTML='<div id="road" class="road" tabindex="0" aria-label="Career rewards, scroll horizontally"><div class="runway" style="--pct:'+((l-1+fraction)/99*100)+'%"><div class="rail"><i></i></div>'+Array.from({length:100},(_,i)=>{
+ const nums=Array.from({length:99},(_,j)=>j+1).filter(n=>numberLevel(n)===i+1)
+ const bonus=nums.length?' · #'+(nums.length>3?nums[0]+'–'+nums.at(-1):nums.join(', ')):''
+ return '<div id="step'+(i+1)+'" class="step '+(i+1===l?'now':i<l?'past':'future')+'">'+tile(items[i*2],true)+'<div class="pin"><b>LV '+(i+1)+'</b><small>'+xpAt(i+1).toLocaleString('en-US')+' XP'+bonus+'</small></div>'+tile(items[i*2+1],true)+'</div>'
+ }).join('')+'</div></div><div class="railfoot"><span>'+profile.xp.toLocaleString('en-US')+' XP · '+(l===100?'Max level':(xpAt(l+1)-profile.xp)+' to LV '+(l+1))+'</span><button data-now>Find me</button></div>'
+ const road=$('road')
+ if(road){
+  road.onwheel=e=>{if(!e.ctrlKey&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();road.scrollLeft+=e.deltaY*(e.deltaMode===1?18:1)}}
+  let drag,block=false
+  road.onpointerdown=e=>{if(e.pointerType!=='mouse'||e.button)return;block=false;drag=[e.clientX,road.scrollLeft];e.preventDefault()}
+  road.onpointermove=e=>{if(!drag||!e.buttons)return;const dx=e.clientX-drag[0];if(Math.abs(dx)>4&&!block){block=true;road.setPointerCapture(e.pointerId)}if(block)road.scrollLeft=drag[1]-dx}
+  road.onpointerup=road.onpointercancel=()=>{drag=null}
+  road.addEventListener('click',e=>{if(block&&e.detail)e.stopPropagation();block=false},true)
+  jump()
+ }
+ }else{
+ const own=items.filter(a=>a[0]===section&&allowed(a))
+ out.innerHTML='<div class="categories">'+Object.keys(names).map(k=>'<button data-type="'+k+'" class="'+(section===k?'on':'')+'">'+names[k]+'</button>').join('')+'</div><div class="inventory">'+(section==='id'?'<label>Shirt name<input id="alias" maxlength="12"></label><label>Nationality<select id="nation"><option value="">No flag</option></select></label><button data-apply>Save profile</button><p id="reason"></p>':section==='num'?Array.from({length:99},(_,i)=>i+1).filter(n=>hasNumber(n)).map(n=>'<button data-num="'+n+'" class="'+(n===profile.num?'on':'')+'">'+n+'</button>').join(''):'<p>'+own.length+' owned · Tap to equip</p><div class="owned">'+own.map(a=>tile(a)).join('')+'</div>')+'</div>'
+ if(section==='id'){
+ $('alias').value=profile.name
+ const regions=new Intl.DisplayNames(['en'],{type:'region'}),select=$('nation')
+  const codes='AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW'.split(' ')
+ for(const c of codes.sort((a,b)=>regions.of(a).localeCompare(regions.of(b))))select.add(new Option(flag(c)+' '+regions.of(c),c))
+ select.value=profile.country||''
+ }
+ }
+ const avatar=$('avatar')
+ let drag,frame=0
+ function renderTurn(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(avatar===$('avatar'))portrait()})}
+ avatar.onpointerdown=e=>{if(e.button||drag)return;avatar.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,start:angle};e.preventDefault()}
+ avatar.onpointermove=e=>{if(drag?.id===e.pointerId){angle=drag.start+(e.clientX-drag.x)*Math.PI*2/Math.max(180,avatar.clientWidth*1.6);renderTurn()}}
+ avatar.onlostpointercapture=avatar.onpointercancel=avatar.onpointerup=e=>{if(drag?.id===e.pointerId)drag=null}
+ avatar.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();angle+=(e.key==='ArrowRight'?1:-1)*Math.PI/12;renderTurn()}}
+ caption();portrait()
+}
+function caption(){$('caption').textContent=inspect?inspect[3]+' · '+rarity[inspect[5]]:page==='track'?'Tap a reward to try it on':premium?'★ Premium active':profile.mode?'My locker':'Sign in to equip'}
+function jump(){
+ const road=$('road'),row=$('step'+lv())
+ road.scrollLeft=row.parentElement.offsetLeft+row.offsetLeft+row.offsetWidth/2-road.clientWidth/2
+}
+function equip(){const {kit,hair,boots,num,name,country}=profile;sync({loadout:{kit,hair,boots,num,name,country}});world.change();const box=document.querySelector('.inventory'),pos=box?.scrollTop;room();if(box)document.querySelector('.inventory').scrollTop=pos}
+$('details').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return
+ const d=b.dataset
+ if(d.view){page=d.view;inspect=null;room()}
+ if(d.type){section=d.type;room()}
+ if(d.now!==undefined)jump()
+
+ if(page==='locker'&&!profile.mode&&(d.pick||d.num||d.apply!==undefined)){
+ $('modal').close()
+ if(!$('account').hidden)$('account').click()
+ else dialog('<p>Sign in on HTTPS to equip items.</p>')
+ return
+ }
+ if(d.pick){
+ const a=items[+d.pick]
+ if(page==='track'){
+ inspect=a;document.querySelectorAll('.road .worn').forEach(x=>x.classList.remove('worn'));b.classList.add('worn');portrait();caption()
+ }else if(allowed(a)){profile[a[0]]=a[1];equip()}
+ }
+ if(d.num&&hasNumber(+d.num)){profile.num=+d.num;equip()}
+ if(d.apply!==undefined){
+ const n=$('alias').value.trim().toUpperCase()
+ if(!/^[A-Z]{2,12}$/.test(n)||/FUCK|SHIT|BITCH|CUNT|NAZI|NIGG|FAGG|HITLER/.test(n)){$('reason').textContent='Choose a suitable name with 2–12 letters.';return}
+ profile.name=n;profile.country=$('nation').value;equip();$('reason').textContent='Saved'
+ }
+})
+$('locker').onclick=locker
+$('progression').onclick=track
+document.addEventListener?.('click',e=>{
+ const b=e.target.closest?.('button')
+ if(!b||b.disabled||['sound','mute','play','kick'].includes(b.id))return
+ const d=b.dataset
+ uiClick(b.id==='close'?'close':(d.pick&&page==='locker')||d.num||d.apply?'equip':d.view||['locker','identity','premium','stats','archive','ranks','help'].includes(b.id)?'open':'tap')
+},true)

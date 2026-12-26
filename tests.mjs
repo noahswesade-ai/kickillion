@@ -27,7 +27,7 @@ import {runInNewContext} from 'node:vm'
 import fs from 'node:fs'
 test('round controller, retries, expiry and replay with simulated clock and renderer',async()=>{
  const template=fs.readFileSync('template.html','utf8')
- const nodes=Object.fromEntries([...template.matchAll(/id="(\w+)"/g)].map(([,id])=>[id,{style:{},classList:{toggle(){}},blur(){},focus(){},select(){},reset(){}}]))
+ const nodes=Object.fromEntries([...template.matchAll(/id="(\w+)"/g)].map(([,id])=>[id,{addEventListener(){},style:{},classList:{toggle(){}},blur(){},focus(){},select(){},reset(){}}]))
  let now=0,tick,renders=0
  const storage=new Map()
  const env={localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},document:{getElementById:id=>nodes[id],createElement:()=>({getContext:()=>({fillRect(){},fillText(){}})})},
@@ -246,7 +246,7 @@ test('corrected Day 2 winner and accepted abbreviations',()=>{
  assert.equal(lookup('Matthias Sammer',4).name,'Matthias Sammer')
 })
 test('the production launcher loads Day 3 before creating cards, counters and ticket',async()=>{
- const nodes=Object.fromEntries([...fs.readFileSync('template.html','utf8').matchAll(/id="(\w+)"/g)].map(([,id])=>[id,{style:{},classList:{toggle(){}},blur(){},focus(){},select(){},reset(){}}]))
+ const nodes=Object.fromEntries([...fs.readFileSync('template.html','utf8').matchAll(/id="(\w+)"/g)].map(([,id])=>[id,{addEventListener(){},style:{},classList:{toggle(){}},blur(){},focus(){},select(){},reset(){}}]))
  const data=JSON.parse(fs.readFileSync('docs/2026-12-26.json'))
  let tick,now=0
  const env={document:{addEventListener(){},getElementById:id=>nodes[id]},window:{addEventListener(){}},setInterval(){},AbortSignal,
@@ -288,4 +288,19 @@ test('short forms, nicknames and corrections',()=>{
  assert.equal(lookup('austria',3).points,45)
  assert.equal(lookup('sheffield',1).points,45)
  assert.equal(lookup('burnley',1).points,100)
+})
+import {items,level,xpAt,owned} from './career.js'
+test('career awards and admin catalogue stay aligned',()=>{
+ const sql=fs.readFileSync('supabase/setup.sql','utf8')
+ assert.equal(xpAt(100),60885)
+ for(let i=1;i<=100;i++){
+ assert.equal(level(xpAt(i)),i)
+ assert.equal(items.filter(a=>a[2]===i&&a[6]).length,1)
+ }
+ for(const a of items){
+ assert.ok(sql.includes("('"+a[0]+":"+a[1]+"',"))
+ if(a[6])assert.equal(owned(a,100,false,5),false)
+ }
+ assert.equal(owned(items.at(-1),100,true,4),false)
+ assert.equal(owned(items.at(-1),1,false,5),true)
 })

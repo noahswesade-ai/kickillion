@@ -9,7 +9,7 @@ export function shareText(run){
 }
 // Frequencies indexed by whole score. Tied scores share the same top fraction.
 // The shipped demo is a fixed synthetic distribution, never a global result.
-const sample=Array.from({length:701},(_,n)=>Math.round(1000*Math.exp(-.5*((n-225)/86)**2)))
+export const sample=Array.from({length:701},(_,n)=>Math.round(1000*Math.exp(-.5*((n-225)/86)**2)))
 export function rank(score,freq){
  const count=freq.reduce((a,b)=>a+b,0)
  if(!count)return null
@@ -34,7 +34,7 @@ function label(str,x,y,unit,fill='#fffae5'){
  })
  return '<path transform="translate('+(x-(str.length*6-1)*unit/2)+' '+y+') scale('+unit+')" fill="'+fill+'" d="'+d+'"/>'
 }
-export function pitchCard(run){
+export function pitchCard(run,badge){
  const score=total(run)
  const stripes=Array.from({length:10},(_,i)=>'<rect x="'+(12+33.6*i)+'" y="12" width="34" height="414" fill="'+(i%2?'#12733c':'#106334')+'"/>').join('')
  const kicks=run.map((i,n)=>{
@@ -57,26 +57,34 @@ export function pitchCard(run){
  <circle cx="180" cy="252" r="44" opacity=".45"/>
  <path d="M12 28q16 0 16-16M332 12q0 16 16 16M12 410q16 0 16 16M332 426q0-16 16-16"/>
  </g>
- ${logo().replace('<svg ','<svg x="55" y="22" width="250" height="73" ')}
- ${label(score+' PTS',180,107,5.6,'#042f1c')}${label(score+' PTS',180,103,5.6)}
+ ${logo().replace('<svg ','<svg x="22" y="24" width="211" height="62" ')}
+ ${label(score+' PTS',128,93,4.7,'#042f1c')}${label(score+' PTS',128,90,4.7)}
+ ${badge?playerBadge(badge):''}
  <path fill="#062c23" opacity=".88" d="M20 349H340V378H20Z"/>
  <path stroke="#fffcdd" stroke-dasharray="3 4" d="M25 344H335"/>
  ${kicks}
  <path d="M98 398H262V420H98Z" fill="#052f20"/>${label('DAY '+number,180,403,1.55)}
  </svg>`
 }
-export function ticket(run){
+export function ticket(run,badge){
  const score=total(run)
  const bars=Array.from({length:70},(_,i)=>'<rect x="'+(i*10)+'" y="'+(116-sample[i*10+5]*.105)+'" width="8" height="'+sample[i*10+5]*.105+'" fill="'+(i*10+5>=score?'#ff8b38':'#ccffcf')+'"/>').join('')
  const buttons=run.map((level,i)=>'<button class="laneTap" data-kick="'+i+'" aria-label="Kick '+(i+1)+' · '+(tiers[level]?.title||'Miss')+' · View answers"><span>'+(i+1)+'</span></button>').join('')
- return '<p class="hint">Tap a ball to see all answers</p><div class="pitchMap">'+pitchCard(run)+'<div class="laneButtons">'+buttons+'</div></div><div class="percent">DEMO · TOP '+rank(score,sample)+'%</div><svg viewBox="-6 0 712 125" role="img" aria-label="Sample score curve"><g>'+bars+'</g><path stroke="#ffce41" stroke-width="5" d="M'+score+' 6V120"/><circle cx="'+score+'" cy="7" r="6" fill="#ffce41"/></svg><div class="scale"><span>0</span><span>700</span></div><p>Simulated scores · Global ranking offline</p>'
+ return '<p class="hint">Tap a ball to see all answers</p><div class="pitchMap">'+pitchCard(run,badge)+'<div class="laneButtons">'+buttons+'</div></div><div class="percent">DEMO · TOP '+rank(score,sample)+'%</div><svg viewBox="-6 0 712 125" role="img" aria-label="Sample score curve"><g>'+bars+'</g><path stroke="#ffce41" stroke-width="5" d="M'+score+' 6V120"/><circle cx="'+score+'" cy="7" r="6" fill="#ffce41"/></svg><div class="scale"><span>0</span><span>700</span></div><p>Simulated scores · Global ranking offline</p>'
 }
-export async function makePNG(run){
+export async function makePNG(run,badge){
  const image=new Image()
- image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(pitchCard(run))
+ image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(pitchCard(run,badge))
  await image.decode()
  const canvas=document.createElement('canvas')
  canvas.width=1080;canvas.height=1314
  canvas.getContext('2d').drawImage(image,0,0)
  return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('PNG export unavailable')),'image/png'))
+}
+
+function playerBadge({image,name,num,country}){
+ const code=/^[A-Z]{2}$/.test(country)?country:''
+ const flag=Array.from(code,c=>String.fromCodePoint(c.charCodeAt(0)+127397)).join('')
+ const line=[flag,code,String(name).replace(/[^A-Z]/g,'').slice(0,12),'#'+Number(num)].filter(Boolean).join(' ')
+ return '<ellipse cx="284" cy="147" rx="39" ry="6" fill="#053d28"/><image href="'+image+'" x="228" y="16" width="112" height="142"/><rect x="22" y="131" width="212" height="24" fill="#042f22"/><text x="128" y="148" text-anchor="middle" fill="#ffef9a" font-family="monospace" font-size="13" font-weight="bold">'+line+'</text>'
 }

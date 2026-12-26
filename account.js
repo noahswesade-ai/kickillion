@@ -1,9 +1,10 @@
 import {createClient} from '@supabase/supabase-js'
-export function connect(){
- const {auth}=createClient('https://cwmyyydmekfcyihisqaz.supabase.co','sb_publishable_RLTv9ZD20siVljBXQXdfIA_1VkNv7j8',{
+export function connect(session){
+ const client=createClient('https://cwmyyydmekfcyihisqaz.supabase.co','sb_publishable_RLTv9ZD20siVljBXQXdfIA_1VkNv7j8',{
   auth:{storageKey:'kickillion-auth-v1',flowType:'pkce',detectSessionInUrl:false}
  })
- setupAccount(auth,document)
+ setupAccount(client.auth,document)
+ client.auth.onAuthStateChange((_,s)=>setTimeout(()=>session(client,s?.user?.id||null),0))
 }
 export function setupAccount(auth,doc){
  const $=id=>doc.getElementById(id)

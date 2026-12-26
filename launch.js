@@ -15,7 +15,8 @@ async function launch(){
   }
  }
  play.disabled=false
- await import('./game.js')
+ const game=await import('./game.js')
+ if(typeof document.querySelector==='function'&&location.protocol==='https:')import('./account.js').then(m=>m.connect(game.session)).catch(()=>{document.getElementById('account').hidden=true})
  if(location.protocol!=='file:'){
   const rollover=()=>{if(vienna()!==date&&document.getElementById('quiz').hidden&&document.getElementById('result').hidden)location.reload()}
   setInterval(rollover,1000)
@@ -23,6 +24,3 @@ async function launch(){
  }
 }
 launch()
-if(typeof document.querySelector==='function'&&location.protocol==='https:'&&new URLSearchParams(location.search).get('accounts')==='preview'){
- import('./account.js').then(m=>m.connect()).catch(()=>{document.getElementById('account').hidden=true})
-}

@@ -1,7 +1,8 @@
+import {paint,findItem,motif} from './career.js'
 import {effects} from './effects.js'
 import * as T from 'three'
 const pi=Math.PI,sin=Math.sin,cos=Math.cos
-export function pitch(canvas){
+export function pitch(canvas,profile){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
  renderer.setPixelRatio(Math.min(1.7,devicePixelRatio))
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(49,1,.04,290)
@@ -111,29 +112,93 @@ export function pitch(canvas){
   houses.setMatrixAt(i,new T.Matrix4().makeScale(w,h,d).setPosition(x,y,z))
   houses.setColorAt(i,new T.Color(c.isMaterial?0xfff5b0:c))
  });scene.add(houses)
- const hero=group(),trunk=group(hero,0,.89,0)
- const skin=0xe59653,hair=0x251821,shirt=0xdf1425,shorts=0x142344
+function player(parent,profile){
+ const hero=group(parent),trunk=group(hero,0,.89,0)
+ const skin=0xe59653,hair=paint('hair',profile.hair),shirt=paint('kit',profile.kit),shorts=0x142344
+ const kit=findItem('kit',profile.kit),cut=findItem('hair',profile.hair),shoe=findItem('boots',profile.boots)
+ const trim=parseInt(kit[8],16),edge=parseInt(shoe[8],16)
  box(trunk,shirt,0,.35,0,.7,.74,.39)
  box(trunk,shorts,0,-.045,0,.68,.19,.38)
  box(trunk,skin,0,1.025,0,.59,.56,.54)
- box(trunk,hair,0,1.275,0,.64,.21,.6)
- box(trunk,hair,0,1.077,.098,.64,.32,.425)
- box(trunk,hair,-.08,1.39,.01,.46,.075,.53)
+ const style=cut[7],highlight=parseInt(cut[8],16)
+ box(trunk,hair,0,1.27,0,.625,.132,.57)
+ if([4,8,9].includes(style)){
+  for(let i=0;i<7;i++){
+   const h=.14+(.32-Math.abs(i-3)*.07)*(i%2?.78:1)
+   for(const x of style===8?[-.16,.16]:[0]){
+    box(trunk,hair,x,1.32+h/2,(i-3)*.09,.135,h,.105)
+    box(trunk,highlight,x,1.32+h,(i-3)*.09,.139,.05,.106)
+   }
+  }
+  if(style===9)box(trunk,hair,0,1.08,.287,.15,.39,.09)
+ }else{
+  box(trunk,hair,0,1.15,.115,.615,style===1?.14:.3,.36)
+  if(style===2)box(trunk,hair,-.06,1.4,-.14,.55,.2,.39)
+  if(style===3)for(let i=-2;i<=2;i++)for(let j=-1;j<=1;j++)box(trunk,hair,i*.145,1.34+.055*((i+j)&1),j*.22,.19,.23,.245)
+  if(style===5)for(let i=-2;i<=2;i++){box(trunk,hair,i*.12,1.1,.318,.08,.56,.11);box(trunk,highlight,i*.12,.86,.318,.085,.06,.12)}
+  if(style===6)box(trunk,hair,0,1.44,0,.65,.31,.59)
+  if(style===7)box(trunk,hair,0,1.05,.29,.61,.62,.15)
+ }
+ box(trunk,trim,0,.7,0,.36,.065,.406)
+ for(const side of [-1,1]){
+ const map=texture(64,64,c=>{
+ c.fillStyle='#'+kit[4];c.fillRect(0,0,64,64);c.fillStyle='#'+kit[8]
+ for(let x=0;x<16;x++)for(let y=0;y<16;y++)if(motif(kit[7],x,y))c.fillRect(x*4,y*4,4,4)
+ if(kit[2]>35){c.fillStyle='#ffffff45';for(let i=0;i<64;i+=8)c.fillRect(i,0,1,64)}
+ if(kit[2]>70){c.fillStyle='#ffdc78';c.fillRect(0,60,64,3);c.fillRect(0,0,3,64);c.fillRect(61,0,3,64)}
+ })
+ const panel=mesh(trunk,new T.PlaneGeometry(.7,.74),new T.MeshLambertMaterial({map}),0,.35,side*.196)
+ if(side<0)panel.rotation.y=pi
+ }
  const legs=[],arms=[]
  for(let s of [-1,1]){
   box(trunk,0x131221,s*.16,1.04,-.274,.05,.083,.01)
   box(trunk,skin,s*.3,.99,.02,.073,.12,.12)
   const arm=group(trunk,s*.445,.64,0);arm.rotation.z=s*.1;arms.push(arm)
-  box(arm,shirt,0,-.089,0,.205,.28,.36);box(arm,skin,0,-.455,0,.194,.46,.265)
+  box(arm,trim,0,-.214,0,.21,.046,.366);box(arm,shirt,0,-.089,0,.205,.28,.36);box(arm,skin,0,-.455,0,.194,.46,.265)
   const leg=group(hero,s*.183,.845,0);legs.push(leg)
   box(leg,shorts,0,-.134,0,.313,.279,.36);box(leg,skin,0,-.38,0,.228,.25,.256)
-  box(leg,white,0,-.61,0,.23,.27,.25);box(leg,white,0,-.758,-.065,.271,.175,.42)
+  box(leg,trim,0,-.526,0,.235,.05,.255)
+  box(leg,edge,0,-.834,-.065,.283,.047,.43)
+  for(let i=0;i<1+shoe[7]%4;i++){
+   const mark=box(leg,edge,0,-.754,.088-i*.075,.283,.115,.043)
+   mark.rotation.x=(shoe[7]%3-1)*.52
+  }
+  if(shoe[7]>3)box(leg,edge,0,-.73,-.235,.276,.106,.1)
+  if(shoe[7]>6)box(leg,0xffdb74,0,-.69,.097,.281,.09,.115)
+  box(leg,white,0,-.61,0,.23,.27,.25);box(leg,paint('boots',profile.boots),0,-.758,-.065,.271,.175,.42)
  }
  const print=texture(512,512,c=>{
-  c.fillStyle='#fff9dc';c.textAlign='center';c.font='900 83px Arial';c.fillText('RAREALDO',256,100,488)
-  c.font='900 397px Arial';c.fillText('10',246,456,462)
+  c.shadowColor='#081326';c.shadowBlur=14;c.shadowOffsetY=6;c.fillStyle='#fff9dc' ;c.textAlign='center';c.font='900 83px Arial';c.fillText(profile.name,256,100,488)
+  c.font='900 397px Arial';c.fillText(String(profile.num),246,456,462)
  })
  mesh(trunk,new T.PlaneGeometry(.61,.65),new T.MeshBasicMaterial({map:print,transparent:true}),0,.36,.198)
+ return {hero,trunk,legs,arms}
+ }
+ let {hero,trunk,legs,arms}=player(scene,profile)
+ function remove(g){
+ g.removeFromParent()
+ g.traverse(o=>{if(o.geometry&&o.geometry!==cube){o.geometry.dispose();o.material.map.dispose();mats.delete(o.material);o.material.dispose()}})
+ }
+ function change(){remove(hero);({hero,trunk,legs,arms}=player(scene,profile))}
+ let studio,model,modelKey
+ function portrait(out,data,angle){
+ if(!studio){studio=new T.WebGLRenderer({alpha:true,antialias:false});studio.setSize(240,304,false)}
+ const key=JSON.stringify([data.kit,data.hair,data.boots,data.name,data.num])
+ if(key!==modelKey){
+  if(model)remove(model.hero)
+  const room=new T.Scene(),eye=new T.OrthographicCamera(-1.22,1.22,1.545,-1.545,.01,20)
+  eye.position.set(0,1.68,6);eye.lookAt(0,1.31,0)
+  const sun=new T.DirectionalLight(0xfff8ea,2.1);sun.position.set(3,5,4)
+  room.add(new T.HemisphereLight(0xfff5ec,0xbecbff,1.65),sun)
+  model={...player(room,data),room,eye};modelKey=key
+ }
+ model.hero.rotation.y=angle
+ studio.render(model.room,model.eye)
+ const ctx=out.getContext('2d')
+ ctx.clearRect(0,0,out.width,out.height)
+ ctx.drawImage(studio.domElement,0,0)
+ }
  const ball=group()
  // One solid opaque surface. Project the twelve pentagons onto the sphere.
  const poles=new T.IcosahedronGeometry(1).attributes.position
@@ -192,5 +257,5 @@ export function pitch(canvas){
   sky.position.copy(camera.position)
   renderFlight(renderer,scene,camera,ball,p,t)
  }
- return {draw,resize}
+ return {draw,resize,portrait,change}
 }

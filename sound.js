@@ -19,8 +19,9 @@ export function unlock(){
  if(ctx.state!=='running')ctx.resume().catch(console.warn)
 }
 export function toggle(){
- unlock();muted=!muted
+ unlock();if(!muted)uiClick("off");muted=!muted
  if(master)master.gain.setTargetAtTime(muted?0:.88,ctx.currentTime,.015)
+ if(!muted)uiClick("on")
  return muted
 }
 export function kickoff(){
@@ -50,4 +51,15 @@ export function strike(level){
 export function crowd(level){
  if(level===0)play('aww',1)
  if(level>=2)play('roar',[0,0,.37,.66,.94][level],[1,1,1.12,1,.93][level])
+}
+export function uiClick(kind='tap'){
+ if(muted)return
+ unlock()
+ if(!ctx)return
+ const [from,to,duration]=({tap:[830,590,.047],open:[550,920,.075],equip:[720,1350,.095],turn:[360,470,.038],close:[620,310,.06],off:[730,230,.055],on:[390,930,.08]})[kind]
+ const t=ctx.currentTime,osc=ctx.createOscillator(),v=ctx.createGain()
+ osc.type='square';osc.frequency.setValueAtTime(from,t);osc.frequency.setValueAtTime(to,t+duration*.41)
+ v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.034,t+.003);v.gain.exponentialRampToValueAtTime(.0001,t+duration)
+ osc.connect(v);v.connect(master);osc.start(t);osc.stop(t+duration+.001)
+ osc.onended=()=>{osc.disconnect();v.disconnect()}
 }

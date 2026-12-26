@@ -206,3 +206,140 @@ h3{font-size:17px;line-height:1.5}#close{font-size:16px;padding:3px}
 #premium{margin-right:auto}
 #home nav:has(#account:not([hidden])) #premium{margin-right:0}
 @media(max-width:370px){#home nav{gap:3px}#account{padding:0 6px;font-size:9px}}
+
+#home footer{bottom:max(8px,env(safe-area-inset-bottom))}
+#home nav{align-items:center}
+#identity{width:auto;max-width:35%;padding:0 10px;font:9px Arcade;overflow:hidden;margin-right:auto}
+#identity progress{display:block;width:100%;height:7px;accent-color:#ccff34;margin:5px 0}
+#home #premium{margin:0;color:#ffdb40}
+#home #account{margin:0}
+#home #play{background:#d6ff31;color:#101932;box-shadow:inset 0 -6px #93b42c,inset 0 0 0 3px #f4ffc0;text-shadow:none}
+#home footer small{margin:8px 0}
+.dock{display:flex;max-width:350px;margin:auto;background:#091536;border:2px solid #fff2cc;box-shadow:0 0 0 3px #091536}
+.dock button{flex:1;display:grid;justify-items:center;gap:4px;padding:5px 0;font:8px Arcade;text-transform:uppercase}
+.dock svg{width:20px;height:20px}
+.demo{background:#0b1939;color:#fff4db;padding:14px;border:3px solid #f4dfa5}
+.demo .modalTop{background:#0b1939}
+.demo button:not(#close),.demo input{font:700 15px Body;padding:10px;margin:3px;background:#213966;border:2px solid #56719e;color:white;min-height:40px}
+.demo button.active{background:#dcff43;color:#11193b}
+.demo button.gold{border-color:#ffcc42;color:#ffdc76}
+.demo p{font:600 15px/1.45 Body}
+.demo h3{color:#dfff49;margin:10px 0}
+.demo input{width:95%}
+.demo .row{display:flex;justify-content:space-between;padding:7px;border-bottom:1px solid #ffffff30}
+@media(max-height:650px){#home footer p{display:none}.dock button{padding:3px}.dock svg{height:16px}}
+#modal.wardrobe{width:min(96vw,800px);max-height:97dvh;background:#09152d;color:#eef6ff;padding:10px;border:3px solid #6784af;box-shadow:0 6px #030921,inset 0 0 0 3px #142b50;font-size:10px}
+.wardrobe .modalTop{margin:0;background:#09152d;padding:4px 0 9px}
+.wardrobe .modalTop svg{width:128px}
+#modal.demo button:not(#close),#modal.demo p,#modal.demo input,#modal.demo select,.club small,.club label,.club .gear span,.club .status span,.club .plate,.club #caption{font:700 14px/1.3 Body,Arial!important;box-shadow:none;text-shadow:none}
+#modal .club button:not(#close){padding:8px;margin:0;border:2px solid #34517c;background:#142b50;color:white;min-height:36px}
+#modal .club button:hover{filter:brightness(1.23)}
+#modal .club button.on{background:#bcff60;color:#101c35;border-color:#deff9e;box-shadow:inset 0 -3px #89bf3d}
+.switcher,.categories,.squad,.owned,.step,.trackhead,.status{display:grid;gap:6px;align-items:center}
+.switcher{grid-template-columns:1fr 1fr;margin-bottom:9px}
+.squad{grid-template-columns:36% minmax(0,1fr);align-items:stretch;gap:12px}
+.club aside{position:relative;display:grid;place-items:center;align-content:center;min-height:320px;background:linear-gradient(to bottom,#0b142d66,transparent 28%,transparent 73%,#080f21bb 74%),repeating-linear-gradient(90deg,transparent 0 23%,#091326 23% 25%),linear-gradient(to bottom,var(--wood) 12%,#112344 12% 16%,var(--wood) 16% 66%,#e0ad6c 66% 69%,#563520 69% 72%,#142239 72%);box-shadow:inset 0 0 38px #091028}
+.club aside:before{content:'';position:absolute;inset:8% 18% 22%;background:linear-gradient(#10213b,#30517c);border:6px solid #09152d;box-shadow:inset 0 5px #b6faff,inset 0 20px 25px #60ccff66}
+#avatar{position:relative;inset:auto;width:min(100%,240px);height:auto;image-rendering:pixelated;filter:drop-shadow(4px 6px #060e2044)}
+.plate,#caption{position:relative;background:#09162d;color:#ffda69;padding:5px 9px;text-align:center;z-index:1}
+#caption{color:white;margin:6px}
+.spin{position:absolute;top:50%;left:2%;right:2%;display:flex;justify-content:space-between}
+.club .gearbox{position:static;min-width:0;padding:5px;text-align:center;inset:auto}
+.status{grid-template-columns:auto 1fr auto;text-align:left;color:#c5ff76}
+.status strong{font:24px/1 Title!important;color:white}
+.club progress{display:block;width:100%;height:10px;margin:7px 0 12px;accent-color:#baff52}
+.categories{grid-template-columns:repeat(5,1fr);gap:3px}
+#modal .club .categories button:not(#close){padding:4px 1px;font-size:13px!important}
+.inventory,.road{position:relative;height:min(46dvh,385px);overflow:auto;overscroll-behavior:contain;scrollbar-color:#45618b #0b1939}
+.inventory{padding:8px 0}
+.owned{grid-template-columns:repeat(3,1fr)}
+#modal .club button.gear{position:relative;background:linear-gradient(145deg,#213c68,#101e38);border-bottom:3px solid var(--rare);min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+#modal .club button.paid{border-color:#e7ad45;background:linear-gradient(135deg,#523c22,#241f29)}
+#modal .club button.worn{outline:2px solid #baff52;outline-offset:-4px}
+.gear svg{width:52px;filter:drop-shadow(2px 3px #03091e88)}
+.club .gear small{display:block;font-size:12px!important;color:var(--rare)}
+.step,.trackhead{grid-template-columns:34px repeat(2,minmax(0,1fr));padding:5px}
+.trackhead{color:#abe1ff}
+.trackhead b:last-child{color:#ffc652}
+.step{border-bottom:1px solid #375178}
+.step>small{grid-column:2/4;text-align:left;color:#98b3db;font-size:12px!important}
+.step.now{background:#194743;color:#bfff59}
+#modal .step button.gear{flex-direction:row;min-height:68px;padding:5px}
+.step svg{width:36px;flex-shrink:0}
+.club label{display:block;text-align:left;margin:12px 4px}
+#modal .inventory :is(input,select){display:block;width:100%;margin:5px 0;padding:9px;background:#1a3055;color:white;border:2px solid #547297}
+#modal .inventory button[data-num]{margin:2px;min-width:42px}
+@media(max-width:620px){
+.squad{grid-template-columns:100%;gap:3px}
+.club aside{min-height:0;height:clamp(125px,25dvh,204px);display:flex;justify-content:center}
+#avatar{height:100%;width:auto}
+.club aside:before{inset:2% 28% 16%}
+.plate,#caption{position:absolute;font-size:11px!important;max-width:31%;padding:4px;overflow-wrap:anywhere;left:1%;top:5%}
+#caption{left:auto;right:1%;margin:0}
+.spin{top:auto;bottom:6%}
+.inventory,.road{height:clamp(165px,calc(68dvh - 245px),380px)}
+.status strong{font-size:19px!important}
+#modal .step button.gear{flex-direction:column}
+.step,.trackhead{grid-template-columns:25px repeat(2,minmax(0,1fr))}
+.club .gear span{font-size:12px!important}
+#modal.wardrobe{padding:6px}
+}
+#avatar{touch-action:none;cursor:grab;user-select:none;z-index:1}
+#avatar:active,.club .road:active{cursor:grabbing}
+.club .tip{position:absolute;bottom:3%;z-index:2;pointer-events:none;background:#071832d9;padding:3px 7px;font-size:12px!important;color:#bae6ff}
+.club aside{padding-bottom:26px}
+.club aside .plate,.club #caption{pointer-events:none;z-index:2}
+#modal.wardrobe:has(.road){width:min(97vw,1010px)}
+.wardrobe:has(.road) .squad{grid-template-columns:29% minmax(0,1fr)}
+.club .road{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pinch-zoom;user-select:none;cursor:grab;--gap:190px;height:clamp(345px,53dvh,465px);background:radial-gradient(ellipse at center,#1c3e64 0%,transparent 72%),repeating-linear-gradient(120deg,#0d2140 0 16px,#0b1d39 16px 32px);border-block:2px solid #26476b;scrollbar-width:thin}
+.runway{position:relative;flex:none;display:flex;margin-inline:max(0px,calc(50% - var(--gap)/2))}
+.rail{position:absolute;top:50%;left:calc(var(--gap)/2);right:calc(var(--gap)/2);height:12px;background:#425678;box-shadow:0 0 0 3px #081529;transform:translateY(-50%)}
+.rail i{display:block;position:relative;width:var(--pct);height:100%;background:repeating-linear-gradient(115deg,#89dd46 0 8px,#bafe63 8px 15px);box-shadow:0 0 11px #a0ff4977}
+.rail i:after{content:'';position:absolute;right:-4px;top:-5px;width:7px;height:22px;background:#fff;box-shadow:0 0 12px #fff}
+.club .road .step{position:relative;flex:0 0 var(--gap);display:grid;grid-template-columns:100%;grid-template-rows:1fr 76px 1fr;gap:0;justify-items:center;align-items:center;padding:0;border:0;background:transparent}
+.step.now:before{content:'';position:absolute;inset:0 8%;background:linear-gradient(transparent,#98ff6722,transparent);border-inline:1px dashed #b3fa553d}
+.pin{position:relative;width:100%;display:grid;justify-items:center;align-content:center;height:100%}
+.pin b{padding:7px 8px;background:#233e67;border:3px solid #6784ac;box-shadow:0 3px #071326;color:#e2edff;font-size:10px;line-height:1}
+.past .pin b,.now .pin b{color:#102239;background:#baff52;border-color:#defba8}
+.now .pin b{box-shadow:0 0 0 3px #071326,0 0 20px #acff55}
+.pin small{position:absolute;top:calc(50% + 19px);font-size:12px!important;color:#bbd7f4}
+.now .pin small{color:#d4ff87}
+#modal .road .step button.gear{width:142px;height:92%;display:flex;flex-direction:column;gap:2px;box-shadow:0 4px #050f23,inset 0 0 24px #4baaff1a;background:radial-gradient(ellipse at center,#24466b,#0d1c36);border-bottom:3px solid var(--rare);padding:3px;cursor:pointer}
+#modal .road .step button.paid{border-color:#edb441;background:radial-gradient(ellipse at center,#654c24,#261c24)}
+.road .gear:before{content:'FREE';color:#99dbff;font:8px Arcade;line-height:1.6}
+.road .gear.paid:before{content:'★ PREMIUM';color:#ffdc75}
+.road .gear svg{height:clamp(35px,7dvh,68px);width:74px;min-height:0;filter:drop-shadow(0 3px #06142d) drop-shadow(0 0 7px color-mix(in srgb,var(--rare) 42%,transparent))}
+.road .gear span{line-height:1.1!important}
+.railfoot{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.railfoot span{font:700 14px Body!important;color:#c7ff77}
+@media(max-width:620px){
+.wardrobe:has(.road) .squad{grid-template-columns:100%}
+.club aside{padding-bottom:0}
+.club .tip{left:1%;font-size:10px!important}
+.club .road{--gap:160px;height:clamp(310px,46dvh,410px)}
+#modal .road .step button.gear{width:125px}
+.road .gear svg{height:clamp(29px,5dvh,50px)}
+}
+#modal.demo button:not(#close),#modal.demo .club button:not(#close),#modal.demo .club button.gear span,#modal.demo .club .categories button:not(#close){font:9px/1.55 Arcade,monospace!important;text-transform:uppercase;box-shadow:inset 0 2px #ffffff30,inset 0 -4px #0004,0 2px #060e20}
+#modal.demo .club button.gear span{font-size:8px!important;overflow-wrap:anywhere}
+#modal.demo .club button.gear{padding:6px 3px}
+#modal.demo .club button.gear.worn{outline:2px solid #bcff66;outline-offset:-3px}
+#modal.demo .club .categories button:not(#close){font-size:clamp(6px,1.7vw,8px)!important}
+#modal.demo .club .switcher button:not(#close){font-size:clamp(9px,2.4vw,12px)!important}
+#modal.demo .club button:active{transform:translateY(2px)}
+#modal.demo .club .road .gear span{font-size:8px!important}
+.road .gear small{font-size:11px!important}
+#modal.demo .club .road .gear:before{font:8px/1.1 Arcade!important}
+@media(min-height:740px) and (prefers-reduced-motion:no-preference){
+ .road .step.now .gear svg{animation:floatgear 2.4s ease-in-out infinite alternate}
+ .road .step.now .paid svg{animation-delay:-1.2s}
+ @keyframes floatgear{to{transform:translateY(-4px)}}
+}
+.club .runway{width:calc(100 * var(--gap))}.club .road .step{min-width:0}.club .gearbox{overflow:hidden}
+#home .dock button{display:block;min-height:32px;background:#1a3055;color:#fff4d5;border:2px solid #537197;box-shadow:inset 0 -4px #07132b}
+#home #identity{max-width:23%;padding:0 6px;font-size:8px}
+#home nav{gap:3px}
+#home #account{padding:0 5px;font-size:8px}
+#analyticsChoice{margin:auto;width:min(90vw,390px);padding:22px;background:#101d40;color:white;border:3px solid #64e7fa;text-align:center;font:17px/1.45 Body,sans-serif}
+#analyticsChoice::backdrop{background:#07133299}
+#analyticsChoice button{font:11px Arcade,monospace;padding:14px;background:#244682;color:white;border:2px solid white}
