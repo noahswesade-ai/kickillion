@@ -1,6 +1,7 @@
 import {trackDaily,preferences} from './analytics.js'
 import {xpAt,level,title,items,motif,owned,colors,rarity,paint,numberLevel,shirtsAt} from './career.js'
-import {day,number,vienna} from './daily.js'
+import {launchDays} from './archive.js'
+import {day,number,vienna,valid} from './daily.js'
 import {ticket,shareText,makePNG} from './ticket.js'
 import {complete,review,answers} from './review.js'
 let run=[],picks=[],currentKick=0,filter=-1
@@ -38,7 +39,8 @@ function show(id){
  $('stage').classList.toggle('opening',id==='home')
  for(const el of ['home','quiz','result'])$(el).hidden=el!==id
 }
-let practice=false
+let practice=false,archiveDay=null
+const todayCards=cards.slice()
 // Only enable after verified lifetime entitlement is available.
 let premium=false
 const key='kickillion:daily:'+day
@@ -65,6 +67,7 @@ function restore(){
  index=picks.length-1
 }
 function home(){
+ if(archiveDay){cards.splice(0,7,...todayCards);archiveDay=null}
  practice=false;state='home';show('home');readSave();restore()
  const done=index===6
  $('replayHome').hidden=!done
@@ -132,7 +135,46 @@ function dialog(html,isTicket=false){
 }
 $('close').onclick=()=>$('modal').close()
 $('modal').onclose=()=>{$('details').innerHTML=''}
-$('stats').onclick=()=>dialog('<h3>Kick stats</h3>'+history.length+' kicks · Best kick '+Math.max(0,...history)+' pts<p>'+tiers.map(t=>t.title+' × '+history.filter(n=>n===t.points).length).join('<br>')+'</p>On this device only.')
+$('stats').onclick=()=>dialog('<h3>Insights</h3>'+history.length+' kicks · Best kick '+Math.max(0,...history)+' pts<p>'+tiers.map(t=>t.title+' × '+history.filter(n=>n===t.points).length).join('<br>')+'</p>On this device only.')
+const dayDate=n=>new Date(Date.UTC(2026,11,23+n)).toISOString().slice(0,10)
+const dayId=n=>String(n).padStart(3,'0')
+$('ranks').onclick=()=>{
+ const scores=[]
+ for(let n=+number;n>0;n--){
+  try{
+   const entries=JSON.parse(localStorage.getItem('kickillion:daily:'+dayDate(n)))?.entries
+   if(entries?.length===7)scores.push({n,points:entries.reduce((sum,e)=>sum+(tiers[e?.level]?.points||0),0)})
+  }catch{}
+ }
+ scores.sort((a,b)=>b.points-a.points)
+ dialog('<h3>Personal bests</h3><p>Official results on this browser</p>'+(scores.length?scores.slice(0,10).map(({n,points},i)=>'<p>#'+(i+1)+' · Day '+dayId(n)+' · '+points+' pts</p>').join(''):'Finish a Daily Kick Off to rank your first result.')+'<p>Global rankings coming soon.</p>')
+}
+function archive(n){
+ if(n<1||n>=+number)return dialog('<h3>Previous questions</h3>No earlier editions yet.')
+ dialog('<h3>Previous questions</h3><div class="pastDays">'+Array.from({length:Math.min(7,n)},(_,i)=>'<button data-past="'+(n-i)+'">Day '+dayId(n-i)+' · '+dayDate(n-i)+'</button>').join('')+'</div>'+(n>7?'<button data-page="'+(n-7)+'">Older</button>':'')+(n<+number-1?'<button data-page="'+(n+7)+'">Newer</button>':''))
+}
+$('archive').onclick=()=>archive(+number-1)
+async function past(n){
+ if(!Number.isInteger(n)||n<1||n>=+number)return
+ dialog('<h3>Day '+dayId(n)+'</h3><p id="pastLoad">Loading questions…</p>')
+ const marker=$('pastLoad')
+ let previous=launchDays[n-1]
+ if(!previous){
+  try{
+   const date=dayDate(n),res=await fetch('./'+date+'.json',{signal:AbortSignal.timeout(10000)})
+   const sheet=await res.json()
+   if(!res.ok||!valid(sheet,date))throw Error()
+   previous=sheet.cards
+  }catch{marker.textContent='Edition unavailable. Try again later.';return}
+ }
+ if(!marker.isConnected||!$('modal').open)return
+ dialog('<h3>Day '+dayId(n)+'</h3><button id="pastPractice">'+(premium?'Play practice':'Premium · Replay')+'</button><p>Unranked · No XP</p>'+previous.map((c,i)=>'<p>'+(i+1)+'. '+questionHTML(c)+'<br>'+questionHTML({prompt:c.note})+'</p>').join('')+'<button data-page="'+(+number-1)+'">All days</button>')
+ $('pastPractice').onclick=()=>{
+  if(!premium)return previewPremium()
+  if(state!=='home')return
+  $('modal').close();archiveDay=dayId(n);cards.splice(0,7,...previous);practice=true;startRound(true)
+ }
+}
 $('help').onclick=()=>{dialog('<h3>How to play</h3>Play seven daily questions. Click to continue after each kick. Read for 3 seconds, then take 25 seconds to submit an answer. You can retry until your first accepted answer. Unusual answers fly farther.<p>'+tiers.map(t=>'<b>'+t.points+'</b> · '+t.title).join('<br>')+'</p>One run per browser each day. Results stay here. New questions at midnight in Vienna.<p><button id="privacyPrefs">Analytics settings</button></p>')
  const prefs=$('privacyPrefs')
  if(prefs){
@@ -163,7 +205,7 @@ function finishScreen(){
  state='result'
  const last=index===cards.length-1
  $('again').hidden=last
- $('replayEnd').hidden=!last
+ $('replayEnd').hidden=!last||!!archiveDay
  $('ticket').textContent=practice?'Practice ticket':'View today’s results'
  $('again').textContent=matchMedia('(pointer:coarse)').matches?'Tap to continue':'Click to continue'
  $('points').textContent=(last?(practice?'Practice ':'Full time '):'Total ')+total+' pts'
@@ -286,7 +328,7 @@ $('list').onclick=$('ticket').onclick=async()=>{
  face.width=240;face.height=304
  world.portrait(face,profile,-.24)
  badge={image:face.toDataURL('image/png'),name:profile.name,num:profile.num,country:profile.country||''}}
- dialog((practice?'<h3>Practice · Unranked</h3>':'')+ticket(run,badge)+picks.map((p,i)=>'<button class="recap" data-kick="'+i+'"><span>'+(i+1)+' · '+(p?.name||'No answer')+'</span><span>'+(p?.title||'Miss')+' · '+(p?.points||0)+'</span></button>').join(''),!practice)
+ dialog((practice?'<h3>Practice · Unranked</h3>':'')+ticket(run,badge,archiveDay||number)+picks.map((p,i)=>'<button class="recap" data-kick="'+i+'"><span>'+(i+1)+' · '+(p?.name||'No answer')+'</span><span>'+(p?.title||'Miss')+' · '+(p?.points||0)+'</span></button>').join(''),!practice)
  if(practice)return
  try{
   const png=await makePNG(run,badge)
@@ -357,7 +399,14 @@ async function rpc(args={},epoch=version){
  if(epoch!==version||!uid)return
  const {data,error}=await client.rpc('kick_career',args)
  if(epoch!==version)return
- if(error||!data){waiting('Sync failed · tap to retry');$('edition').textContent=label+' · '+(args.answers?'XP pending · reload to retry':'Career sync unavailable');return}
+ if(error||!data){
+  if(args.answers&&error?.code==='P0002'&&vienna()===day&&xpRetries++<6){
+   clearTimeout(retryXP)
+   retryXP=setTimeout(()=>{if(epoch===version&&vienna()===day)claim()},65000)
+   $('edition').textContent=label+' · XP pending · retrying'
+   return
+  }
+  waiting('Sync failed · tap to retry');$('edition').textContent=label+' · '+(args.answers?'XP pending · reload to retry':'Career sync unavailable');return}
  if(data.banned){waiting('Account restricted');premium=false;Object.assign(profile,starter);refreshBadge();world.change();$('edition').textContent='Account restricted';return}
  update(data);$('edition').textContent=label
 }
@@ -365,12 +414,14 @@ function sync(args){
  const epoch=version
  queue=queue.then(()=>rpc(args,epoch)).catch(()=>{if(epoch===version&&!profile.mode)waiting('Sync failed · tap to retry');if(epoch===version)$('edition').textContent=label+' · Career sync unavailable'})
 }
+let retryXP,xpRetries=0
 function claim(){
+ if(retryXP)clearTimeout(retryXP)
  if(uid&&saved.entries.length===7)sync({played:day,answers:saved.entries.map(a=>a?.name||null)})
 }
 function session(c,id){
  if(uid===id&&client===c)return
- version++;client=c;uid=id;premium=false;Object.assign(profile,starter);refreshBadge();world.change()
+ version++;xpRetries=0;client=c;uid=id;premium=false;Object.assign(profile,starter);refreshBadge();world.change()
  $('edition').textContent=label
  if($('modal').className.includes('wardrobe'))$('modal').close()
  if(uid){waiting('Loading career…');sync({});claim()}
@@ -456,6 +507,8 @@ function equip(){const {kit,hair,boots,num,name,country}=profile;sync({loadout:{
 $('details').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return
  const d=b.dataset
+ if(d.past)return past(+d.past)
+ if(d.page)return archive(+d.page)
  if(d.view){page=d.view;inspect=null;room()}
  if(d.type){section=d.type;room()}
  if(d.now!==undefined)jump()

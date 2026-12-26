@@ -139,7 +139,8 @@ const aliases={
  "Ruud van Nistelrooy":"RVN",
  "Jack Grealish":"Jack Peter Grealish"
 }
-const banks=cards.map((card,q)=>{
+const banks=new WeakMap()
+function makeBank(card,q){
 const keys=new Map()
 
 for(const [level,tier] of sheet(q).entries())for(const name of tier.names){
@@ -175,7 +176,7 @@ for(const [level,tier] of sheet(q).entries())for(const name of tier.names){
  keys.set(clean(name),{name,level,...tier})
 }
 return keys
-})
+}
 function distance(a,b){
  const d=Array.from({length:a.length+1},(_,i)=>[i])
  for(let j=1;j<=b.length;j++)d[0][j]=j
@@ -186,7 +187,9 @@ function distance(a,b){
  return d[a.length][b.length]
 }
 export function lookup(raw,q=0){
- const keys=banks[q]
+ const card=cards[q]
+ if(!banks.has(card))banks.set(card,makeBank(card,q))
+ const keys=banks.get(card)
  const s=clean(raw)
  if(s==='ronaldo'&&keys.has('ronaldo nazario')){
   if(keys.has('cr7'))return {message:'Which Ronaldo? Try CR7 or R9.'}

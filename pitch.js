@@ -145,7 +145,6 @@ function player(parent,profile){
  c.fillStyle='#'+kit[4];c.fillRect(0,0,64,64);c.fillStyle='#'+kit[8]
  for(let x=0;x<16;x++)for(let y=0;y<16;y++)if(motif(kit[7],x,y))c.fillRect(x*4,y*4,4,4)
  if(kit[2]>35){c.fillStyle='#ffffff45';for(let i=0;i<64;i+=8)c.fillRect(i,0,1,64)}
- if(kit[2]>70){c.fillStyle='#ffdc78';c.fillRect(0,60,64,3);c.fillRect(0,0,3,64);c.fillRect(61,0,3,64)}
  })
  const panel=mesh(trunk,new T.PlaneGeometry(.7,.74),new T.MeshLambertMaterial({map}),0,.35,side*.196)
  if(side<0)panel.rotation.y=pi

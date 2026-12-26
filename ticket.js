@@ -34,7 +34,7 @@ function label(str,x,y,unit,fill='#fffae5'){
  })
  return '<path transform="translate('+(x-(str.length*6-1)*unit/2)+' '+y+') scale('+unit+')" fill="'+fill+'" d="'+d+'"/>'
 }
-export function pitchCard(run,badge){
+export function pitchCard(run,badge,edition=number){
  const score=total(run)
  const stripes=Array.from({length:10},(_,i)=>'<rect x="'+(12+33.6*i)+'" y="12" width="34" height="414" fill="'+(i%2?'#12733c':'#106334')+'"/>').join('')
  const kicks=run.map((i,n)=>{
@@ -63,14 +63,14 @@ export function pitchCard(run,badge){
  <path fill="#062c23" opacity=".88" d="M20 349H340V378H20Z"/>
  <path stroke="#fffcdd" stroke-dasharray="3 4" d="M25 344H335"/>
  ${kicks}
- <path d="M98 398H262V420H98Z" fill="#052f20"/>${label('DAY '+number,180,403,1.55)}
+ <path d="M98 398H262V420H98Z" fill="#052f20"/>${label('DAY '+edition,180,403,1.55)}
  </svg>`
 }
-export function ticket(run,badge){
+export function ticket(run,badge,edition=number){
  const score=total(run)
  const bars=Array.from({length:70},(_,i)=>'<rect x="'+(i*10)+'" y="'+(116-sample[i*10+5]*.105)+'" width="8" height="'+sample[i*10+5]*.105+'" fill="'+(i*10+5>=score?'#ff8b38':'#ccffcf')+'"/>').join('')
  const buttons=run.map((level,i)=>'<button class="laneTap" data-kick="'+i+'" aria-label="Kick '+(i+1)+' · '+(tiers[level]?.title||'Miss')+' · View answers"><span>'+(i+1)+'</span></button>').join('')
- return '<p class="hint">Tap a ball to see all answers</p><div class="pitchMap">'+pitchCard(run,badge)+'<div class="laneButtons">'+buttons+'</div></div><div class="percent">DEMO · TOP '+rank(score,sample)+'%</div><svg viewBox="-6 0 712 125" role="img" aria-label="Sample score curve"><g>'+bars+'</g><path stroke="#ffce41" stroke-width="5" d="M'+score+' 6V120"/><circle cx="'+score+'" cy="7" r="6" fill="#ffce41"/></svg><div class="scale"><span>0</span><span>700</span></div><p>Simulated scores · Global ranking offline</p>'
+ return '<p class="hint">Tap a ball to see all answers</p><div class="pitchMap">'+pitchCard(run,badge,edition)+'<div class="laneButtons">'+buttons+'</div></div><div class="percent">DEMO · TOP '+rank(score,sample)+'%</div><svg viewBox="-6 0 712 125" role="img" aria-label="Sample score curve"><g>'+bars+'</g><path stroke="#ffce41" stroke-width="5" d="M'+score+' 6V120"/><circle cx="'+score+'" cy="7" r="6" fill="#ffce41"/></svg><div class="scale"><span>0</span><span>700</span></div><p>Simulated scores · Global ranking offline</p>'
 }
 export async function makePNG(run,badge){
  const image=new Image()

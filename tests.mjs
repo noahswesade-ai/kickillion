@@ -316,3 +316,20 @@ test('starter and every later jersey appear at their actual unlock level',()=>{
   assert.ok(fs.readFileSync('supabase/setup.sql','utf8').includes("('num:"+n+"','Jersey "+n+"',"+l+",false)"))
  }
 })
+import {launchDays} from './archive.js'
+test('past editions have independent answer banks and restore the live lookup',()=>{
+ const original=cards.slice()
+ try{
+  for(const past of launchDays){
+   assert.equal(past.length,7)
+   cards.splice(0,7,...past)
+   past.forEach((card,q)=>card.groups.forEach((group,l)=>group.forEach(name=>assert.equal(lookup(name,q).level,l))))
+  }
+ }finally{cards.splice(0,7,...original)}
+ assert.equal(lookup('Harry Kane').points,10)
+})
+test('icon navigation and borderless jersey texture',()=>{
+ const html=fs.readFileSync('template.html','utf8').split('<div class="dock">')[1].split('</div>')[0]
+ for(const id of ['locker','progression','ranks','archive','stats'])assert.match(html,new RegExp('id="'+id+'" aria-label="[^"]+"[^>]*><svg'))
+ assert.doesNotMatch(fs.readFileSync('pitch.js','utf8'),/#ffdc78/)
+})
