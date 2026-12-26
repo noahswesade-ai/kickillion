@@ -2,10 +2,19 @@ import {number} from './daily.js'
 import {tiers} from './answers.js'
 import {football,logo} from './brand.js'
 import {colors} from './review.js'
-const symbols=['🟩','🟦','🟪','🟧','🟨']
+import {route,stages,stride,travelled} from './motion.js'
+const reached=run=>Math.floor((route(run)+12)/stride)
+const ground=run=>stages[reached(run)]
+function trophy(run){
+ const n=reached(run)
+ const gold=n>=8?'#ffdf6a':'#dfff91'
+ const lights=Array.from({length:6},(_,j)=>'<rect x="'+(29+j%3*6)+'" y="'+(390+Math.floor(j/3)*6)+'" width="5" height="5" fill="'+gold+'"/>').join('')
+ return '<path fill="#081e2c" stroke="'+gold+'" stroke-width="1.5" d="M22 382H338V421H22Z"/><g>'+lights+'<path stroke="#bce9e7" stroke-width="3" d="M37 402v11"/></g><g transform="translate(360 0) scale(-1 1)">'+lights+'<path stroke="#bce9e7" stroke-width="3" d="M37 402v11"/></g><text text-anchor="middle" x="180" y="395" fill="'+gold+'" font-family="monospace" font-size="9" font-weight="bold" letter-spacing="1">GROUND '+String(n+1).padStart(2,'0')+' / 22   ·   '+travelled(run)+' M</text><text x="180" y="414" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="18" font-weight="900">'+ground(run).toUpperCase()+'</text>'
+}
+const symbols=['🟩','🟦','🟥','🟪','🟧','🟨']
 const total=run=>run.reduce((n,i)=>n+(tiers[i]?.points||0),0)
 export function shareText(run){
- return ['kickillion.io · The Daily Kick Off', 'Day '+number+' · '+total(run)+'/700 pts',run.map(i=>symbols[i]||'⬛').join(''),run.map(i=>tiers[i]?.points||0).join(' · ')+' pts','Can you beat my seven kicks?'].join('\n')
+ return ['kickillion.io · The Daily Kick Off', 'Day '+number+' · '+total(run)+'/700 pts','I reached '+ground(run)+' · '+travelled(run)+' m',run.map(i=>symbols[i]||'⬛').join(''),run.map(i=>tiers[i]?.points||0).join(' · ')+' pts','Can you beat my seven kicks?'].join('\n')
 }
 // Frequencies indexed by whole score. Tied scores share the same top fraction.
 // The shipped demo is a fixed synthetic distribution, never a global result.
@@ -38,7 +47,7 @@ export function pitchCard(run,badge,edition=number){
  const score=total(run)
  const stripes=Array.from({length:10},(_,i)=>'<rect x="'+(12+33.6*i)+'" y="12" width="34" height="414" fill="'+(i%2?'#12733c':'#106334')+'"/>').join('')
  const kicks=run.map((i,n)=>{
-  const t=tiers[i],points=t?.points||0,x=54+43*n,y=344-1.68*points,c=colors[i]
+  const t=tiers[i],points=t?.points||0,x=54+43*n,y=344-1.54*points,c=colors[i]
   let streak=''
   if(t){
    for(let j=0;j<10;j++){
@@ -57,20 +66,21 @@ export function pitchCard(run,badge,edition=number){
  <circle cx="180" cy="252" r="44" opacity=".45"/>
  <path d="M12 28q16 0 16-16M332 12q0 16 16 16M12 410q16 0 16 16M332 426q0-16 16-16"/>
  </g>
- ${logo().replace('<svg ','<svg x="22" y="24" width="211" height="62" ')}
- ${label(score+' PTS',128,93,4.7,'#042f1c')}${label(score+' PTS',128,90,4.7)}
+ ${logo().replace('<svg ','<svg x="19" y="22" width="190" height="62" ')}
+ ${label(score+' PTS',108,93,3.85,'#042f1c')}${label(score+' PTS',108,90,3.85)}
  ${badge?playerBadge(badge):''}
  <path fill="#062c23" opacity=".88" d="M20 349H340V378H20Z"/>
  <path stroke="#fffcdd" stroke-dasharray="3 4" d="M25 344H335"/>
  ${kicks}
- <path d="M98 398H262V420H98Z" fill="#052f20"/>${label('DAY '+edition,180,403,1.55)}
+ ${trophy(run)}
+ ${label('DAY '+edition,116,157,1.22,'#cdffc6')}
  </svg>`
 }
 export function ticket(run,badge,edition=number){
  const score=total(run)
  const bars=Array.from({length:70},(_,i)=>'<rect x="'+(i*10)+'" y="'+(116-sample[i*10+5]*.105)+'" width="8" height="'+sample[i*10+5]*.105+'" fill="'+(i*10+5>=score?'#ff8b38':'#ccffcf')+'"/>').join('')
  const buttons=run.map((level,i)=>'<button class="laneTap" data-kick="'+i+'" aria-label="Kick '+(i+1)+' · '+(tiers[level]?.title||'Miss')+' · View answers"><span>'+(i+1)+'</span></button>').join('')
- return '<p class="hint">Tap a ball to see all answers</p><div class="pitchMap">'+pitchCard(run,badge,edition)+'<div class="laneButtons">'+buttons+'</div></div><div class="percent">DEMO · TOP '+rank(score,sample)+'%</div><svg viewBox="-6 0 712 125" role="img" aria-label="Sample score curve"><g>'+bars+'</g><path stroke="#ffce41" stroke-width="5" d="M'+score+' 6V120"/><circle cx="'+score+'" cy="7" r="6" fill="#ffce41"/></svg><div class="scale"><span>0</span><span>700</span></div><p>Simulated scores · Global ranking offline</p>'
+ return '<p class="hint">Tap a ball to see all answers</p><div class="pitchMap">'+pitchCard(run,badge,edition)+'<button class="poseArrow prev" data-pose="-1" aria-label="Previous celebration"></button><button class="poseArrow next" data-pose="1" aria-label="Next celebration"></button><div class="laneButtons">'+buttons+'</div></div><div class="percent">DEMO · TOP '+rank(score,sample)+'%</div><svg viewBox="-6 0 712 125" role="img" aria-label="Sample score curve"><g>'+bars+'</g><path stroke="#ffce41" stroke-width="5" d="M'+score+' 6V120"/><circle cx="'+score+'" cy="7" r="6" fill="#ffce41"/></svg><div class="scale"><span>0</span><span>700</span></div><p>Simulated scores · Global ranking offline</p>'
 }
 export async function makePNG(run,badge){
  const image=new Image()
@@ -86,5 +96,5 @@ function playerBadge({image,name,num,country}){
  const code=/^[A-Z]{2}$/.test(country)?country:''
  const flag=Array.from(code,c=>String.fromCodePoint(c.charCodeAt(0)+127397)).join('')
  const line=[flag,code,String(name).replace(/[^A-Z]/g,'').slice(0,12),'#'+Number(num)].filter(Boolean).join(' ')
- return '<ellipse cx="284" cy="147" rx="39" ry="6" fill="#053d28"/><image href="'+image+'" x="228" y="16" width="112" height="142"/><rect x="22" y="131" width="212" height="24" fill="#042f22"/><text x="128" y="148" text-anchor="middle" fill="#ffef9a" font-family="monospace" font-size="13" font-weight="bold">'+line+'</text>'
+ return '<path fill="#fff49c" d="M225 40h3v5h5v3h-5v5h-3v-5h-5v-3h5zM318 77h2v4h4v2h-4v4h-2v-4h-4v-2h4zM310 26h3v5h5v3h-5v5h-3v-5h-5v-3h5z"/><ellipse cx="273" cy="164" rx="44" ry="6" fill="#053d28"/><image xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="'+image+'" x="205" y="9" width="136" height="172"/><rect x="21" y="124" width="190" height="24" fill="#042f22"/><text x="116" y="141" text-anchor="middle" fill="#ffef9a" font-family="monospace" font-size="11" font-weight="bold">'+line+'</text>'
 }

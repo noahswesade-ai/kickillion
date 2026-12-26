@@ -39,18 +39,24 @@ export function play(key,volume=1,rate=1){
  if(!ctx||!bank[key])return
  const source=ctx.createBufferSource(),gain=ctx.createGain()
  source.buffer=bank[key];source.playbackRate.value=rate
+ if(key==='aww'&&source.playbackRate.setValueAtTime){
+  const now=ctx.currentTime
+  source.playbackRate.setValueAtTime(.96,now)
+  source.playbackRate.exponentialRampToValueAtTime(.69,now+1.35)
+  source.playbackRate.linearRampToValueAtTime(.63,now+2.2)
+ }
  gain.gain.value=volume;source.connect(gain);gain.connect(master)
  active.add(source);source.onended=()=>active.delete(source)
  source.start()
 }
 export function strike(level){
- play('boot',[.26,.52,.76,.9,1][level],[.8,1,1.08,.96,.89][level])
- if(level===4)play('gold',.86)
- else if(level)play('rush',[0,.2,.55,.88][level],[1,1.45,1.1,.92][level])
+ play('boot',[.26,.52,.63,.76,.9,1][level],[.8,1,1.04,1.08,.96,.89][level])
+ if(level===5)play('gold',.86)
+ else if(level)play('rush',[0,.2,.34,.55,.88][level],[1,1.45,1.23,1.1,.92][level])
 }
 export function crowd(level){
  if(level===0)play('aww',1)
- if(level>=2)play('roar',[0,0,.37,.66,.94][level],[1,1,1.12,1,.93][level])
+ if(level>=2)play('roar',[0,0,.24,.37,.66,.94][level],[1,1,1.19,1.12,1,.93][level])
 }
 export function uiClick(kind='tap'){
  if(muted)return

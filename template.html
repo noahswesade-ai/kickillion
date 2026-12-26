@@ -6,6 +6,7 @@
 <canvas id="world"></canvas>
 <main id="stage" class="opening">
 <h1 id="brand" aria-label="kickillion.io"><!--LOGO--></h1>
+<div id="groundName">Sunday Park</div>
 <section id="home">
 <nav><button id="identity">Career</button><button id="premium" aria-label="Premium"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#ffdb40" d="M2 5h3v3h3v2h2V5h1V2h2v3h1v5h2V8h3V5h3v6h-1v6H3v-6H2zM3 19h18v2H3z"/></svg></button><button id="account" hidden>Sign in</button><button id="sound" aria-label="Mute sounds">SFX</button><button id="help" aria-label="How to play">?</button></nav>
 <header><h2>The Daily Kick Off</h2></header>
@@ -19,7 +20,7 @@
 <form id="guess"><div id="notice" role="status"></div><input id="answer" placeholder="Player name" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Player name" maxlength="42" enterkeyhint="go"><button id="kick" aria-label="Kick">&gt;</button></form>
 </section>
 <section id="result" hidden><div id="confetti"></div><div id="reward" role="status"><small id="name"></small><strong id="award"></strong><small id="points"></small><span id="gain"></span></div>
-<footer id="actions" hidden><button id="again">Click to continue</button><button class="link" id="ticket" hidden>Match ticket</button><button class="link replay" id="replayEnd" hidden>Play today’s game again</button><button class="link" id="list" hidden>All answers</button><button class="link" id="back">Home</button></footer></section>
+<footer id="actions" hidden><div id="route" hidden></div><button id="again">Click to continue</button><button class="link" id="ticket" hidden>Match ticket</button><button class="link replay" id="replayEnd" hidden>Play today’s game again</button><button class="link" id="list" hidden>All answers</button><button class="link" id="back">Home</button></footer></section>
 <dialog id="modal"><div class="modalTop"><!--LOGO--><button id="close" aria-label="Close">×</button></div><article id="details"></article><div id="sharing" hidden><button id="share">Share card</button><button class="link" id="download" disabled>Save PNG</button> <button class="link" id="textShare">Share text</button><textarea id="copy" aria-label="Copy result" hidden readonly></textarea><p id="feedback" role="status"></p></div></dialog>
 <dialog id="login" aria-labelledby="authTitle"><div class="modalTop"><!--LOGO--><button id="dismissAuth" aria-label="Close sign in">×</button></div>
 <form id="loginForm"><h3 id="authTitle">Sign in or join</h3>

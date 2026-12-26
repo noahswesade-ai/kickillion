@@ -1,11 +1,11 @@
-import { tiers,lookup } from './answers.js'
+import { tiers,lookup,rankedCards } from './answers.js'
 import {cards} from './cards.js'
 import { shot,runTimes,flightTimes } from './motion.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 test('full answer sheet',()=>{
- assert.deepEqual(tiers.map(t=>t.names.length),[16,10,6,4,1])
- tiers.forEach((t,i)=>t.names.forEach(n=>assert.equal(lookup(n).points,[10,25,45,70,100][i])))
+ assert.deepEqual(tiers.map(t=>t.names.length),[16,10,0,6,4,1])
+ tiers.forEach((t,i)=>t.names.forEach(n=>assert.equal(lookup(n).points,[10,25,35,45,70,100][i])))
 })
 test('input handling',()=>{
  for(const n of ['Butland','Butlnad','Jack Butland','bútland'])assert.equal(lookup(n).points,100)
@@ -13,7 +13,7 @@ test('input handling',()=>{
  for(const n of ['Messi','Klose','Joe Cole','Rooney','Ronaldo Nazário','Sane','Kone',''])assert.ok(!lookup(n)?.points)
  assert.ok(lookup('Martinez',2).message)
 })
-for(let i=0;i<5;i++)test('kick '+i,()=>{
+for(let i=0;i<6;i++)test('kick '+i,()=>{
  let last=0
  for(let f=0;f<=420;f++){
   const {pose:p,done}=shot(i,f/60)
@@ -64,7 +64,7 @@ test('round controller, retries, expiry and replay with simulated clock and rend
   assert.equal(nodes.list.hidden,true)
   assert.equal(nodes.question.innerHTML.replace(/<[^>]+>/g,''),cards[i].prompt)
   assert.equal(nodes.score.textContent,i*100+' pts')
-  advance(3000);submit(cards[i].groups[4][0])
+  advance(3000);submit(cards[i].groups[5][0])
   advance(1700);advance(5500);advance(20000)
   assert.equal(nodes.result.hidden,false)
   assert.equal(nodes.actions.hidden,false)
@@ -83,7 +83,7 @@ test('round controller, retries, expiry and replay with simulated clock and rend
  tap({kick:'0'})
  assert.match(nodes.details.innerHTML,/Jack Butland/)
  nodes.findName={value:''};nodes.matches={}
- tap({filter:'4'})
+ tap({filter:'5'})
  assert.match(nodes.matches.innerHTML,/Jack Butland/)
  assert.doesNotMatch(nodes.matches.innerHTML,/Kane/)
  tap({move:'1'})
@@ -132,8 +132,8 @@ test('round controller, retries, expiry and replay with simulated clock and rend
 })
 test('distance, height, zoom and reduced-motion effects',()=>{
  let previous=0
- for(let level=0;level<5;level++){
-  const pose=shot(level,6).pose
+ for(let level=0;level<6;level++){
+  const pose=shot(level,8).pose
   assert.ok(-pose.z>previous)
   if(level===0)assert.ok(-pose.z<1.6)
   previous=-pose.z
@@ -153,10 +153,10 @@ test('all seven prompts and increasing suspense',()=>{
   entries++;assert.equal(lookup(name,q)?.level,i,name)
  })))
  assert.equal(entries,227)
- for(let i=1;i<5;i++)assert.ok(runTimes[i]>runTimes[i-1])
- assert.ok(flightTimes[4]>3.4)
- assert.ok(!shot(4,5).landed)
- assert.ok(shot(4,5.2).landed)
+ for(let i=1;i<6;i++)assert.ok(runTimes[i]>runTimes[i-1])
+ assert.ok(flightTimes[5]>3.4)
+ assert.ok(!shot(5,5).landed)
+ assert.ok(shot(5,5.2).landed)
 })
 test('kickoff whistle once, action-only audio and no ambient source',async()=>{
  const names=['whistle','boot','rush','roar','gold','aww']
@@ -174,12 +174,12 @@ test('kickoff whistle once, action-only audio and no ambient source',async()=>{
  env.sounds.kickoff()
  await new Promise(resolve=>setImmediate(resolve))
  assert.deepEqual(played,['whistle'])
- env.sounds.strike(0);env.sounds.crowd(0);env.sounds.strike(4);env.sounds.crowd(4)
+ env.sounds.strike(0);env.sounds.crowd(0);env.sounds.strike(5);env.sounds.crowd(5)
  assert.deepEqual(played,['whistle','boot','aww','boot','gold','roar'])
 })
 import {ticket,rank,shareText} from './ticket.js'
 test('ticket shows seven kicks and a clearly marked example distribution',()=>{
- const run=[1,3,0,4,2,3,1]
+ const run=[1,4,0,5,3,4,1]
  const html=ticket(run)
  assert.equal(html.match(/class="lane"/g).length,7)
  assert.match(html,/345 PTS/)
@@ -191,7 +191,7 @@ test('ticket shows seven kicks and a clearly marked example distribution',()=>{
  assert.equal(rank(1,[]),null)
 })
 test('the domain appears on the home screen, ticket and share copy',()=>{
- const run=[1,3,0,4,2,3,1]
+ const run=[1,4,0,5,3,4,1]
  for(const s of [shareText(run),ticket(run),fs.readFileSync('template.html','utf8')])assert.match(s,/kickillion\.io/i)
 })
 import {logo} from './brand.js'
@@ -203,7 +203,7 @@ test('persistent logo sits outside the screens that get hidden and inside the di
  assert.match(logo(),/aria-label="kickillion.io"/)
 })
 test('export is self-contained and leaves sample rankings off the pitch',()=>{
- for(const level of [-1,0,1,2,3,4]){
+ for(const level of [-1,0,1,2,3,4,5]){
   const svg=pitchCard(Array(7).fill(level))
   assert.equal(svg.match(/class="lane"/g).length,7)
   assert.ok(svg.includes((tiers[level]?.points*7||0)+' PTS'))
@@ -225,7 +225,7 @@ test('seven pitch targets, including missed kicks, remain private to the game',(
 test('rarity filters, full sheets and accent-insensitive search',()=>{
  cards.forEach((card,q)=>{
   assert.deepEqual(filterGroups(q).flatMap(t=>t.names).sort(),card.groups.flat().sort())
-  card.groups.forEach((group,i)=>assert.deepEqual(filterGroups(q,i)[0].names,group))
+  card.groups.forEach((group,i)=>assert.deepEqual(filterGroups(q,i)[0]?.names||[],group))
  })
  assert.deepEqual(filterGroups(2,-1,'alvarez')[0].names,['Julián Álvarez'])
  assert.equal(filterGroups(2,4,'alvarez').length,0)
@@ -342,8 +342,8 @@ test('past editions have independent answer banks and restore the live lookup',(
  try{
   for(const past of launchDays){
    assert.equal(past.length,7)
-   cards.splice(0,7,...past)
-   past.forEach((card,q)=>card.groups.forEach((group,l)=>group.forEach(name=>assert.equal(lookup(name,q).level,l))))
+   cards.splice(0,7,...rankedCards(past,"2026-12-24"))
+   cards.forEach((card,q)=>card.groups.forEach((group,l)=>group.forEach(name=>assert.equal(lookup(name,q).level,l))))
   }
  }finally{cards.splice(0,7,...original)}
  assert.equal(lookup('Harry Kane').points,10)
@@ -352,4 +352,34 @@ test('icon navigation and borderless jersey texture',()=>{
  const html=fs.readFileSync('template.html','utf8').split('<div class="dock">')[1].split('</div>')[0]
  for(const id of ['locker','progression','ranks','archive','stats'])assert.match(html,new RegExp('id="'+id+'" aria-label="[^"]+"[^>]*><svg'))
  assert.doesNotMatch(fs.readFileSync('pitch.js','utf8'),/#ffdc78/)
+})
+import {travelled,route,locationName,position,ready,metres} from './motion.js'
+test('the next kick starts where the previous one rested, including after a miss',()=>{
+ const run=[]
+ for(const l of [4,0,-1,3,2,1,4]){
+  const m=route(run)
+  const pose=position(l<0?ready():shot(l,9,false,m).pose,m)
+  run.push(l)
+  const next=position(ready(),route(run))
+  for(const key of ['bz','bx','z','x','center'])assert.ok(Math.abs(next[key]-pose[key])<1e-6,key)
+ }
+ assert.equal(travelled(Array(7).fill(5)),7000)
+ assert.equal(locationName(route(Array(7).fill(5))),'Ultimate Star')
+ assert.equal(locationName(route([1,1])),'Market Street')
+ assert.equal(travelled(Array(7).fill(0)),14)
+ for(let i=1;i<6;i++)assert.ok(metres[i]>metres[i-1])
+})
+test('Volley scoring preserves all names and frozen editions',()=>{
+ const bank=JSON.parse(fs.readFileSync('docs/2026-12-26.json')).cards
+ const today=rankedCards(bank,'2026-12-26')
+ const practice=rankedCards(today,'2026-12-26',true)
+ assert.ok(today[1].groups[0].includes('Costa Rica'))
+ assert.ok(practice[1].groups[3].includes('Costa Rica'))
+ for(const set of [practice,rankedCards(bank,'2026-12-27')])set.forEach((card,q)=>{
+   assert.equal(card.groups.length,6)
+   assert.ok(card.groups.every(group=>group.length>0))
+   assert.deepEqual(card.groups.flat().sort(),bank[q].groups.flat().sort())
+ })
+ assert.match(pitchCard([0,3,1,5,2,4,5]),/CROWN PLAZA/)
+ assert.doesNotMatch(pitchCard([0,3,1,5,2,4,5]),/data-pose/)
 })

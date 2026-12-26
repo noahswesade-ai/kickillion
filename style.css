@@ -359,3 +359,56 @@ h3{font-size:17px;line-height:1.5}#close{font-size:16px;padding:3px}
 #modal .pastRow button{padding:5px 2px;min-height:44px;background:#b9ff70;color:#0b1c34;border:2px solid #e2ffbc;box-shadow:inset 0 -4px #6db752}
 #modal .pastRow .practiceLock{background:#ffcf53;border-color:#fff1b0;box-shadow:inset 0 -4px #ce862c}
 @media(max-height:650px){#home #previousDays{padding:5px;margin-top:4px}}
+#route{grid-column:1/-1;width:fit-content;margin:0 auto 6px;padding:7px 10px;background:#0a1839e6;color:#ffef91;font:clamp(8px,2.1vw,11px)/1.45 Arcade}
+#modal.match{--fit:min(96dvh,calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px));max-height:var(--fit);max-width:96vw;padding:0 8px 8px;overflow:auto;line-height:1.35;overflow-wrap:anywhere;clip-path:none}
+.match .recaps summary{cursor:pointer;padding:9px 2px;color:#b9ff89}
+.match .recaps{max-height:28dvh;overflow:auto}
+.match #sharing:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.match #sharing>*{min-width:0;margin:0}
+.match #sharing :is(#share,textarea,p){grid-column:1/-1}
+.match #sharing button{font:9px/1.35 Arcade;padding:8px 2px;min-height:36px}
+.match #sharing #share{min-height:42px}
+.match .pitchMap{width:min(100%,calc((var(--fit) - 283px)*.82));min-width:min(100%,164px)}
+.match article>svg{max-height:6dvh}
+.match .modalTop svg{width:112px}
+.match .modalTop{min-height:39px}
+@media(max-height:700px){
+ .match article>:is(.percent,.scale,svg,svg+.scale+p){display:none}
+ .match .pitchMap{width:min(100%,calc((var(--fit) - 221px)*.82))}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #modal.match[open]{display:grid;width:min(96vw,690px);grid-template-columns:54% 46%;align-items:center}
+ .match .modalTop{grid-column:2;grid-row:1}
+ .match #details{grid-column:1;grid-row:1/3}
+ .match #sharing{grid-column:2;grid-row:2}
+ .match .pitchMap{width:min(100%,calc((var(--fit) - 92px)*.82))}
+}
+#groundName{position:fixed;left:10px;top:calc(env(safe-area-inset-top,0px) + 13px);max-width:calc(50vw - var(--mark)/2 - 16px);font:9px/1.5 Arcade;color:white;background:#101932e8;box-shadow:0 3px #090e20;border-left:3px solid #edff62;padding:6px;z-index:5;pointer-events:none;text-transform:uppercase;text-align:left}
+.opening #groundName{display:none}
+@media(max-width:540px){#groundName{font-size:7px;left:4px;padding:4px;overflow-wrap:anywhere;max-width:calc(50vw - var(--mark)/2 - 7px)}}
+.match .pitchMap{width:min(100%,max(165px,calc((var(--fit) - 342px)*.81)))}
+.match .pitchMap>svg{max-height:none}
+.match p.hint{font:8px/1.3 Arcade}
+@media(max-height:750px){
+.match article>:is(.percent,.scale,svg,svg+.scale+p){display:none}
+.match .pitchMap{width:min(100%,max(160px,calc((var(--fit) - 257px)*.81)))}
+}
+@media(max-height:510px) and (orientation:landscape){
+.match .pitchMap{width:min(100%,calc((var(--fit) - 98px)*.81))}
+}
+#ticket:not([hidden]){background:#eaff83;color:#092f22;padding:12px}
+.match .laneTap span{display:none}
+.match .laneButtons{inset:40% 7.64% 14% 9.03%}
+.match .laneTap{box-shadow:none;background:transparent}
+.match .laneTap:hover,.match .laneTap:focus-visible{background:#fffae520}
+.match .pitchMap svg text{font-family:monospace;font-weight:900}
+.match .pitchMap .poseArrow{position:absolute;z-index:2;top:21%;transform:translate(-50%,-50%);width:40px;height:44px;min-width:0;min-height:0;padding:0;margin:0;display:grid;place-items:center;background:transparent;border:0;box-shadow:none;cursor:pointer;touch-action:manipulation}
+.match .poseArrow.prev{left:58%}
+.match .poseArrow.next{left:94%}
+.match .poseArrow:after{content:"";width:13px;height:21px;background:#efff7e;clip-path:polygon(0 40%,20% 40%,20% 25%,40% 25%,40% 10%,60% 10%,60% 0,100% 0,100% 23%,80% 23%,80% 38%,60% 38%,60% 62%,80% 62%,80% 77%,100% 77%,100% 100%,60% 100%,60% 90%,40% 90%,40% 75%,20% 75%,20% 60%,0 60%)}
+.match .poseArrow.next:after{transform:scaleX(-1)}
+.match .pitchMap .poseArrow:hover:after,.match .poseArrow:focus-visible:after{background:white}
+.match .poseArrow:active:after{scale:.8}
+.match .pitchMap{width:min(100%,max(165px,calc((var(--fit) - 298px)*.81)))}
+@media(max-height:750px){.match .pitchMap{width:min(100%,max(160px,calc((var(--fit) - 222px)*.81)))}}
+@media(max-height:510px) and (orientation:landscape){.match .pitchMap{width:min(100%,calc((var(--fit) - 98px)*.81))}}

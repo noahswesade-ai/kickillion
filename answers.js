@@ -1,5 +1,38 @@
 import {cards} from './cards.js'
-export const tiers=cards[0].groups.map((names,i)=>({names,title:['Grasscutter','Curler','Screamer','Roof Raiser','One in a Kickillion'][i],points:[10,25,45,70,100][i]}))
+import {day} from './daily.js'
+// Day 003 practice order was reviewed against the original frozen answer lists.
+const edits=[
+ [2,0,1,3,4,5,6,7,8,9,10,11,13,14,12,15,16,19,20,17,18,21,22],
+ [0,1,2,5,4,6,3,7,24,8,23,9,13,12,11,17,20,19,15,18,21,22,10,14,16,25],
+ [0,1,2,3,4,5,8,6,7,9,10,11,12,13,15,16,14,17,20,18,19,21,22,23,25,24,26],
+ [0,1,2,3,5,4,6,7,8,9,10,11,12,13,19,14,15,16,17,18,20,21,22,23,24,25,26,27,28,31,38,33,29,30,32,34,35,36,37,39,40,41,42,43,44,45,46,47,50,48,49,51,52,53,54,55,56],
+ [0,1,2,3,6,4,5,7,8,9,10,11,12,13,16,17,18,14,15,19,20,21,22,23,24,25,26,27,28,29,30,31],
+ [0,1,2,3,4,5,6,7,10,8,9,11,12,13,14,16,15,17,18,19,20,21,22,23,24,25,26,28,27,29],
+ [0,1,2,3,4,5,6,7,8,10,11,12,13,14,15,9,16,17,18,19,20,21,23,24,22,25,26]
+]
+
+export function rankedCards(bank,date,practice=false){
+ return bank.map((card,q)=>{
+  if(card.groups.length===6){
+   if(!(practice&&date==='2026-12-26'&&!card.groups[2].length))return card
+  }
+  const groups=card.groups.slice()
+  // Keep the five original XP bands in the feed, and preserve published scores.
+  if(date<'2026-12-27'&&!(practice&&date==='2026-12-26')){
+   groups.splice(2,0,[])
+   return {...card,groups}
+  }
+  const all=groups.flat(),n=all.length
+  const order=date==='2026-12-26'?edits[q].map(i=>all[i]):all
+  if(order.length!==n||order.includes(undefined)||new Set(order).size!==n)throw Error('Check answer order')
+  const slots=[26,19,13,8].map(p=>Math.floor(p*n/100)).concat(1)
+  slots.unshift(n-slots.reduce((a,b)=>a+b))
+  return {...card,groups:slots.map(k=>order.splice(0,k))}
+ })
+}
+const original=cards.slice()
+cards.splice(0,7,...rankedCards(original,day))
+export const tiers=Array.from({length:6},(_,i)=>({names:cards[0].groups[i],title:['Grasscutter','Curler','Volley','Screamer','Roof Raiser','One in a Kickillion'][i],points:[10,25,35,45,70,100][i]}))
 export const sheet=i=>cards[i].groups.map((names,l)=>({...tiers[l],names}))
 function clean(s){return s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/ß/g,'ss').replace(/ø/g,'o').replace(/ł/g,'l').replace(/đ/g,'d').replace(/&/g,' and ').replace(/[’.'‐‑‒–—-]/g,' ').replace(/\s+/g,' ').trim()}
 const aliases={

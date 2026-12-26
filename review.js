@@ -1,7 +1,7 @@
 import {cards,questionHTML} from './cards.js'
 import {sheet} from './answers.js'
 
-export const colors=['#48ce89','#42acff','#b885ff','#ff8b38','#ffda43']
+export const colors=['#48ce89','#42acff','#41f6dc','#b885ff','#ff8b38','#ffda43']
 export function complete(state,run){
  return state==='result' && run.length===cards.length
 }
@@ -15,7 +15,7 @@ export function filterGroups(q,level=-1,query=''){
 export function review(q,pick){
  const groups=sheet(q),count=groups.reduce((n,t)=>n+t.names.length,0)
  const choice=pick?'<strong>'+pick.name+'</strong> · '+pick.title+' +'+pick.points:'No answer · 0 pts'
- const filters=groups.map((t,i)=>'<button data-filter="'+i+'" style="--tier:'+colors[i]+'" aria-pressed="false">'+t.title+' ('+t.names.length+')</button>').join('')
+ const filters=groups.map((t,i)=>!t.names.length?'':'<button data-filter="'+i+'" style="--tier:'+colors[i]+'" aria-pressed="false">'+t.title+' ('+t.names.length+')</button>').join('')
  return `<div class="review">
  <div class="stepper"><button data-move="-1" aria-label="Previous kick">&lt;</button>
  <button data-pitch>Back to pitch</button><button data-move="1" aria-label="Next kick">&gt;</button></div>

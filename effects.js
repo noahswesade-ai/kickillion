@@ -59,7 +59,7 @@ export function effects(){
   point.copy(ball.position).project(camera)
   u.origin.value.set(point.x*.5+.5,point.y*.5+.5)
   u.radius.value=.201/(2*Math.tan(camera.fov*Math.PI/360)*camera.position.distanceTo(ball.position))
-  u.aspect.value=camera.aspect;u.clock.value=t;u.tier.value=p.level;u.power.value=p.speed
+  u.aspect.value=camera.aspect;u.clock.value=t;u.tier.value=[0,1,1.6,2,3,4][p.level];u.power.value=p.speed
   renderer.render(post,lens)
  }
 }

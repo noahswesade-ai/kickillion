@@ -8,8 +8,8 @@ let run=[],picks=[],currentKick=0,filter=-1
 import {cards,questionHTML} from './cards.js'
 import {uiClick,kickoff,toggle,stopEffects,strike,crowd} from './sound.js'
 import {pitch} from './pitch.js'
-import {tiers,lookup} from './answers.js'
-import {ease,ready,shot} from './motion.js'
+import {tiers,lookup,rankedCards} from './answers.js'
+import {ease,ready,shot,travelled,position,metres,route,locationName} from './motion.js'
 const $=id=>document.getElementById(id)
 const starter={name:'RAREALDO',country:'',num:47,kit:0,boots:98,hair:98,mode:0,xp:0,hits:0,gifts:[]}
 const profile={...starter}
@@ -46,9 +46,13 @@ let premium=false
 const key='kickillion:daily:'+day
 const label='DAY '+number+' · '+new Date(day).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}).toUpperCase()
 let saved={entries:[],until:0}
+function readEntries(data){
+ return data?.version===6?data?.entries:data?.entries?.map?.(e=>e&&e.level>=2?{...e,level:e.level+1}:e)
+}
 function readSave(){
  try{
   const data=JSON.parse(localStorage.getItem(key))
+  if(data)data.entries=readEntries(data)
   if(data&&Array.isArray(data.entries)&&data.entries.length<=7&&data.entries.every((e,i)=>e===null||Number.isInteger(e.level)&&tiers[e.level]&&cards[i].groups.flat().includes(e.name)))saved=data
  }catch{}
 }
@@ -56,7 +60,7 @@ function persist(until=0,accepted=false){
  if(practice)return
  const entries=picks.map(p=>p?{name:p.name,level:p.level}:null)
  if(accepted)entries.push({name:win.name,level:win.level})
- saved={entries,until}
+ saved={entries,until,version:6}
  try{localStorage.setItem(key,JSON.stringify(saved))}
  catch{$('edition').textContent='STORAGE OFF · KEEP THIS TAB OPEN'}
 }
@@ -123,7 +127,7 @@ for(const id of ['replayHome','replayEnd']){
   if(saved.entries.length!==7||!['home','result'].includes(state))return
   if(typeof location!=='undefined'&&location.protocol!=='file:'&&vienna()!==day)return location.reload()
   if(!premium)return previewPremium()
-  practice=true;startRound(true)
+  practice=true;cards.splice(0,7,...rankedCards(todayCards,day,true));startRound(true)
  }
 }
 function dialog(html,isTicket=false){
@@ -140,7 +144,7 @@ const dayDate=n=>new Date(Date.UTC(2026,11,23+n)).toISOString().slice(0,10)
 const dayId=n=>String(n).padStart(3,'0')
 function savedScore(n){
  try{
-  const entries=JSON.parse(localStorage.getItem('kickillion:daily:'+dayDate(n)))?.entries
+  const entries=readEntries(JSON.parse(localStorage.getItem('kickillion:daily:'+dayDate(n))))
   if(Array.isArray(entries)&&entries.length===7&&entries.every(e=>e===null||Number.isInteger(e?.level)&&tiers[e.level]))
    return entries.reduce((sum,e)=>sum+(tiers[e?.level]?.points||0),0)
  }catch{}
@@ -183,7 +187,7 @@ async function past(n){
   if(!marker.isConnected||!$('modal').open)return
  }
  if(!premium||state!=='home')return
- $('modal').close();archiveDay=dayId(n);cards.splice(0,7,...previous);practice=true;startRound(true)
+ $('modal').close();archiveDay=dayId(n);cards.splice(0,7,...rankedCards(previous,dayDate(n),true));practice=true;startRound(true)
 }
 $('help').onclick=()=>{dialog('<h3>How to play</h3>Play seven daily questions. Click to continue after each kick. Read for 3 seconds, then take 25 seconds to submit an answer. You can retry until your first accepted answer. Unusual answers fly farther.<p>'+tiers.map(t=>'<b>'+t.points+'</b> · '+t.title).join('<br>')+'</p>One run per browser each day. Results stay here. New questions at midnight in Vienna.<p><button id="privacyPrefs">Analytics settings</button></p>')
  const prefs=$('privacyPrefs')
@@ -193,12 +197,13 @@ $('help').onclick=()=>{dialog('<h3>How to play</h3>Play seven daily questions. C
  }
 }
 function reveal(){
+ $('route').hidden=true
  show('result');$('answer').blur()
- $('result').className=win?'r'+win.level:'miss'
+ $('result').className=win?'r'+[0,1,1,2,3,4][win.level]:'miss'
  $('name').textContent=win?.name||'No accepted answer'
  $('gain').textContent='+'+(win?.points||0)+' PTS'
  $('award').textContent=win?.title||'Time’s up'
- $('points').textContent=win?['Barely moved','Bending flight','Across the town','Over the railway','Into the floodlights'][win.level]:'No distance'
+ $('points').textContent=win?'+'+metres[win.level]+' m':'No distance'
 }
 function result(){
  if(!win)burst(-1)
@@ -218,7 +223,10 @@ function finishScreen(){
  $('replayEnd').hidden=!last||!!archiveDay
  $('ticket').textContent=practice?'Practice ticket':'View today’s results'
  $('again').textContent=matchMedia('(pointer:coarse)').matches?'Tap to continue':'Click to continue'
- $('points').textContent=(last?(practice?'Practice ':'Full time '):'Total ')+total+' pts'
+ $('points').textContent=(last?(practice?'Practice ':'Full time '):'Total ')+total+' pts · +'+(metres[run.at(-1)]||0)+' m'
+ const m=travelled(run)
+ $('route').textContent=locationName(route(run))+' · '+m.toLocaleString('en-US')+' / 7,000 m'
+ $('route').hidden=false
  $('list').hidden=$('ticket').hidden=!complete(state,run)
  $('actions').hidden=false
 }
@@ -268,14 +276,19 @@ function tick(now){
   if(sec<=0)result()
  }
  if(state==='shot'||state==='result'&&win){
-  const step=shot(win.level,t,short);p=step.pose
+  const step=shot(win.level,t,short,route(run,state==="result"?run.length-1:run.length));p=step.pose
   if(state==='shot'&&step.hit&&!struck){struck=true;strike(win.level)}
   if(state==='shot'&&step.landed&&!landed){
-   landed=true;crowd(win.level);if(win.level>=3)burst(win.level)
+   landed=true;crowd(win.level);if(win.level>=4)burst(win.level)
   }
   if(step.done&&state==='shot')result()
  }
  if(now-lastTime>(state==='home'||state==='result'?32:0)){
+  // The active shot supplies its own displacement, including on the result screen.
+  const count=state==='home'?0:state==='result'&&win?run.length-1:run.length
+  position(p,route(run,count))
+  const label=locationName(p.distance)
+  if($('groundName').textContent!==label)$('groundName').textContent=label
   world.draw(now/1000,p);lastTime=now
  }
  requestAnimationFrame(tick)
@@ -292,7 +305,7 @@ for(const id of ['sound','mute'])$(id).onclick=()=>{
 function burst(level){
  const colors=['#fff5ce','#ffbd27','#ff665b','#73ffec','#dd9fff']
  let pieces=''
- if(!short)for(let i=0;i<([0,0,9,33,96][level]||0);i++){
+ if(!short)for(let i=0;i<([0,0,6,9,33,96][level]||0);i++){
   const a=Math.random()*Math.PI*2
   pieces+='<i style="--x:'+Math.cos(a)*(15+Math.random()*40)+'vw;--y:'+Math.sin(a)*(22+Math.random()*21)+'vh;--color:'+colors[i%colors.length]+';--life:'+(1.15+Math.random()*1.7)+'s"></i>'
  }
@@ -300,6 +313,9 @@ function burst(level){
 }
 
 let cardFile=null,revision=0
+// Each celebration has one deliberate camera angle.
+const poses=[-.18,Math.PI+.2,-.26,Math.PI-.16,Math.PI+.29,-.16,Math.PI-.1,.22,0,Math.PI,Math.PI+.14]
+let pose=0
 function openReview(q){
  if(!complete(state,run)||!Number.isInteger(q)||!cards[q])return
  currentKick=q;filter=-1
@@ -315,6 +331,12 @@ $('details').onclick=e=>{
  const b=e.target.closest('button')
  if(!b||!complete(state,run))return
  const d=b.dataset
+ if('pose' in d){
+  pose=(pose+Number(d.pose)+poses.length)%poses.length
+  $('ticket').onclick()
+  $('details').querySelector('[data-pose="'+d.pose+'"]').focus({preventScroll:true})
+  return
+ }
  if('kick' in d)openReview(Number(d.kick))
  if('move' in d)openReview((currentKick+Number(d.move)+cards.length)%cards.length)
  if('pitch' in d){
@@ -336,9 +358,10 @@ $('list').onclick=$('ticket').onclick=async()=>{
  if(typeof document.querySelector==='function'){
  const face=document.createElement('canvas')
  face.width=240;face.height=304
- world.portrait(face,profile,-.24)
+ world.portrait(face,profile,poses[pose],pose)
  badge={image:face.toDataURL('image/png'),name:profile.name,num:profile.num,country:profile.country||''}}
- dialog((practice?'<h3>Practice · Unranked</h3>':'')+ticket(run,badge,archiveDay||number)+picks.map((p,i)=>'<button class="recap" data-kick="'+i+'"><span>'+(i+1)+' · '+(p?.name||'No answer')+'</span><span>'+(p?.title||'Miss')+' · '+(p?.points||0)+'</span></button>').join(''),!practice)
+ dialog((practice?'<h3>Practice · Unranked</h3>':'')+ticket(run,badge,archiveDay||number)+'<details class="recaps"><summary>My seven answers</summary>'+picks.map((p,i)=>'<button class="recap" data-kick="'+i+'"><span>'+(i+1)+' · '+(p?.name||'No answer')+'</span><span>'+(p?.title||'Miss')+' · '+(p?.points||0)+'</span></button>').join('')+'</details>',true)
+ $('sharing').hidden=practice
  if(practice)return
  try{
   const png=await makePNG(run,badge)
@@ -364,7 +387,7 @@ $('share').onclick=async()=>{
  const files=[cardFile]
  try{
   if(navigator.share&&navigator.canShare?.({files})){
-   await navigator.share({files,title:'kickillion.io',text:'Can you beat my seven kicks? kickillion.io'})
+   await navigator.share({files,title:'kickillion.io',text:shareText(run)})
    return
   }
  }catch(e){if(e.name==='AbortError')return}
