@@ -306,3 +306,13 @@ test('career awards and admin catalogue stay aligned',()=>{
  assert.equal(owned(items.at(-1),100,true,4),false)
  assert.equal(owned(items.at(-1),1,false,5),true)
 })
+import {numberLevel,shirtsAt} from './career.js'
+test('starter and every later jersey appear at their actual unlock level',()=>{
+ assert.equal(shirtsAt(1),'#45–49')
+ assert.equal(shirtsAt(15),'#7 #10')
+ for(let n=1;n<=99;n++){
+  const l=numberLevel(n)
+  assert.ok(l>=1&&l<=15)
+  assert.ok(fs.readFileSync('supabase/setup.sql','utf8').includes("('num:"+n+"','Jersey "+n+"',"+l+",false)"))
+ }
+})

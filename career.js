@@ -1,6 +1,15 @@
 export const xpAt=l=>(l-1)*(125+5*(l-2))
 export function level(x){let l=1;while(l<100&&x>=xpAt(l+1))l++;return l}
-export function numberLevel(n){return [40,35,30,26,23,20,17,12].findIndex(x=>n>=x)+1||[0,12,9,9,9,10,10,15,11,14,15,13][n]}
+export function numberLevel(n){
+ if(n>=45&&n<=49)return 1
+ if(n>=50)return 11-Math.floor(n/10)
+ const band=[35,25,16,12].findIndex(x=>n>=x)
+ return band>=0?7+band:[0,12,11,11,11,11,11,15,12,14,15,13][n]
+}
+export function shirtsAt(l){
+ const ns=Array.from({length:99},(_,i)=>i+1).filter(n=>numberLevel(n)===l)
+ return ns.length>2&&ns.at(-1)-ns[0]===ns.length-1?'#'+ns[0]+'–'+ns.at(-1):ns.map(n=>'#'+n).join(' ')
+}
 export const title=l=>['Sunday League','Academy Prospect','Wonderkid','First Team Debut','Regular Starter','Club Favourite','Team Captain','National Hero','World Class',"Ballon d’Or Contender",'Footballing Icon','Living Legend','The GOAT'][[5,10,15,20,30,40,50,60,70,80,90,99,100].findIndex(x=>l<=x)]
 export const rarity=['Common','Uncommon','Rare','Epic','Legendary','Mythic','Achievement']
 export const colors=['#dce4ec','#64ec98','#57caff','#ca96ff','#ffad54','#ff667d','#ffdc59']

@@ -343,3 +343,5 @@ h3{font-size:17px;line-height:1.5}#close{font-size:16px;padding:3px}
 #analyticsChoice{margin:auto;width:min(90vw,390px);padding:22px;background:#101d40;color:white;border:3px solid #64e7fa;text-align:center;font:17px/1.45 Body,sans-serif}
 #analyticsChoice::backdrop{background:#07133299}
 #analyticsChoice button{font:11px Arcade,monospace;padding:14px;background:#244682;color:white;border:2px solid white}
+.club .pin .shirtReward{position:absolute;bottom:calc(50% + 17px);font:8px/16px Arcade,monospace;white-space:nowrap;color:#8ceaff;background:#102347;border:1px solid #4986b5;padding:0 6px}
+.club :is(.past,.now) .pin .shirtReward{background:#113831;color:#c1ff68;border-color:#80bf4a}

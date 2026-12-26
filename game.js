@@ -1,5 +1,5 @@
 import {trackDaily,preferences} from './analytics.js'
-import {xpAt,level,title,items,motif,owned,colors,rarity,paint,numberLevel} from './career.js'
+import {xpAt,level,title,items,motif,owned,colors,rarity,paint,numberLevel,shirtsAt} from './career.js'
 import {day,number,vienna} from './daily.js'
 import {ticket,shareText,makePNG} from './ticket.js'
 import {complete,review,answers} from './review.js'
@@ -333,31 +333,37 @@ $('textShare').onclick=async()=>{
 
 const lv=()=>level(profile.xp)
 const progress=()=>lv()===100?'MAX':(profile.xp-xpAt(lv()))+' / '+(xpAt(lv()+1)-xpAt(lv()))+' XP'
-let client,uid,version=0,queue=Promise.resolve()
+let careerStatus='',client,uid,version=0,queue=Promise.resolve()
 function refreshBadge(){
  $('identity').textContent=profile.mode?'LV '+lv():'Career'
  for(const id of ['replayHome','replayEnd'])$(id).classList.toggle('locked',!premium)
 }
 function demo(html){dialog(html);$('modal').className='demo'}
 function hasNumber(n){return numberLevel(n)<=lv()||profile.gifts.includes('num:'+n)}
+function waiting(message){
+ careerStatus=message
+ if($('modal').open&&$('modal').className.includes('wardrobe'))caption()
+}
 function update(p){
+ const firstLoad=!profile.mode
  premium=!!p.premium
  Object.assign(profile,starter,{gifts:p.gifts,xp:p.xp,hits:p.hits,mode:premium?2:1},p.outfit)
  for(const a of items)if(profile[a[0]]===a[1]&&!allowed(a))profile[a[0]]=starter[a[0]]
  if(!hasNumber(profile.num))profile.num=47
  world.change();refreshBadge()
+ if(firstLoad&&$('modal').open&&$('modal').className.includes('wardrobe'))room()
 }
 async function rpc(args={},epoch=version){
  if(epoch!==version||!uid)return
  const {data,error}=await client.rpc('kick_career',args)
  if(epoch!==version)return
- if(error||!data){$('edition').textContent=label+' · '+(args.answers?'XP pending · reload to retry':'Career sync unavailable');return}
- if(data.banned){premium=false;Object.assign(profile,starter);refreshBadge();world.change();$('edition').textContent='Account restricted';return}
+ if(error||!data){waiting('Sync failed · tap to retry');$('edition').textContent=label+' · '+(args.answers?'XP pending · reload to retry':'Career sync unavailable');return}
+ if(data.banned){waiting('Account restricted');premium=false;Object.assign(profile,starter);refreshBadge();world.change();$('edition').textContent='Account restricted';return}
  update(data);$('edition').textContent=label
 }
 function sync(args){
  const epoch=version
- queue=queue.then(()=>rpc(args,epoch)).catch(()=>{if(epoch===version)$('edition').textContent=label+' · Career sync unavailable'})
+ queue=queue.then(()=>rpc(args,epoch)).catch(()=>{if(epoch===version&&!profile.mode)waiting('Sync failed · tap to retry');if(epoch===version)$('edition').textContent=label+' · Career sync unavailable'})
 }
 function claim(){
  if(uid&&saved.entries.length===7)sync({played:day,answers:saved.entries.map(a=>a?.name||null)})
@@ -367,7 +373,7 @@ function session(c,id){
  version++;client=c;uid=id;premium=false;Object.assign(profile,starter);refreshBadge();world.change()
  $('edition').textContent=label
  if($('modal').className.includes('wardrobe'))$('modal').close()
- if(uid){sync({});claim()}
+ if(uid){waiting('Loading career…');sync({});claim()}
 }
 $('identity').onclick=track
 refreshBadge()
@@ -407,9 +413,9 @@ function room(){
  if(path){
  const fraction=l===100?0:(profile.xp-xpAt(l))/(xpAt(l+1)-xpAt(l))
  out.innerHTML='<div id="road" class="road" tabindex="0" aria-label="Career rewards, scroll horizontally"><div class="runway" style="--pct:'+((l-1+fraction)/99*100)+'%"><div class="rail"><i></i></div>'+Array.from({length:100},(_,i)=>{
- const nums=Array.from({length:99},(_,j)=>j+1).filter(n=>numberLevel(n)===i+1)
- const bonus=nums.length?' · #'+(nums.length>3?nums[0]+'–'+nums.at(-1):nums.join(', ')):''
- return '<div id="step'+(i+1)+'" class="step '+(i+1===l?'now':i<l?'past':'future')+'">'+tile(items[i*2],true)+'<div class="pin"><b>LV '+(i+1)+'</b><small>'+xpAt(i+1).toLocaleString('en-US')+' XP'+bonus+'</small></div>'+tile(items[i*2+1],true)+'</div>'
+ const shirts=shirtsAt(i+1)
+ const bonus=shirts?'<span class="shirtReward" aria-label="Level '+(i+1)+' shirt numbers '+shirts+'">SHIRTS '+shirts+'</span>':''
+ return '<div id="step'+(i+1)+'" class="step '+(i+1===l?'now':i<l?'past':'future')+'">'+tile(items[i*2],true)+'<div class="pin">'+bonus+'<b>LV '+(i+1)+'</b><small>'+xpAt(i+1).toLocaleString('en-US')+' XP</small></div>'+tile(items[i*2+1],true)+'</div>'
  }).join('')+'</div></div><div class="railfoot"><span>'+profile.xp.toLocaleString('en-US')+' XP · '+(l===100?'Max level':(xpAt(l+1)-profile.xp)+' to LV '+(l+1))+'</span><button data-now>Find me</button></div>'
  const road=$('road')
  if(road){
@@ -441,7 +447,7 @@ function room(){
  avatar.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();angle+=(e.key==='ArrowRight'?1:-1)*Math.PI/12;renderTurn()}}
  caption();portrait()
 }
-function caption(){$('caption').textContent=inspect?inspect[3]+' · '+rarity[inspect[5]]:page==='track'?'Tap a reward to try it on':premium?'★ Premium active':profile.mode?'My locker':'Sign in to equip'}
+function caption(){$('caption').textContent=inspect?inspect[3]+' · '+rarity[inspect[5]]:page==='track'?'Tap a reward to try it on':premium?'★ Premium active':profile.mode?'My locker':uid?careerStatus:'Sign in to equip'}
 function jump(){
  const road=$('road'),row=$('step'+lv())
  road.scrollLeft=row.parentElement.offsetLeft+row.offsetLeft+row.offsetWidth/2-road.clientWidth/2
@@ -455,6 +461,10 @@ $('details').addEventListener('click',e=>{
  if(d.now!==undefined)jump()
 
  if(page==='locker'&&!profile.mode&&(d.pick||d.num||d.apply!==undefined)){
+ if(uid){
+  if(careerStatus.includes('retry')){waiting('Loading career…');sync({});claim()}
+  return
+ }
  $('modal').close()
  if(!$('account').hidden)$('account').click()
  else dialog('<p>Sign in on HTTPS to equip items.</p>')
