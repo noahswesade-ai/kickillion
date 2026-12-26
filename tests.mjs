@@ -28,6 +28,9 @@ import fs from 'node:fs'
 test('round controller, retries, expiry and replay with simulated clock and renderer',async()=>{
  const template=fs.readFileSync('template.html','utf8')
  const nodes=Object.fromEntries([...template.matchAll(/id="(\w+)"/g)].map(([,id])=>[id,{addEventListener(){},style:{},classList:{toggle(){}},blur(){},focus(){},select(){},reset(){}}]))
+ let dispatch
+ nodes.details.addEventListener=(type,fn)=>{if(type==='click')dispatch=fn}
+ const pickPast=()=>dispatch({target:{closest:()=>({dataset:{past:'1'}})}})
  let now=0,tick,renders=0
  const storage=new Map()
  const env={localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},document:{getElementById:id=>nodes[id],createElement:()=>({getContext:()=>({fillRect(){},fillText(){}})})},
@@ -70,6 +73,7 @@ test('round controller, retries, expiry and replay with simulated clock and rend
   if(i<6){nodes.list.onclick();assert.equal(nodes.details.innerHTML,undefined);nodes.again.onclick()}
  }
  assert.match(nodes.points.textContent,/Full time 700 pts/)
+ nodes.modal.close=()=>{nodes.modal.open=false}
  nodes.modal.showModal=()=>{nodes.modal.open=true}
  nodes.details.querySelector=()=>({focus(){}})
  nodes.details.querySelectorAll=()=>Array.from({length:7},()=>({focus(){},setAttribute(){}}))
@@ -98,9 +102,25 @@ test('round controller, retries, expiry and replay with simulated clock and rend
  nodes.replayEnd.onclick();assert.match(nodes.details.innerHTML,/4.99/)
  assert.equal(JSON.stringify([...storage]),before)
  assert.equal(nodes.again.hidden,true)
+ nodes.back.onclick()
+ nodes.previousDays.onclick();assert.match(nodes.details.innerHTML,/Premium/)
+ nodes.archive.onclick();assert.match(nodes.details.innerHTML,/No score/)
+ assert.doesNotMatch(nodes.details.innerHTML,/Golden Boot/)
+ storage.set('kickillion:daily:2026-12-24',JSON.stringify({entries:Array(7).fill(null)}))
+ nodes.archive.onclick();assert.match(nodes.details.innerHTML,/0 pts/)
+ storage.set('kickillion:daily:2026-12-24',JSON.stringify({entries:Array(7).fill({level:2})}))
+ nodes.archive.onclick();assert.match(nodes.details.innerHTML,/315 pts/)
+ pickPast();assert.match(nodes.details.innerHTML,/4.99/)
+ storage.delete('kickillion:daily:2026-12-24')
  const paid=bundle.outputFiles[0].text.replace('var premium = false','var premium = true')
  assert.notEqual(paid===bundle.outputFiles[0].text,true)
  runInNewContext(paid,env)
+ nodes.previousDays.onclick()
+ assert.match(nodes.details.innerHTML,/practicePlay/)
+ assert.doesNotMatch(nodes.details.innerHTML,/Golden Boot/)
+ pickPast();assert.match(nodes.question.innerHTML,/Golden Boot/)
+ assert.equal(JSON.stringify([...storage]),before)
+ nodes.back.onclick()
  nodes.replayHome.onclick();advance(1201);advance(3001);submit('Harry Kane');advance(20000)
  assert.match(nodes.points.textContent,/Total 10 pts/)
  assert.equal(JSON.stringify([...storage]),before)

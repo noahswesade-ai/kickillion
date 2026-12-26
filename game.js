@@ -138,42 +138,52 @@ $('modal').onclose=()=>{$('details').innerHTML=''}
 $('stats').onclick=()=>dialog('<h3>Insights</h3>'+history.length+' kicks · Best kick '+Math.max(0,...history)+' pts<p>'+tiers.map(t=>t.title+' × '+history.filter(n=>n===t.points).length).join('<br>')+'</p>On this device only.')
 const dayDate=n=>new Date(Date.UTC(2026,11,23+n)).toISOString().slice(0,10)
 const dayId=n=>String(n).padStart(3,'0')
+function savedScore(n){
+ try{
+  const entries=JSON.parse(localStorage.getItem('kickillion:daily:'+dayDate(n)))?.entries
+  if(Array.isArray(entries)&&entries.length===7&&entries.every(e=>e===null||Number.isInteger(e?.level)&&tiers[e.level]))
+   return entries.reduce((sum,e)=>sum+(tiers[e?.level]?.points||0),0)
+ }catch{}
+ return null
+}
 $('ranks').onclick=()=>{
  const scores=[]
  for(let n=+number;n>0;n--){
-  try{
-   const entries=JSON.parse(localStorage.getItem('kickillion:daily:'+dayDate(n)))?.entries
-   if(entries?.length===7)scores.push({n,points:entries.reduce((sum,e)=>sum+(tiers[e?.level]?.points||0),0)})
-  }catch{}
+  const points=savedScore(n)
+  if(points!==null)scores.push({n,points})
  }
  scores.sort((a,b)=>b.points-a.points)
  dialog('<h3>Personal bests</h3><p>Official results on this browser</p>'+(scores.length?scores.slice(0,10).map(({n,points},i)=>'<p>#'+(i+1)+' · Day '+dayId(n)+' · '+points+' pts</p>').join(''):'Finish a Daily Kick Off to rank your first result.')+'<p>Global rankings coming soon.</p>')
 }
 function archive(n){
- if(n<1||n>=+number)return dialog('<h3>Previous questions</h3>No earlier editions yet.')
- dialog('<h3>Previous questions</h3><div class="pastDays">'+Array.from({length:Math.min(7,n)},(_,i)=>'<button data-past="'+(n-i)+'">Day '+dayId(n-i)+' · '+dayDate(n-i)+'</button>').join('')+'</div>'+(n>7?'<button data-page="'+(n-7)+'">Older</button>':'')+(n<+number-1?'<button data-page="'+(n+7)+'">Newer</button>':''))
+ if(n<1||n>=+number)return dialog('<h3>Previous days</h3>No earlier editions yet.')
+ const rows=Array.from({length:Math.min(7,n)},(_,i)=>{
+  const dayNo=n-i,score=savedScore(dayNo)
+  const date=new Date(dayDate(dayNo)).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'})
+  const action=score===null?'Play':'Replay'
+  return '<div class="pastRow"><div>Day '+dayId(dayNo)+'<small>'+date+'</small></div><strong>'+(score===null?'No score':score+' pts')+'</strong><button data-past="'+dayNo+'" class="'+(premium?'practicePlay':'practiceLock')+'" aria-label="'+action+' Day '+dayId(dayNo)+(premium?'':' with Premium')+'">'+action+(premium?'':'<small>Premium</small>')+'</button></div>'
+ }).join('')
+ dialog('<h3>Previous days</h3><p>Official scores saved on this browser</p><div class="pastDays">'+rows+'</div>'+(n>7?'<button data-page="'+(n-7)+'">Older</button>':'')+(n<+number-1?'<button data-page="'+(n+7)+'">Newer</button>':'')+'<p>Practice games earn no XP and keep your original score.</p>')
 }
 $('archive').onclick=()=>archive(+number-1)
+$('previousDays').onclick=()=>premium?archive(+number-1):previewPremium()
 async function past(n){
- if(!Number.isInteger(n)||n<1||n>=+number)return
- dialog('<h3>Day '+dayId(n)+'</h3><p id="pastLoad">Loading questions…</p>')
- const marker=$('pastLoad')
+ if(!Number.isInteger(n)||n<1||n>=+number||state!=='home')return
+ if(!premium)return previewPremium()
  let previous=launchDays[n-1]
  if(!previous){
+  dialog('<h3>Day '+dayId(n)+'</h3><p id="pastLoad">Loading game…</p>')
+  const marker=$('pastLoad')
   try{
    const date=dayDate(n),res=await fetch('./'+date+'.json',{signal:AbortSignal.timeout(10000)})
    const sheet=await res.json()
    if(!res.ok||!valid(sheet,date))throw Error()
    previous=sheet.cards
   }catch{marker.textContent='Edition unavailable. Try again later.';return}
+  if(!marker.isConnected||!$('modal').open)return
  }
- if(!marker.isConnected||!$('modal').open)return
- dialog('<h3>Day '+dayId(n)+'</h3><button id="pastPractice">'+(premium?'Play practice':'Premium · Replay')+'</button><p>Unranked · No XP</p>'+previous.map((c,i)=>'<p>'+(i+1)+'. '+questionHTML(c)+'<br>'+questionHTML({prompt:c.note})+'</p>').join('')+'<button data-page="'+(+number-1)+'">All days</button>')
- $('pastPractice').onclick=()=>{
-  if(!premium)return previewPremium()
-  if(state!=='home')return
-  $('modal').close();archiveDay=dayId(n);cards.splice(0,7,...previous);practice=true;startRound(true)
- }
+ if(!premium||state!=='home')return
+ $('modal').close();archiveDay=dayId(n);cards.splice(0,7,...previous);practice=true;startRound(true)
 }
 $('help').onclick=()=>{dialog('<h3>How to play</h3>Play seven daily questions. Click to continue after each kick. Read for 3 seconds, then take 25 seconds to submit an answer. You can retry until your first accepted answer. Unusual answers fly farther.<p>'+tiers.map(t=>'<b>'+t.points+'</b> · '+t.title).join('<br>')+'</p>One run per browser each day. Results stay here. New questions at midnight in Vienna.<p><button id="privacyPrefs">Analytics settings</button></p>')
  const prefs=$('privacyPrefs')
@@ -542,5 +552,5 @@ document.addEventListener?.('click',e=>{
  const b=e.target.closest?.('button')
  if(!b||b.disabled||['sound','mute','play','kick'].includes(b.id))return
  const d=b.dataset
- uiClick(b.id==='close'?'close':(d.pick&&page==='locker')||d.num||d.apply?'equip':d.view||['locker','identity','premium','stats','archive','ranks','help'].includes(b.id)?'open':'tap')
+ uiClick(b.id==='close'?'close':(d.pick&&page==='locker')||d.num||d.apply?'equip':d.view||['locker','identity','premium','stats','archive','previousDays','ranks','help'].includes(b.id)?'open':'tap')
 },true)
