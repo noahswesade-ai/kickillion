@@ -33,3 +33,15 @@ test('Instagram bio campaign only, after consent, once per landing',async()=>{
   }finally{globalThis.performance=original}
  }
 })
+test('each live bio redirect emits only its own event',async()=>{
+ const {readFileSync}=await import('node:fs')
+ for(const [path,source] of [['ig','instagram'],['tt','tiktok'],['yt','youtube']]){
+  const html=readFileSync('docs/'+path+'/index.html','utf8')
+  const q=html.split("location.replace('/")[1].split("'")[0]
+  assert.equal(q,'?utm_source='+source+'&utm_medium=social&utm_campaign='+source+'_bio')
+  const [,events]=await simulate(q)
+  assert.deepEqual(events.filter(e=>e[1].endsWith('_bio_click')),[
+   ['event',source+'_bio_click',{send_to:'G-Z3DQWNQJQY',link_path:'/'+path}]])
+  assert.deepEqual(await simulate(q,'','no'),[0,[]])
+ }
+})
