@@ -412,3 +412,5 @@ h3{font-size:17px;line-height:1.5}#close{font-size:16px;padding:3px}
 .match .pitchMap{width:min(100%,max(165px,calc((var(--fit) - 298px)*.81)))}
 @media(max-height:750px){.match .pitchMap{width:min(100%,max(160px,calc((var(--fit) - 222px)*.81)))}}
 @media(max-height:510px) and (orientation:landscape){.match .pitchMap{width:min(100%,calc((var(--fit) - 98px)*.81))}}
+
+#question .answerKind,.review .answerKind{color:#005aaf;text-transform:uppercase}

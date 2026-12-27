@@ -45,7 +45,15 @@ card('Player','The fifth star','Who was in Brazil’s 2002 World Cup winning squ
 'Ricardinho|Rogério Ceni',
 'Júnior')
 ]
-export function questionHTML({prompt}){
- return prompt.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+export function questionHTML({prompt,kind}){
+ const noun=({Player:'player',Country:'country',Club:'club'})[kind] || 'answer'
+ const word='<span class="answerKind">'+noun+'</span>'
+ const safe=prompt.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
   .replace(/\b(?:19|20)\d{2}(?:\/\d{2})?\b/g,'<span class="year">$&</span>')
+ if(/^Who\b/i.test(safe))return safe.replace(/^Who\b/i,'Which '+word)
+ if(/^Name a men’s Copa Libertadores winner/.test(safe)&&kind==='Club')
+  return safe.replace('Name a men’s Copa Libertadores winner','Name a '+word+' that won the men’s Copa Libertadores')
+ const opening=new RegExp('^(Name a |Which |What )('+noun+'|team)\\b','i')
+ if(opening.test(safe))return safe.replace(opening,'$1'+word)
+ return 'Name a '+word+' — '+safe
 }

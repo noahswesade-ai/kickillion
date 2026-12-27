@@ -464,6 +464,7 @@ function player(parent,profile){
  }
  const sh=shadow(.54),bs=shadow(.19)
  const renderFlight=effects()
+ const target=new T.Vector3(),chase=new T.Vector3()
  const width=()=>Math.min(innerWidth,visualViewport?.width||innerWidth)
  function resize(){
   let w=width(),h=visualViewport?.height||innerHeight
@@ -489,13 +490,17 @@ function player(parent,profile){
   }
   const a=p.orbit||0,dist=(p.zoom||1)*Math.max(4.65,2.15/camera.aspect),center=p.center??0
   camera.position.set(sin(a)*dist,1.88,center+cos(a)*dist)
-  camera.position.lerp(new T.Vector3(bx+.42,by+.88,bz+2.7),follow)
+  // Track steep climbs immediately so the ball stays in frame while
+  // the horizontal chase camera is still easing in.
+  const lift=level>=3?Math.max(0,by-.21)*(1-follow):0
+  camera.position.lerp(chase.set(bx+.42,by+.88,bz+2.7),follow)
+  camera.position.y+=lift
   const local=(p.distance||0)%stride
   const street=Math.max(0,Math.min(1,(local-17)/5,(35-local)/5))*(1-follow)
   camera.fov=49+street*10
   camera.updateProjectionMatrix()
-  let target=new T.Vector3(0,1.31+.51*street,center)
-  target.lerp(new T.Vector3(bx,by+.15,bz-.6),follow);camera.lookAt(target)
+  target.set(0,1.31+.51*street,center)
+  target.lerp(chase.set(bx,by+.15,bz-.6),follow);target.y+=lift;camera.lookAt(target)
   sky.position.copy(camera.position)
   renderFlight(renderer,scene,camera,ball,p,t)
  }

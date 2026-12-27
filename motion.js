@@ -42,12 +42,21 @@ export function shot(level,elapsed,short=false,origin=0){
  const swing=t-contact
  const p=ready()
  p.zoom=short?1.19:1.19-.26*run+.26*ease(u*2)
- p.origin=origin;p.short=short;p.elapsed=elapsed;p.level=level;p.x+=run*.95-windup*.5;p.z+=windup-run*(level ? .78 : .3)
+ p.origin=origin;p.short=short;p.elapsed=elapsed;p.level=level;p.x+=run*.95-windup*.5;p.z+=windup-run*.78
  p.run=Math.sin(run*Math.PI);p.stride=progress*(2+level)*Math.PI;p.angle=-.48*p.run
- p.kick=(level?1.12:.64)*(ease((swing+.15)/.15)-ease((swing-.03)/.28))-.55*Math.sin(Math.PI*clamp((swing+.34)/.23))
+ // The toe reaches the ball mid-swing. Follow through past impact without
+ // pausing at the apex or resetting the running stride on the hit frame.
+ const peak=level?1.12:.64
+ const backswing=ease((swing+.34)/.22)
+ const extension=ease((swing+.12)/(level?.21:.178))
+ p.kick=-.55*backswing+(peak+.55)*extension-peak*ease((swing-(level?.09:.058))/.27)
  const arc=s=>4*s*(1-s)
  const flight=s=>({x:.49+Math.sin(Math.PI*s)*[0,.43,.53,-1.7,2.9,-3][level],y:.21+height*arc(s),z:-1.42-(distance-(level ? .94 : 0))*s})
- const b=flight(level&&level<=2?u+.22*u*(1-u):level?u:1-(1-u)**2)
+ // Blend the launch into full flight over the first 100 ms. Keep both
+ // the landing time and the exact distance of every shot unchanged.
+ const ramp=.1/duration
+ const travel=(u<ramp?u*u/(2*ramp):u-ramp/2)/(1-ramp/2)
+ const b=flight(level&&level<=2?travel+.22*travel*(1-travel):level?travel:1-(1-travel)**2)
  if(level>=3){
   // If the shot starts beneath a lintel, clear its mouth before climbing.
   const x=origin%stride,d=-b.z-1.42
@@ -64,7 +73,7 @@ export function shot(level,elapsed,short=false,origin=0){
   p.center=b.z+1.42
   const approach=ease((t-contact-.37)/1.2)
   p.x-=.95*approach
-  p.z-=(distance-.3)*approach
+  p.z-=(distance-.78)*approach
   p.run+=.3*Math.sin(Math.PI*approach)
   return {pose:p,hit:t>=contact,landed:t>=land,done:t>=land+.7}
  }
@@ -74,6 +83,8 @@ export function shot(level,elapsed,short=false,origin=0){
 
  p.follow=short?0:level<=2?.48*ease(u/.48)*(1-ease((u-.71+.36*bounce)/.65)):ease(u*5)*(1-ease(bounce))
  p.center=b.z+1.42-.94*ease(bounce)
+ // Let the ball separate visibly from the boot before the camera catches up.
+ p.center*=ease((t-contact)/.28)
  p.speed=short?0:(level<=2?.62*ease(u*3):ease(u*7))*(1-ease((u-.83)*6))
  if(t>land){
   p.x=-.64-.6*(1-arrival)**2;p.z=p.center+6.6*(1-arrival)**1.35

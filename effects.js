@@ -51,15 +51,22 @@ export function effects(){
  }`})
  post.add(new T.Mesh(new T.PlaneGeometry(2,2),mat))
  const point=new T.Vector3()
+ // Draw through the complete flight pipeline once before play. A zero-power
+ // pass shows the unchanged scene while Three allocates and links both passes.
+ let prepared=false
  return (renderer,scene,camera,ball,p,t)=>{
-  if(!p.speed){renderer.render(scene,camera);return}
   const {width,height}=renderer.domElement
-  buffer.setSize(width,height)
+  if(!width||!height)return
+  if(!p.speed&&prepared&&width===buffer.width&&height===buffer.height){
+   renderer.render(scene,camera);return
+  }
+  if(buffer.width!==width||buffer.height!==height)buffer.setSize(width,height)
   renderer.setRenderTarget(buffer);renderer.render(scene,camera);renderer.setRenderTarget(null)
   point.copy(ball.position).project(camera)
   u.origin.value.set(point.x*.5+.5,point.y*.5+.5)
   u.radius.value=.201/(2*Math.tan(camera.fov*Math.PI/360)*camera.position.distanceTo(ball.position))
-  u.aspect.value=camera.aspect;u.clock.value=t;u.tier.value=[0,1,1.6,2,3,4][p.level];u.power.value=p.speed
+  u.aspect.value=camera.aspect;u.clock.value=t;u.tier.value=[0,1,1.6,2,3,4][p.level];u.power.value=p.speed||0
   renderer.render(post,lens)
+  prepared=true
  }
 }

@@ -1,5 +1,5 @@
 import { tiers,lookup,rankedCards } from './answers.js'
-import {cards} from './cards.js'
+import {cards,questionHTML} from './cards.js'
 import { shot,runTimes,flightTimes } from './motion.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -62,7 +62,7 @@ test('round controller, retries, expiry and replay with simulated clock and rend
  storage.clear();runInNewContext(bundle.outputFiles[0].text,env);nodes.play.onclick();advance(1201)
  for(let i=0;i<7;i++){
   assert.equal(nodes.list.hidden,true)
-  assert.equal(nodes.question.innerHTML.replace(/<[^>]+>/g,''),cards[i].prompt)
+  assert.equal(nodes.question.innerHTML,questionHTML(cards[i]))
   assert.equal(nodes.score.textContent,i*100+' pts')
   advance(3000);submit(cards[i].groups[5][0])
   advance(1700);advance(5500);advance(20000)
@@ -382,4 +382,23 @@ test('Volley scoring preserves all names and frozen editions',()=>{
  })
  assert.match(pitchCard([0,3,1,5,2,4,5]),/CROWN PLAZA/)
  assert.doesNotMatch(pitchCard([0,3,1,5,2,4,5]),/data-pose/)
+})
+
+test('every daily and practice prompt highlights its requested answer type',()=>{
+ for(const card of [...cards,...[26,27].flatMap(d=>JSON.parse(fs.readFileSync('docs/2026-12-'+d+'.json')).cards)]){
+  const html=questionHTML(card)
+  assert.ok(html.includes('<span class="answerKind">'+card.kind.toLowerCase()+'</span>'))
+  assert.ok(!html.startsWith('Who '))
+  assert.match(html,/class="year"/)
+ }
+ assert.ok(!questionHTML({kind:'Club',prompt:'<img onerror=alert()>'}).includes('<img'))
+})
+test('all six boots move through contact and launch without a positional jump',()=>{
+ for(const [level,t] of runTimes.entries()){
+  const before=shot(level,t-1/60).pose,at=shot(level,t).pose,after=shot(level,t+1/60).pose
+  assert.ok(before.kick<at.kick&&after.kick>at.kick)
+  assert.equal(at.bz,before.bz)
+  assert.ok(after.bz<at.bz&&at.bz-after.bz<.1)
+  assert.ok(Math.abs(after.z-at.z)<.01)
+ }
 })
