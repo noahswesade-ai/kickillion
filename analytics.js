@@ -27,6 +27,11 @@ function enable(){
  tag.src='https://www.googletagmanager.com/gtm.js?id=GTM-MKVT2PWD'
  document.head.appendChild(tag)
  active=true
+ // Only a new landing through our tagged bio link counts, never refresh/back.
+ if(location.search==='?utm_source=instagram&utm_medium=social&utm_campaign=instagram_bio' &&
+    (performance.getEntriesByType?.('navigation')[0]?.type ?? 'navigate')==='navigate'){
+  command('event','instagram_bio_click',{send_to:'G-Z3DQWNQJQY',link_path:'/ig'})
+ }
 }
 export function trackDaily(event,edition){
  if(!active||!eligible()||!['daily_start','daily_complete'].includes(event))return

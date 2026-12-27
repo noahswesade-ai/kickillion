@@ -19,3 +19,17 @@ test('consented direct and social sessions send only the two daily events',async
 test('reject account, malformed, non-production and declined sessions',async()=>{
  for(const args of [['?code=secret'],['?utm_source=x&token=y'],['?utm_source=a&utm_source=b'],['?utm_source=a%40b'],['','#access_token=a'],['','','no'],['','','yes','localhost']])assert.deepEqual(await simulate(...args),[0,[]])
 })
+test('Instagram bio campaign only, after consent, once per landing',async()=>{
+ const q='?utm_source=instagram&utm_medium=social&utm_campaign=instagram_bio'
+ const [,events]=await simulate(q)
+ assert.deepEqual(events.filter(e=>e[1]==='instagram_bio_click'),[
+  ['event','instagram_bio_click',{send_to:'G-Z3DQWNQJQY',link_path:'/ig'}]])
+ assert.deepEqual(await simulate(q,'','no'),[0,[]])
+ for(const type of ['reload','back_forward']){
+  const original=globalThis.performance
+  try{
+   globalThis.performance={getEntriesByType:()=>[{type}]}
+   assert.equal((await simulate(q))[1].length,2)
+  }finally{globalThis.performance=original}
+ }
+})
