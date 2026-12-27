@@ -1,0 +1,911 @@
+{
+  "date": "2026-12-27",
+  "cards": [
+    {
+      "kind": "Country",
+      "label": "German summer",
+      "prompt": "Who played at men’s EURO 2024 besides hosts Germany?",
+      "note": "Final tournament in Germany · All 23 visiting teams count",
+      "groups": [
+        [
+          "Spain",
+          "England",
+          "France",
+          "Portugal",
+          "Italy",
+          "Netherlands",
+          "Belgium",
+          "Türkiye",
+          "Croatia",
+          "Georgia"
+        ],
+        [
+          "Scotland",
+          "Austria",
+          "Switzerland",
+          "Denmark",
+          "Poland",
+          "Ukraine"
+        ],
+        [
+          "Slovakia",
+          "Albania",
+          "Slovenia",
+          "Hungary"
+        ],
+        [
+          "Czechia",
+          "Romania"
+        ],
+        [
+          "Serbia"
+        ]
+      ],
+      "aliases": {
+        "Spain": [
+          "España",
+          "ESP"
+        ],
+        "England": [
+          "ENG"
+        ],
+        "France": [
+          "FRA"
+        ],
+        "Portugal": [
+          "POR"
+        ],
+        "Italy": [
+          "Italia",
+          "ITA"
+        ],
+        "Netherlands": [
+          "Holland",
+          "Nederland",
+          "The Netherlands",
+          "NED"
+        ],
+        "Belgium": [
+          "Belgique",
+          "België",
+          "BEL"
+        ],
+        "Türkiye": [
+          "Turkey",
+          "TUR"
+        ],
+        "Croatia": [
+          "Hrvatska",
+          "CRO"
+        ],
+        "Georgia": [
+          "Sakartvelo",
+          "GEO"
+        ],
+        "Scotland": [
+          "SCO"
+        ],
+        "Austria": [
+          "Österreich",
+          "AUT"
+        ],
+        "Switzerland": [
+          "Swiss",
+          "Schweiz",
+          "Suisse",
+          "SUI"
+        ],
+        "Denmark": [
+          "Danmark",
+          "DEN"
+        ],
+        "Poland": [
+          "Polska",
+          "POL"
+        ],
+        "Ukraine": [
+          "Ukraina",
+          "UKR"
+        ],
+        "Slovakia": [
+          "Slovensko",
+          "SVK"
+        ],
+        "Albania": [
+          "Shqipëria",
+          "ALB"
+        ],
+        "Slovenia": [
+          "Slovenija",
+          "SVN"
+        ],
+        "Hungary": [
+          "Magyarország",
+          "HUN"
+        ],
+        "Czechia": [
+          "Czech Republic",
+          "Cesko",
+          "CZE"
+        ],
+        "Romania": [
+          "ROU"
+        ],
+        "Serbia": [
+          "Srbija",
+          "SRB"
+        ]
+      }
+    },
+    {
+      "kind": "Player",
+      "label": "Berlin flashback",
+      "prompt": "Who started the 2006 men’s World Cup final?",
+      "note": "Italy v France · Starting XIs only",
+      "groups": [
+        [
+          "Zinedine Zidane",
+          "Marco Materazzi",
+          "Gianluigi Buffon",
+          "Thierry Henry",
+          "Fabio Cannavaro",
+          "Andrea Pirlo",
+          "Francesco Totti",
+          "Fabien Barthez",
+          "Patrick Vieira",
+          "Gennaro Gattuso"
+        ],
+        [
+          "Fabio Grosso",
+          "Franck Ribéry",
+          "Luca Toni",
+          "Lilian Thuram",
+          "Claude Makélélé",
+          "Gianluca Zambrotta"
+        ],
+        [
+          "Éric Abidal",
+          "William Gallas",
+          "Mauro Camoranesi"
+        ],
+        [
+          "Florent Malouda",
+          "Willy Sagnol"
+        ],
+        [
+          "Simone Perrotta"
+        ]
+      ],
+      "aliases": {
+        "Zinedine Zidane": [
+          "Zizou",
+          "Zidane"
+        ],
+        "Marco Materazzi": [
+          "Matrix",
+          "Materazzi"
+        ],
+        "Gianluigi Buffon": [
+          "Gigi Buffon",
+          "Buffon"
+        ],
+        "Thierry Henry": [
+          "Titi Henry",
+          "Henry"
+        ],
+        "Fabio Cannavaro": [
+          "Canna",
+          "Cannavaro"
+        ],
+        "Andrea Pirlo": [
+          "Maestro Pirlo",
+          "Pirlo"
+        ],
+        "Francesco Totti": [
+          "Il Capitano",
+          "Totti"
+        ],
+        "Fabien Barthez": [
+          "Barthez"
+        ],
+        "Patrick Vieira": [
+          "Viera",
+          "Vieira"
+        ],
+        "Gennaro Gattuso": [
+          "Rino Gattuso",
+          "Gattuso"
+        ],
+        "Fabio Grosso": [
+          "Grosso"
+        ],
+        "Franck Ribéry": [
+          "Ribery",
+          "Frank Ribery"
+        ],
+        "Luca Toni": [
+          "Toni"
+        ],
+        "Lilian Thuram": [
+          "Thuram"
+        ],
+        "Claude Makélélé": [
+          "Makelele",
+          "Makalele"
+        ],
+        "Gianluca Zambrotta": [
+          "Zambrotta"
+        ],
+        "Éric Abidal": [
+          "Abidal"
+        ],
+        "William Gallas": [
+          "Gallas"
+        ],
+        "Mauro Camoranesi": [
+          "Mauro Germán Camoranesi",
+          "Camoranesi"
+        ],
+        "Florent Malouda": [
+          "Malouda"
+        ],
+        "Willy Sagnol": [
+          "Sagnol"
+        ],
+        "Simone Perrotta": [
+          "Perotta",
+          "Perrotta"
+        ]
+      }
+    },
+    {
+      "kind": "Country",
+      "label": "Six groups",
+      "prompt": "Who played at AFCON 2023, held in 2024?",
+      "note": "Men’s finals in Côte d’Ivoire · Hosts included",
+      "groups": [
+        [
+          "Ivory Coast",
+          "Nigeria",
+          "Senegal",
+          "Egypt",
+          "Morocco",
+          "Cameroon",
+          "Ghana",
+          "South Africa",
+          "Algeria",
+          "DR Congo"
+        ],
+        [
+          "Cape Verde",
+          "Mali",
+          "Tunisia",
+          "Guinea",
+          "Equatorial Guinea",
+          "Burkina Faso",
+          "Zambia"
+        ],
+        [
+          "Angola",
+          "The Gambia",
+          "Namibia",
+          "Guinea-Bissau"
+        ],
+        [
+          "Mauritania",
+          "Tanzania"
+        ],
+        [
+          "Mozambique"
+        ]
+      ],
+      "aliases": {
+        "Ivory Coast": [
+          "Côte d’Ivoire",
+          "CIV"
+        ],
+        "Nigeria": [
+          "NGA"
+        ],
+        "Senegal": [
+          "SEN"
+        ],
+        "Egypt": [
+          "EGY"
+        ],
+        "Morocco": [
+          "Maroc",
+          "MAR"
+        ],
+        "Cameroon": [
+          "Cameroun",
+          "CMR"
+        ],
+        "Ghana": [
+          "GHA"
+        ],
+        "South Africa": [
+          "RSA",
+          "Bafana Bafana"
+        ],
+        "Algeria": [
+          "Algérie",
+          "ALG"
+        ],
+        "DR Congo": [
+          "Democratic Republic of the Congo",
+          "Democratic Republic of Congo",
+          "Congo Kinshasa",
+          "RD Congo",
+          "DRC",
+          "COD"
+        ],
+        "Cape Verde": [
+          "Cabo Verde",
+          "CPV"
+        ],
+        "Mali": [
+          "MLI"
+        ],
+        "Tunisia": [
+          "Tunisie",
+          "TUN"
+        ],
+        "Guinea": [
+          "Guinée",
+          "Guinea Conakry",
+          "GUI"
+        ],
+        "Equatorial Guinea": [
+          "Guinea Ecuatorial",
+          "Guinée équatoriale",
+          "EQG"
+        ],
+        "Burkina Faso": [
+          "Burkina",
+          "BFA"
+        ],
+        "Zambia": [
+          "ZAM"
+        ],
+        "Angola": [
+          "ANG"
+        ],
+        "The Gambia": [
+          "Gambia",
+          "GAM"
+        ],
+        "Namibia": [
+          "NAM"
+        ],
+        "Guinea-Bissau": [
+          "Guiné Bissau",
+          "GNB"
+        ],
+        "Mauritania": [
+          "Mauritanie",
+          "MTN"
+        ],
+        "Tanzania": [
+          "TAN"
+        ],
+        "Mozambique": [
+          "Moçambique",
+          "MOZ"
+        ]
+      }
+    },
+    {
+      "kind": "Player",
+      "label": "Paris heroes",
+      "prompt": "Who made Portugal’s EURO 2016 winning squad?",
+      "note": "Men’s final 23 · Unused substitutes count",
+      "groups": [
+        [
+          "Cristiano Ronaldo",
+          "Éder",
+          "Pepe",
+          "Nani",
+          "Renato Sanches",
+          "Ricardo Quaresma",
+          "Rui Patrício",
+          "João Moutinho",
+          "Raphaël Guerreiro",
+          "William Carvalho"
+        ],
+        [
+          "José Fonte",
+          "Cédric Soares",
+          "João Mário",
+          "Ricardo Carvalho",
+          "André Gomes",
+          "Danilo Pereira"
+        ],
+        [
+          "Bruno Alves",
+          "Adrien Silva",
+          "Rafa Silva",
+          "Anthony Lopes"
+        ],
+        [
+          "Vieirinha",
+          "Eduardo"
+        ],
+        [
+          "Eliseu"
+        ]
+      ],
+      "aliases": {
+        "Cristiano Ronaldo": [
+          "CR7",
+          "Ronaldo",
+          "Cristiano"
+        ],
+        "Éder": [
+          "Éder Lopes",
+          "Éderzito António Macedo Lopes"
+        ],
+        "Pepe": [
+          "Kepler Ferreira"
+        ],
+        "Nani": [
+          "Luís Nani",
+          "Luís Carlos Almeida da Cunha"
+        ],
+        "Renato Sanches": [
+          "Renato Sanchez",
+          "Sanches"
+        ],
+        "Ricardo Quaresma": [
+          "Quaresma"
+        ],
+        "Rui Patrício": [
+          "Patricio"
+        ],
+        "João Moutinho": [
+          "Moutinho"
+        ],
+        "Raphaël Guerreiro": [
+          "Guerrero",
+          "Guerreiro"
+        ],
+        "William Carvalho": [
+          "William"
+        ],
+        "José Fonte": [
+          "Fonte"
+        ],
+        "Cédric Soares": [
+          "Cedric",
+          "Soares"
+        ],
+        "João Mário": [
+          "Mário"
+        ],
+        "André Gomes": [
+          "Gomes"
+        ],
+        "Danilo Pereira": [
+          "Danilo",
+          "Pereira"
+        ],
+        "Bruno Alves": [
+          "Alves"
+        ],
+        "Adrien Silva": [
+          "Adrien"
+        ],
+        "Rafa Silva": [
+          "Rafa"
+        ],
+        "Anthony Lopes": [
+          "Lopes"
+        ],
+        "Eduardo": [
+          "Eduardo Carvalho"
+        ],
+        "Eliseu": [
+          "Eliseu Pereira"
+        ]
+      }
+    },
+    {
+      "kind": "Club",
+      "label": "Spanish away day",
+      "prompt": "Who played in La Liga in 2023/24?",
+      "note": "Spain’s men’s top flight · Relegated clubs count",
+      "groups": [
+        [
+          "Barcelona",
+          "Real Madrid",
+          "Atlético Madrid",
+          "Sevilla",
+          "Girona",
+          "Valencia",
+          "Athletic Club",
+          "Real Sociedad"
+        ],
+        [
+          "Villarreal",
+          "Real Betis",
+          "Getafe",
+          "Celta Vigo",
+          "Rayo Vallecano",
+          "Mallorca"
+        ],
+        [
+          "Las Palmas",
+          "Osasuna",
+          "Granada"
+        ],
+        [
+          "Cádiz",
+          "Almería"
+        ],
+        [
+          "Alavés"
+        ]
+      ],
+      "aliases": {
+        "Barcelona": [
+          "Barça",
+          "FC Barcelona"
+        ],
+        "Real Madrid": [
+          "Real Madrid CF",
+          "Los Blancos"
+        ],
+        "Atlético Madrid": [
+          "Atleti",
+          "Atlético de Madrid",
+          "Atletico"
+        ],
+        "Sevilla": [
+          "Sevilla FC",
+          "Seville"
+        ],
+        "Girona": [
+          "Girona FC"
+        ],
+        "Valencia": [
+          "Valencia CF"
+        ],
+        "Athletic Club": [
+          "Bilbao",
+          "Athletic Bilbao",
+          "Athletic de Bilbao"
+        ],
+        "Real Sociedad": [
+          "Sociedad",
+          "La Real"
+        ],
+        "Villarreal": [
+          "Villareal",
+          "Villarreal CF"
+        ],
+        "Real Betis": [
+          "Betis",
+          "Real Betis Balompié"
+        ],
+        "Getafe": [
+          "Getafe CF"
+        ],
+        "Celta Vigo": [
+          "Celta",
+          "RC Celta de Vigo",
+          "RC Celta"
+        ],
+        "Rayo Vallecano": [
+          "Rayo"
+        ],
+        "Mallorca": [
+          "RCD Mallorca"
+        ],
+        "Las Palmas": [
+          "UD Las Palmas"
+        ],
+        "Osasuna": [
+          "CA Osasuna"
+        ],
+        "Granada": [
+          "Granada CF"
+        ],
+        "Cádiz": [
+          "Cadiz CF"
+        ],
+        "Almería": [
+          "UD Almeria"
+        ],
+        "Alavés": [
+          "Deportivo Alaves"
+        ]
+      }
+    },
+    {
+      "kind": "Player",
+      "label": "Golden shortlist",
+      "prompt": "Who made the 2024 men’s Ballon d’Or shortlist?",
+      "note": "All 30 nominees · Include the winner and both joint 29ths",
+      "groups": [
+        [
+          "Rodri",
+          "Vinícius Júnior",
+          "Jude Bellingham",
+          "Lamine Yamal",
+          "Kylian Mbappé",
+          "Erling Haaland",
+          "Dani Carvajal",
+          "Toni Kroos",
+          "Harry Kane",
+          "Lautaro Martínez",
+          "Cole Palmer",
+          "Phil Foden"
+        ],
+        [
+          "Bukayo Saka",
+          "Florian Wirtz",
+          "Dani Olmo",
+          "Ademola Lookman",
+          "Nico Williams",
+          "Emiliano Martínez",
+          "Federico Valverde",
+          "Martin Ødegaard",
+          "Antonio Rüdiger"
+        ],
+        [
+          "Declan Rice",
+          "William Saliba",
+          "Granit Xhaka",
+          "Vitinha",
+          "Mats Hummels"
+        ],
+        [
+          "Artem Dovbyk",
+          "Hakan Çalhanoğlu",
+          "Rúben Dias"
+        ],
+        [
+          "Alejandro Grimaldo"
+        ]
+      ],
+      "aliases": {
+        "Rodri": [
+          "Rodrigo Hernández",
+          "Rodri Hernández"
+        ],
+        "Vinícius Júnior": [
+          "Vini",
+          "Vini Jr",
+          "Vinicius",
+          "Vinicius Jr",
+          "Júnior"
+        ],
+        "Jude Bellingham": [
+          "Jude",
+          "Bellingham"
+        ],
+        "Lamine Yamal": [
+          "Lamine",
+          "Yamal"
+        ],
+        "Kylian Mbappé": [
+          "Kiki",
+          "Mbappé"
+        ],
+        "Erling Haaland": [
+          "Haland",
+          "Haaland"
+        ],
+        "Dani Carvajal": [
+          "Carvajal"
+        ],
+        "Toni Kroos": [
+          "Kroos"
+        ],
+        "Harry Kane": [
+          "Kane"
+        ],
+        "Lautaro Martínez": [
+          "Lautaro",
+          "El Toro"
+        ],
+        "Cole Palmer": [
+          "Cold Palmer",
+          "Palmer"
+        ],
+        "Phil Foden": [
+          "Foden"
+        ],
+        "Bukayo Saka": [
+          "Saka"
+        ],
+        "Florian Wirtz": [
+          "Wirtz"
+        ],
+        "Dani Olmo": [
+          "Olmo"
+        ],
+        "Ademola Lookman": [
+          "Lookman"
+        ],
+        "Nico Williams": [
+          "Nico",
+          "Williams"
+        ],
+        "Emiliano Martínez": [
+          "Dibu",
+          "Emi Martinez",
+          "Dibu Martinez"
+        ],
+        "Federico Valverde": [
+          "Fede Valverde",
+          "Fede",
+          "Valverde"
+        ],
+        "Martin Ødegaard": [
+          "Odegaard",
+          "Odegaard Martin"
+        ],
+        "Antonio Rüdiger": [
+          "Rudi",
+          "Ruediger",
+          "Rüdiger"
+        ],
+        "Declan Rice": [
+          "Rice"
+        ],
+        "William Saliba": [
+          "Saliba"
+        ],
+        "Granit Xhaka": [
+          "Xhaka"
+        ],
+        "Vitinha": [
+          "Vítor Ferreira"
+        ],
+        "Mats Hummels": [
+          "Hummels"
+        ],
+        "Artem Dovbyk": [
+          "Dovbik",
+          "Dovbyk"
+        ],
+        "Hakan Çalhanoğlu": [
+          "Calhanoglu"
+        ],
+        "Rúben Dias": [
+          "Dias"
+        ],
+        "Alejandro Grimaldo": [
+          "Alex Grimaldo",
+          "Grimaldo"
+        ]
+      }
+    },
+    {
+      "kind": "Player",
+      "label": "Lusail",
+      "prompt": "Who started the 2022 men’s World Cup final?",
+      "note": "Argentina v France · Starting XIs only · Shootout substitutes excluded",
+      "groups": [
+        [
+          "Lionel Messi",
+          "Kylian Mbappé",
+          "Ángel Di María",
+          "Emiliano Martínez",
+          "Antoine Griezmann",
+          "Olivier Giroud",
+          "Hugo Lloris",
+          "Julián Álvarez",
+          "Enzo Fernández",
+          "Rodrigo De Paul"
+        ],
+        [
+          "Ousmane Dembélé",
+          "Alexis Mac Allister",
+          "Raphaël Varane",
+          "Aurélien Tchouaméni",
+          "Cristian Romero",
+          "Nicolás Otamendi"
+        ],
+        [
+          "Theo Hernández",
+          "Jules Koundé",
+          "Dayot Upamecano"
+        ],
+        [
+          "Adrien Rabiot",
+          "Nahuel Molina"
+        ],
+        [
+          "Nicolás Tagliafico"
+        ]
+      ],
+      "aliases": {
+        "Lionel Messi": [
+          "Leo Messi",
+          "Messi"
+        ],
+        "Kylian Mbappé": [
+          "Mbappe"
+        ],
+        "Ángel Di María": [
+          "Di Maria",
+          "Fideo",
+          "María"
+        ],
+        "Emiliano Martínez": [
+          "Dibu",
+          "Dibu Martinez",
+          "Emi Martinez",
+          "Martínez"
+        ],
+        "Antoine Griezmann": [
+          "Grizi",
+          "Griezman",
+          "Griezmann"
+        ],
+        "Olivier Giroud": [
+          "Giroud"
+        ],
+        "Hugo Lloris": [
+          "Lloris"
+        ],
+        "Julián Álvarez": [
+          "La Araña",
+          "Álvarez"
+        ],
+        "Enzo Fernández": [
+          "Enzo",
+          "Fernández"
+        ],
+        "Rodrigo De Paul": [
+          "De Paul",
+          "Paul"
+        ],
+        "Ousmane Dembélé": [
+          "Dembele"
+        ],
+        "Alexis Mac Allister": [
+          "Mac Allister",
+          "McAllister",
+          "Allister"
+        ],
+        "Raphaël Varane": [
+          "Varane"
+        ],
+        "Aurélien Tchouaméni": [
+          "Tchouameni"
+        ],
+        "Cristian Romero": [
+          "Cuti",
+          "Cuti Romero",
+          "Romero"
+        ],
+        "Nicolás Otamendi": [
+          "Otamendi"
+        ],
+        "Theo Hernández": [
+          "Theo",
+          "Hernández"
+        ],
+        "Jules Koundé": [
+          "Kounde"
+        ],
+        "Dayot Upamecano": [
+          "Upamecano"
+        ],
+        "Adrien Rabiot": [
+          "Rabiot"
+        ],
+        "Nahuel Molina": [
+          "Molina"
+        ],
+        "Nicolás Tagliafico": [
+          "Tagliafico",
+          "Taglia"
+        ]
+      }
+    }
+  ]
+}
