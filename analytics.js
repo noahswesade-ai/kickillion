@@ -3,7 +3,18 @@ let active=false
 function eligible(){
  return typeof location!=='undefined' && location.protocol==='https:' &&
   ['kickillion.io','www.kickillion.io'].includes(location.hostname) &&
-  !location.search && !location.hash
+  !location.hash && campaignOnly(location.search)
+}
+function campaignOnly(search){
+ if(!search)return true
+ const params=new URLSearchParams(search)
+ const seen=new Set()
+ for(const [key,value] of params){
+  if(seen.has(key)||!/^utm_(source|medium|campaign|content|term)$/.test(key)||
+     !/^[a-z0-9_-]{1,64}$/i.test(value))return false
+  seen.add(key)
+ }
+ return seen.has('utm_source')
 }
 function enable(){
  if(active||!eligible())return
@@ -17,8 +28,13 @@ function enable(){
  document.head.appendChild(tag)
  active=true
 }
-export function trackDaily(event){
- if(active&&eligible())window.dataLayer.push({event})
+export function trackDaily(event,edition){
+ if(!active||!eligible()||!['daily_start','daily_complete'].includes(event))return
+ const params={send_to:'G-Z3DQWNQJQY'}
+ if(/^\d{3,5}$/.test(edition))params.edition=String(edition)
+ // Route via the Google tag already loaded by GTM. No second config or page view.
+ function command(){window.dataLayer.push(arguments)}
+ command('event',event,params)
 }
 export function preferences(){
  if(!eligible())return

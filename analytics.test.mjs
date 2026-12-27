@@ -1,0 +1,21 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+let n=0
+async function simulate(search='',hash='',choice='yes',hostname='kickillion.io'){
+ globalThis.location={protocol:'https:',hostname,search,hash}
+ globalThis.localStorage={getItem:()=>choice}
+ globalThis.window={dataLayer:[]}
+ let tags=0
+ globalThis.document={createElement:()=>({}),head:{appendChild:()=>tags++}}
+ const {trackDaily}=await import('./analytics.js?test='+n++)
+ for(const event of ['daily_start','daily_complete','email'])trackDaily(event,'004')
+ return [tags,window.dataLayer.filter(x=>x[0]==='event').map(x=>[...x])]
+}
+test('consented direct and social sessions send only the two daily events',async()=>{
+ for(const query of ['','?utm_source=instagram&utm_medium=social&utm_campaign=w01&utm_content=d1b']){
+  assert.deepEqual(await simulate(query),[1,['daily_start','daily_complete'].map(e=>['event',e,{send_to:'G-Z3DQWNQJQY',edition:'004'}])])
+ }
+})
+test('reject account, malformed, non-production and declined sessions',async()=>{
+ for(const args of [['?code=secret'],['?utm_source=x&token=y'],['?utm_source=a&utm_source=b'],['?utm_source=a%40b'],['','#access_token=a'],['','','no'],['','','yes','localhost']])assert.deepEqual(await simulate(...args),[0,[]])
+})

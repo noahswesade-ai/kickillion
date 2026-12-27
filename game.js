@@ -110,7 +110,7 @@ $('play').onclick=()=>{
   win=picks[6];start=performance.now()-30000;reveal();finishScreen();$('ticket').onclick();return
  }
  const until=saved.until
- if(!until&&!run.length){trackDaily('daily_start');return startRound(true)}
+ if(!until&&!run.length){trackDaily('daily_start',number);return startRound(true)}
  kickoff();startRound(false)
  if(until){
   deadline=performance.now()+Math.min(28000,until-Date.now())-25000
@@ -212,7 +212,7 @@ function result(){
  if(state==='answer'||$('result').hidden)reveal()
  persist();finishScreen()
  if(practice)return
- if(index===6){trackDaily('daily_complete');claim()}
+ if(index===6){trackDaily('daily_complete',number);claim()}
  history.push(win?.points||0)
  try{localStorage.setItem('kick:preview',JSON.stringify(history))}catch{}
 }
