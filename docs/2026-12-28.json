@@ -1,0 +1,879 @@
+{
+  "date": "2026-12-28",
+  "cards": [
+    {
+      "kind": "Club",
+      "label": "Lockdown season",
+      "prompt": "Name a Premier League club from 2019/20.",
+      "note": "England’s top division · Relegated clubs count",
+      "groups": [
+        [
+          "Liverpool",
+          "Manchester City",
+          "Manchester United",
+          "Chelsea",
+          "Arsenal",
+          "Tottenham Hotspur",
+          "Leicester City",
+          "Wolverhampton Wanderers"
+        ],
+        [
+          "Everton",
+          "Newcastle United",
+          "Aston Villa",
+          "West Ham United",
+          "Sheffield United",
+          "Brighton & Hove Albion"
+        ],
+        [
+          "Crystal Palace",
+          "Norwich City",
+          "Southampton"
+        ],
+        [
+          "Bournemouth",
+          "Burnley"
+        ],
+        [
+          "Watford"
+        ]
+      ],
+      "aliases": {
+        "Manchester City": [
+          "Man City",
+          "MCFC"
+        ],
+        "Manchester United": [
+          "Man Utd",
+          "Man United",
+          "Man U",
+          "MUFC"
+        ],
+        "Tottenham Hotspur": [
+          "Spurs",
+          "Tottenham"
+        ],
+        "Leicester City": [
+          "Leicester"
+        ],
+        "Wolverhampton Wanderers": [
+          "Wolves",
+          "Wolverhampton"
+        ],
+        "Newcastle United": [
+          "Newcastle",
+          "NUFC"
+        ],
+        "Aston Villa": [
+          "Villa"
+        ],
+        "West Ham United": [
+          "West Ham"
+        ],
+        "Sheffield United": [
+          "Sheffield Utd",
+          "Blades"
+        ],
+        "Brighton & Hove Albion": [
+          "Brighton",
+          "Brighton and Hove Albion"
+        ],
+        "Crystal Palace": [
+          "Palace"
+        ],
+        "Norwich City": [
+          "Norwich"
+        ],
+        "Southampton": [
+          "Saints"
+        ],
+        "Bournemouth": [
+          "AFC Bournemouth"
+        ]
+      }
+    },
+    {
+      "kind": "Player",
+      "label": "Rio kick-off",
+      "prompt": "Name a starter in the 2014 men’s World Cup final.",
+      "note": "Germany v Argentina · Starting players only",
+      "groups": [
+        [
+          "Lionel Messi",
+          "Manuel Neuer",
+          "Thomas Müller",
+          "Miroslav Klose",
+          "Mesut Özil",
+          "Toni Kroos",
+          "Philipp Lahm",
+          "Bastian Schweinsteiger",
+          "Gonzalo Higuaín",
+          "Mats Hummels"
+        ],
+        [
+          "Jérôme Boateng",
+          "Javier Mascherano",
+          "Christoph Kramer",
+          "Sergio Romero",
+          "Pablo Zabaleta",
+          "Marcos Rojo"
+        ],
+        [
+          "Benedikt Höwedes",
+          "Ezequiel Lavezzi",
+          "Martín Demichelis"
+        ],
+        [
+          "Ezequiel Garay",
+          "Lucas Biglia"
+        ],
+        [
+          "Enzo Pérez"
+        ]
+      ],
+      "aliases": {
+        "Lionel Messi": [
+          "Leo Messi",
+          "Messi"
+        ],
+        "Manuel Neuer": [
+          "Neuer"
+        ],
+        "Thomas Müller": [
+          "Mueller",
+          "Thomas Mueller",
+          "Müller"
+        ],
+        "Miroslav Klose": [
+          "Klose"
+        ],
+        "Mesut Özil": [
+          "Oezil",
+          "Özil"
+        ],
+        "Toni Kroos": [
+          "Kroos"
+        ],
+        "Philipp Lahm": [
+          "Lahm"
+        ],
+        "Bastian Schweinsteiger": [
+          "Schweini",
+          "Schweinsteiger"
+        ],
+        "Gonzalo Higuaín": [
+          "Pipita",
+          "Higuaín"
+        ],
+        "Mats Hummels": [
+          "Hummels"
+        ],
+        "Jérôme Boateng": [
+          "Boateng"
+        ],
+        "Javier Mascherano": [
+          "Mascherano"
+        ],
+        "Christoph Kramer": [
+          "Kramer"
+        ],
+        "Sergio Romero": [
+          "Chiquito",
+          "Romero"
+        ],
+        "Pablo Zabaleta": [
+          "Zabaleta"
+        ],
+        "Marcos Rojo": [
+          "Rojo"
+        ],
+        "Benedikt Höwedes": [
+          "Hoewedes",
+          "Höwedes"
+        ],
+        "Ezequiel Lavezzi": [
+          "Lavezzi"
+        ],
+        "Martín Demichelis": [
+          "Demichelis"
+        ],
+        "Ezequiel Garay": [
+          "Garay"
+        ],
+        "Lucas Biglia": [
+          "Biglia"
+        ],
+        "Enzo Pérez": [
+          "Pérez"
+        ]
+      }
+    },
+    {
+      "kind": "Country",
+      "label": "The Emirates",
+      "prompt": "Name a country at the 2019 men’s Asian Cup.",
+      "note": "Final tournament in the UAE · Hosts count",
+      "groups": [
+        [
+          "Japan",
+          "South Korea",
+          "Qatar",
+          "Australia",
+          "Iran",
+          "Saudi Arabia",
+          "United Arab Emirates",
+          "China",
+          "India",
+          "Iraq"
+        ],
+        [
+          "Vietnam",
+          "Thailand",
+          "Uzbekistan",
+          "North Korea",
+          "Jordan",
+          "Syria",
+          "Palestine"
+        ],
+        [
+          "Philippines",
+          "Oman",
+          "Bahrain",
+          "Kyrgyzstan"
+        ],
+        [
+          "Turkmenistan",
+          "Yemen"
+        ],
+        [
+          "Lebanon"
+        ]
+      ],
+      "aliases": {
+        "Japan": [
+          "JPN"
+        ],
+        "South Korea": [
+          "Korea Republic",
+          "Republic of Korea",
+          "KOR"
+        ],
+        "Qatar": [
+          "QAT"
+        ],
+        "Australia": [
+          "Socceroos",
+          "AUS"
+        ],
+        "Iran": [
+          "IR Iran",
+          "IRN"
+        ],
+        "Saudi Arabia": [
+          "KSA",
+          "Saudi"
+        ],
+        "United Arab Emirates": [
+          "UAE",
+          "Emirates"
+        ],
+        "China": [
+          "China PR",
+          "PR China",
+          "CHN"
+        ],
+        "India": [
+          "IND"
+        ],
+        "Iraq": [
+          "IRQ"
+        ],
+        "Vietnam": [
+          "Viet Nam",
+          "VIE"
+        ],
+        "Thailand": [
+          "THA"
+        ],
+        "Uzbekistan": [
+          "UZB"
+        ],
+        "North Korea": [
+          "DPR Korea",
+          "Korea DPR",
+          "PRK"
+        ],
+        "Jordan": [
+          "JOR"
+        ],
+        "Syria": [
+          "SYR"
+        ],
+        "Palestine": [
+          "PLE"
+        ],
+        "Philippines": [
+          "The Philippines",
+          "PHI"
+        ],
+        "Oman": [
+          "OMA"
+        ],
+        "Bahrain": [
+          "BHR"
+        ],
+        "Kyrgyzstan": [
+          "Kyrgyz Republic",
+          "KGZ"
+        ],
+        "Turkmenistan": [
+          "TKM"
+        ],
+        "Yemen": [
+          "YEM"
+        ],
+        "Lebanon": [
+          "LIB",
+          "LBN"
+        ]
+      }
+    },
+    {
+      "kind": "Player",
+      "label": "The Blues",
+      "prompt": "Name a Chelsea starter in the 2012 or 2021 Champions League final.",
+      "note": "Men’s finals · Chelsea starting XIs only · Either game",
+      "groups": [
+        [
+          "Didier Drogba",
+          "Frank Lampard",
+          "Kai Havertz",
+          "N’Golo Kanté",
+          "Petr Čech",
+          "Mason Mount",
+          "Reece James",
+          "Thiago Silva",
+          "Timo Werner",
+          "Ashley Cole"
+        ],
+        [
+          "David Luiz",
+          "César Azpilicueta",
+          "Antonio Rüdiger",
+          "Édouard Mendy",
+          "Jorginho",
+          "Juan Mata"
+        ],
+        [
+          "Ben Chilwell",
+          "Gary Cahill",
+          "John Obi Mikel"
+        ],
+        [
+          "Ryan Bertrand",
+          "José Bosingwa"
+        ],
+        [
+          "Salomon Kalou"
+        ]
+      ],
+      "aliases": {
+        "Didier Drogba": [
+          "Drogba"
+        ],
+        "Frank Lampard": [
+          "Lampard"
+        ],
+        "Kai Havertz": [
+          "Havertz"
+        ],
+        "N’Golo Kanté": [
+          "Ngolo Kante",
+          "Kanté"
+        ],
+        "Petr Čech": [
+          "Čech"
+        ],
+        "Mason Mount": [
+          "Mount"
+        ],
+        "Reece James": [
+          "James"
+        ],
+        "Thiago Silva": [
+          "Silva"
+        ],
+        "Timo Werner": [
+          "Werner"
+        ],
+        "Ashley Cole": [
+          "Cole"
+        ],
+        "David Luiz": [
+          "Luiz"
+        ],
+        "César Azpilicueta": [
+          "Azpi",
+          "Dave",
+          "Azpilicueta"
+        ],
+        "Antonio Rüdiger": [
+          "Ruediger",
+          "Rüdiger"
+        ],
+        "Édouard Mendy": [
+          "Edouard Mendy",
+          "Mendy"
+        ],
+        "Juan Mata": [
+          "Mata"
+        ],
+        "Ben Chilwell": [
+          "Chilwell"
+        ],
+        "Gary Cahill": [
+          "Cahill"
+        ],
+        "John Obi Mikel": [
+          "Mikel",
+          "Obi Mikel",
+          "Mikel John Obi"
+        ],
+        "Ryan Bertrand": [
+          "Bertrand"
+        ],
+        "José Bosingwa": [
+          "Bosingwa"
+        ],
+        "Salomon Kalou": [
+          "Kalou"
+        ]
+      }
+    },
+    {
+      "kind": "Club",
+      "label": "Calcio",
+      "prompt": "Name a Serie A club from 2019/20.",
+      "note": "Italy’s men’s top flight · All 20 clubs count",
+      "groups": [
+        [
+          "Juventus",
+          "Inter Milan",
+          "AC Milan",
+          "Napoli",
+          "Roma",
+          "Lazio",
+          "Atalanta",
+          "Fiorentina"
+        ],
+        [
+          "Torino",
+          "Sampdoria",
+          "Bologna",
+          "Sassuolo",
+          "Genoa",
+          "Parma"
+        ],
+        [
+          "Udinese",
+          "Hellas Verona",
+          "Cagliari"
+        ],
+        [
+          "Brescia",
+          "SPAL"
+        ],
+        [
+          "Lecce"
+        ]
+      ],
+      "aliases": {
+        "Juventus": [
+          "Juve",
+          "Juventus FC"
+        ],
+        "Inter Milan": [
+          "Inter",
+          "Internazionale",
+          "FC Internazionale",
+          "Internazionale Milano"
+        ],
+        "AC Milan": [
+          "Milan",
+          "ACM"
+        ],
+        "Napoli": [
+          "SSC Napoli"
+        ],
+        "Roma": [
+          "AS Roma"
+        ],
+        "Lazio": [
+          "SS Lazio"
+        ],
+        "Atalanta": [
+          "Atalanta BC"
+        ],
+        "Fiorentina": [
+          "ACF Fiorentina"
+        ],
+        "Torino": [
+          "Torino FC"
+        ],
+        "Sampdoria": [
+          "Samp"
+        ],
+        "Bologna": [
+          "Bologna FC"
+        ],
+        "Sassuolo": [
+          "US Sassuolo"
+        ],
+        "Genoa": [
+          "Genoa CFC"
+        ],
+        "Parma": [
+          "Parma Calcio"
+        ],
+        "Udinese": [
+          "Udinese Calcio"
+        ],
+        "Hellas Verona": [
+          "Verona"
+        ],
+        "Cagliari": [
+          "Cagliari Calcio"
+        ],
+        "Brescia": [
+          "Brescia Calcio"
+        ],
+        "SPAL": [
+          "Spal Ferrara"
+        ],
+        "Lecce": [
+          "US Lecce"
+        ]
+      }
+    },
+    {
+      "kind": "Country",
+      "label": "Qatar roll call",
+      "prompt": "Name a country that played at the 2022 men’s World Cup.",
+      "note": "Final tournament · Hosts and group exits count",
+      "groups": [
+        [
+          "Argentina",
+          "France",
+          "Brazil",
+          "England",
+          "Portugal",
+          "Germany",
+          "Spain",
+          "Morocco",
+          "Netherlands",
+          "Croatia",
+          "Qatar",
+          "Japan",
+          "Saudi Arabia",
+          "United States"
+        ],
+        [
+          "Belgium",
+          "Mexico",
+          "South Korea",
+          "Uruguay",
+          "Australia",
+          "Poland",
+          "Canada",
+          "Senegal",
+          "Wales"
+        ],
+        [
+          "Ghana",
+          "Denmark",
+          "Switzerland",
+          "Cameroon",
+          "Iran"
+        ],
+        [
+          "Costa Rica",
+          "Ecuador",
+          "Serbia"
+        ],
+        [
+          "Tunisia"
+        ]
+      ],
+      "aliases": {
+        "Argentina": [
+          "ARG"
+        ],
+        "France": [
+          "FRA"
+        ],
+        "Brazil": [
+          "Brasil",
+          "BRA"
+        ],
+        "England": [
+          "ENG"
+        ],
+        "Portugal": [
+          "POR"
+        ],
+        "Germany": [
+          "Deutschland",
+          "GER"
+        ],
+        "Spain": [
+          "España",
+          "ESP"
+        ],
+        "Morocco": [
+          "Maroc",
+          "MAR"
+        ],
+        "Netherlands": [
+          "Holland",
+          "Nederland",
+          "The Netherlands",
+          "NED"
+        ],
+        "Croatia": [
+          "Hrvatska",
+          "CRO"
+        ],
+        "Qatar": [
+          "QAT"
+        ],
+        "Japan": [
+          "JPN"
+        ],
+        "Saudi Arabia": [
+          "KSA",
+          "Saudi"
+        ],
+        "United States": [
+          "USA",
+          "US",
+          "United States of America",
+          "USMNT"
+        ],
+        "Belgium": [
+          "Belgique",
+          "Belgie",
+          "BEL"
+        ],
+        "Mexico": [
+          "MEX"
+        ],
+        "South Korea": [
+          "Korea Republic",
+          "Republic of Korea",
+          "KOR"
+        ],
+        "Uruguay": [
+          "URU"
+        ],
+        "Australia": [
+          "AUS",
+          "Socceroos"
+        ],
+        "Poland": [
+          "Polska",
+          "POL"
+        ],
+        "Canada": [
+          "CAN"
+        ],
+        "Senegal": [
+          "SEN"
+        ],
+        "Wales": [
+          "Cymru",
+          "WAL"
+        ],
+        "Ghana": [
+          "GHA"
+        ],
+        "Denmark": [
+          "Danmark",
+          "DEN"
+        ],
+        "Switzerland": [
+          "Swiss",
+          "Schweiz",
+          "Suisse",
+          "SUI"
+        ],
+        "Cameroon": [
+          "CMR",
+          "Cameroun"
+        ],
+        "Iran": [
+          "IR Iran",
+          "IRN"
+        ],
+        "Costa Rica": [
+          "CRC"
+        ],
+        "Ecuador": [
+          "ECU"
+        ],
+        "Serbia": [
+          "Srbija",
+          "SRB"
+        ],
+        "Tunisia": [
+          "TUN",
+          "Tunisie"
+        ]
+      }
+    },
+    {
+      "kind": "Player",
+      "label": "Extra time",
+      "prompt": "Name a player who appeared in the 2010 men’s World Cup final.",
+      "note": "Netherlands v Spain · Used substitutes count",
+      "groups": [
+        [
+          "Andrés Iniesta",
+          "Arjen Robben",
+          "Xavi",
+          "Iker Casillas",
+          "David Villa",
+          "Wesley Sneijder",
+          "Robin van Persie",
+          "Sergio Ramos",
+          "Carles Puyol",
+          "Gerard Piqué",
+          "Fernando Torres",
+          "Xabi Alonso"
+        ],
+        [
+          "Sergio Busquets",
+          "Cesc Fàbregas",
+          "Nigel de Jong",
+          "Dirk Kuyt",
+          "Pedro Rodríguez",
+          "Mark van Bommel",
+          "Rafael van der Vaart",
+          "Giovanni van Bronckhorst"
+        ],
+        [
+          "John Heitinga",
+          "Maarten Stekelenburg",
+          "Jesús Navas",
+          "Joan Capdevila",
+          "Gregory van der Wiel"
+        ],
+        [
+          "Eljero Elia",
+          "Joris Mathijsen"
+        ],
+        [
+          "Edson Braafheid"
+        ]
+      ],
+      "aliases": {
+        "Andrés Iniesta": [
+          "Iniesta"
+        ],
+        "Arjen Robben": [
+          "Robben"
+        ],
+        "Xavi": [
+          "Xavi Hernandez"
+        ],
+        "Iker Casillas": [
+          "Casillas"
+        ],
+        "David Villa": [
+          "Villa"
+        ],
+        "Wesley Sneijder": [
+          "Sneijder"
+        ],
+        "Robin van Persie": [
+          "RVP",
+          "Persie",
+          "van Persie"
+        ],
+        "Sergio Ramos": [
+          "Ramos"
+        ],
+        "Carles Puyol": [
+          "Puyol"
+        ],
+        "Gerard Piqué": [
+          "Piqué"
+        ],
+        "Fernando Torres": [
+          "Torres"
+        ],
+        "Xabi Alonso": [
+          "Alonso"
+        ],
+        "Sergio Busquets": [
+          "Busquets"
+        ],
+        "Cesc Fàbregas": [
+          "Cesc",
+          "Fàbregas"
+        ],
+        "Nigel de Jong": [
+          "De Jong",
+          "de Jong"
+        ],
+        "Dirk Kuyt": [
+          "Kuijt",
+          "Kuyt"
+        ],
+        "Pedro Rodríguez": [
+          "Pedro",
+          "Rodríguez"
+        ],
+        "Mark van Bommel": [
+          "Bommel",
+          "van Bommel"
+        ],
+        "Rafael van der Vaart": [
+          "Van der Vaart",
+          "Vaart",
+          "van der Vaart"
+        ],
+        "Giovanni van Bronckhorst": [
+          "Bronckhorst",
+          "Gio",
+          "van Bronckhorst"
+        ],
+        "John Heitinga": [
+          "Johnny Heitinga",
+          "Heitinga"
+        ],
+        "Maarten Stekelenburg": [
+          "Stekelenburg"
+        ],
+        "Jesús Navas": [
+          "Navas"
+        ],
+        "Joan Capdevila": [
+          "Capdevila"
+        ],
+        "Gregory van der Wiel": [
+          "Wiel",
+          "van der Wiel"
+        ],
+        "Eljero Elia": [
+          "Elia"
+        ],
+        "Joris Mathijsen": [
+          "Mathijsen"
+        ],
+        "Edson Braafheid": [
+          "Braafheid"
+        ]
+      }
+    }
+  ]
+}
