@@ -1,3 +1,4 @@
+import {skipInvite,reserveInvite} from './guest.js'
 import {trackDaily,preferences} from './analytics.js'
 import {xpAt,level,title,items,motif,owned,colors,rarity,paint,numberLevel,shirtsAt} from './career.js'
 import {launchDays} from './archive.js'
@@ -131,7 +132,7 @@ for(const id of ['replayHome','replayEnd']){
  }
 }
 function dialog(html,isTicket=false){
- $('sharing').hidden=!isTicket; $('feedback').textContent='';$('copy').hidden=true
+ $('ticketInvite').innerHTML=''; $('sharing').hidden=!isTicket; $('feedback').textContent='';$('copy').hidden=true
  $('modal').className=isTicket?'match':''
  $('details').innerHTML=html
  if(!$('modal').open)$('modal').showModal()
@@ -139,7 +140,18 @@ function dialog(html,isTicket=false){
 }
 $('close').onclick=()=>$('modal').close()
 $('modal').onclose=()=>{$('details').innerHTML=''}
-$('stats').onclick=()=>dialog('<h3>Insights</h3>'+history.length+' kicks · Best kick '+Math.max(0,...history)+' pts<p>'+tiers.map(t=>t.title+' × '+history.filter(n=>n===t.points).length).join('<br>')+'</p>On this device only.')
+function guest(){return !!client&&!uid&&!$('account').hidden}
+const join='<button class="join" type="button" data-join>Create account</button>'
+function invite(copy){return guest()?'<div class="invite"><span>'+copy+'</span>'+join+'</div>':''}
+function signup(){
+ if(!guest())return
+ skipInvite()
+ $('account').dataset.join='yes'
+ $('account').click()
+ delete $('account').dataset.join
+}
+document.addEventListener?.('click',e=>{if(e.target.closest?.('[data-join]'))signup()})
+$('stats').onclick=()=>dialog('<h3>Insights</h3><div class="numbers"><b>'+history.length+'<small>KICKS</small></b><b>'+Math.max(0,...history)+'<small>BEST KICK</small></b></div><p>On this device</p>'+invite('Keep your career level and kit across devices.')+'<details><summary>Kick breakdown</summary>'+tiers.map(t=>t.title+' × '+history.filter(n=>n===t.points).length).join('<br>')+'</details>')
 const dayDate=n=>new Date(Date.UTC(2026,11,23+n)).toISOString().slice(0,10)
 const dayId=n=>String(n).padStart(3,'0')
 function savedScore(n){
@@ -362,6 +374,7 @@ $('list').onclick=$('ticket').onclick=async()=>{
  badge={image:face.toDataURL('image/png'),name:profile.name,num:profile.num,country:profile.country||''}}
  dialog((practice?'<h3>Practice · Unranked</h3>':'')+ticket(run,badge,archiveDay||number)+'<details class="recaps"><summary>My seven answers</summary>'+picks.map((p,i)=>'<button class="recap" data-kick="'+i+'"><span>'+(i+1)+' · '+(p?.name||'No answer')+'</span><span>'+(p?.title||'Miss')+' · '+(p?.points||0)+'</span></button>').join('')+'</details>',true)
  $('sharing').hidden=practice
+ if(!practice)$('ticketInvite').innerHTML=invite('Earn career XP from daily games.')
  if(practice)return
  try{
   const png=await makePNG(run,badge)
@@ -410,7 +423,12 @@ const lv=()=>level(profile.xp)
 const progress=()=>lv()===100?'MAX':(profile.xp-xpAt(lv()))+' / '+(xpAt(lv()+1)-xpAt(lv()))+' XP'
 let careerStatus='',client,uid,version=0,queue=Promise.resolve()
 function refreshBadge(){
- $('identity').textContent=profile.mode?'LV '+lv():'Career'
+ $('identity').textContent=guest()?'Create account':profile.mode?'LV '+lv():'Career'
+ $('identity').classList.toggle('join',guest())
+ if(uid){
+  document.querySelectorAll?.('.invite').forEach(el=>el.remove())
+  if($('modal').open&&document.querySelector?.('.endprompt'))$('modal').close()
+ }
  for(const id of ['replayHome','replayEnd'])$(id).classList.toggle('locked',!premium)
 }
 function demo(html){dialog(html);$('modal').className='demo'}
@@ -454,12 +472,18 @@ function claim(){
 }
 function session(c,id){
  if(uid===id&&client===c)return
+ const initial=!client
  version++;xpRetries=0;client=c;uid=id;premium=false;Object.assign(profile,starter);refreshBadge();world.change()
  $('edition').textContent=label
  if($('modal').className.includes('wardrobe'))$('modal').close()
  if(uid){waiting('Loading career…');sync({});claim()}
+ if(initial&&guest()&&state==='home'&&!saved.entries.length&&!saved.until&&!$('modal').open&&!$('login').open&&document.visibilityState==='visible'){
+  try{if(!reserveInvite(window.localStorage,day))return}catch{return}
+  dialog('<div class="endprompt"><span>★</span><h3>Ready for a career?</h3><p>Turn daily kicks into XP and unlock new gear for your player.</p>'+join+'<button id="later">Keep playing as guest</button></div>')
+  $('later').onclick=()=>$('modal').close()
+ }
 }
-$('identity').onclick=track
+$('identity').onclick=()=>guest()?signup():track()
 refreshBadge()
 
 export {session}
@@ -492,6 +516,7 @@ function room(){
  demo('<div class="club"><div class="switcher"><button data-view="locker" class="'+(!path?'on':'')+'">Locker</button><button data-view="track" class="'+(path?'on':'')+'">Progression</button></div><div class="squad"><aside style="--wood:'+['#805239','#426380','#284e95','#594a97','#a06d3a','#d7a93e'][stage]+'"><div class="plate"></div><canvas id="avatar" tabindex="0" aria-label="Rotate player by dragging or using arrow keys" width="240" height="304"></canvas><small class="tip">Drag to rotate</small><div id="caption"></div></aside><section class="gearbox"><div class="status"><b>LV '+l+'</b><strong>'+title(l)+'</strong><span>'+progress()+'</span></div><progress max="'+(xpAt(l+1)-xpAt(l))+'" value="'+(l===100?2000:profile.xp-xpAt(l))+'"></progress><div id="collection"></div></section></div></div>')
  $('modal').className='demo wardrobe'
  if(!$('collection'))return
+ if(guest())document.querySelector('.switcher').insertAdjacentHTML('afterend',invite(path?'Earn XP to unlock gear.':'Save your kit and shirt name.'))
  document.querySelector('.plate').textContent=flag(profile.country)+' '+profile.name+'  #'+profile.num
  const out=$('collection')
  if(path){
@@ -531,7 +556,7 @@ function room(){
  avatar.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();angle+=(e.key==='ArrowRight'?1:-1)*Math.PI/12;renderTurn()}}
  caption();portrait()
 }
-function caption(){$('caption').textContent=inspect?inspect[3]+' · '+rarity[inspect[5]]:page==='track'?'Tap a reward to try it on':premium?'★ Premium active':profile.mode?'My locker':uid?careerStatus:'Sign in to equip'}
+function caption(){$('caption').textContent=inspect?inspect[3]+' · '+rarity[inspect[5]]:page==='track'?'Tap a reward to try it on':premium?'★ Premium active':profile.mode?'My locker':uid?careerStatus:'Try on gear'}
 function jump(){
  const road=$('road'),row=$('step'+lv())
  road.scrollLeft=row.parentElement.offsetLeft+row.offsetLeft+row.offsetWidth/2-road.clientWidth/2
@@ -551,7 +576,7 @@ $('details').addEventListener('click',e=>{
   if(careerStatus.includes('retry')){waiting('Loading career…');sync({});claim()}
   return
  }
- $('modal').close()
+ if(guest()){$('caption').textContent='Create an account to equip';return}
  if(!$('account').hidden)$('account').click()
  else dialog('<p>Sign in on HTTPS to equip items.</p>')
  return

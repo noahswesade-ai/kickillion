@@ -414,3 +414,24 @@ h3{font-size:17px;line-height:1.5}#close{font-size:16px;padding:3px}
 @media(max-height:510px) and (orientation:landscape){.match .pitchMap{width:min(100%,calc((var(--fit) - 98px)*.81))}}
 
 #question .answerKind,.review .answerKind{color:#005aaf;text-transform:uppercase}
+#home #identity.join,.join,#modal.demo button.join:not(#close){background:#baff59;color:#111d36;box-shadow:inset 0 0 0 2px #deffac,inset 0 -5px #7fbd34;border:3px solid #101932;font:9px/1.35 Arcade!important;padding:10px 9px;max-width:none;white-space:nowrap;min-height:40px;text-transform:uppercase;clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 5px,100% calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,0 calc(100% - 5px),0 5px);margin:0;cursor:pointer}
+#home nav{gap:4px;right:3%;left:3%}#home #identity{order:-2}#home #account{order:-1;margin-right:auto}
+.invite{background:#122443;color:#fff4d8;font:600 14px/1.3 Body;display:flex;align-items:center;text-align:left;gap:8px;justify-content:space-between;padding:9px;margin:9px 0 0;border-left:4px solid #baff59}.invite b{display:block;color:#baff59}
+.numbers{display:flex;justify-content:space-around;text-align:center;background:#142442;color:#baff59;padding:20px;font:22px Arcade}.numbers small{display:block;font:9px Arcade;color:white;margin-top:12px}
+.endprompt{text-align:center}.endprompt span{font-size:38px;color:#ffb21f;text-shadow:3px 3px #162342}.endprompt p,#details>p{font:600 16px/1.4 Body}.endprompt #later{display:block;background:none;color:#13294a;border:0;margin:14px auto;font:700 14px Body;text-decoration:underline}
+#loginForm .join{width:100%}#modal.match .invite{position:static}#home #identity.join{padding:6px;font-size:8px!important}#home nav button:not(.join){min-width:32px}
+@media(max-width:380px){#home nav{gap:1px}#home #identity.join{font-size:7px!important}#home nav button:not(.join){width:33px}#home nav #account{width:62px} .invite{flex-wrap:wrap}}
+#modal .invite,#modal .invite span,#modal .invite b{font:700 13px/1.26 Arial,sans-serif!important;letter-spacing:0;text-transform:none;text-shadow:none}
+#modal .invite{flex-wrap:nowrap;padding:6px;gap:4px;position:relative;margin:5px 0}
+#modal .invite button.join,#modal.demo .club button.join:not(#close){font:8px Arcade!important;color:#10203a;background:#baff59;padding:7px;min-height:36px;border:2px solid #10203a}
+#home nav #account{width:auto;white-space:nowrap;min-width:72px}
+#home nav button:not(.join):not(#account){min-width:36px}
+#modal.match .pitchMap{max-width:min(100%,36dvh);margin:auto}
+#modal.match .invite{margin-bottom:4px}
+#modal.wardrobe .inventory{height:clamp(128px,calc(68dvh - 301px),355px)}
+@media(max-width:600px){.club aside{max-height:140px}.club #avatar{max-height:126px;width:auto}.club .road{height:clamp(282px,41dvh,350px)}}
+.opening #brand{width:85%!important;max-width:400px;top:61px;transition:none}.opening #brand svg{width:100%!important;height:auto!important}
+#loginForm p,.endprompt p,#modal .endprompt #later{font:600 16px/1.45 Arial,sans-serif!important}
+#modal .numbers b{color:#baff59}
+
+#ticketInvite:empty{display:none}#home #identity:not(.join){margin-right:0}#loginForm #authSubmit.join{width:100%;background:#baff59;color:#111d36}#modal.match{overflow-y:auto}#modal .invite span{min-width:0}

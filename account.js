@@ -1,3 +1,4 @@
+import {skipInvite} from './guest.js'
 import {createClient} from '@supabase/supabase-js'
 export function connect(session){
  const client=createClient('https://cwmyyydmekfcyihisqaz.supabase.co','sb_publishable_RLTv9ZD20siVljBXQXdfIA_1VkNv7j8',{
@@ -9,15 +10,16 @@ export function connect(session){
 export function setupAccount(auth,doc){
  const $=id=>doc.getElementById(id)
  const open=$('account'),panel=$('login'),email=$('email'),code=$('otp'),submit=$('authSubmit'),msg=$('authMessage')
- let address='',user=null
+ let joining=false,address='',user=null
  function render(){
   open.textContent=user?'Account':'Sign in'
   email.disabled=email.hidden=!!user||!!address
   code.disabled=code.hidden=!!user||!address
   $('changeEmail').hidden=code.hidden
-  $('authTitle').textContent=user?'Your account':address?'Check your email':'Sign in or join'
+  $('authTitle').textContent=user?'Your account':address?'Check your email':joining?'Start your career':'Sign in or join'
+  submit.classList?.toggle('join',joining&&!user)
   submit.textContent=user?'Sign out':address?'Verify code':'Send email code'
-  msg.textContent=user?'Signed in as '+user.email:address?'Enter the code sent to '+address+'. No code? Check your spam or junk folder.':'Verifying a new email creates a free account. Check spam or junk if the code is missing.'
+  msg.textContent=user?'Signed in as '+user.email:address?'Enter the code sent to '+address+'. No code? Check your spam or junk folder.':joining?'Earn XP from daily games and unlock kits, boots and shirt numbers. Free to join. Already playing? Use the same email. Check spam or junk for your code.':'Verifying a new email creates a free account. Check spam or junk if the code is missing.'
  }
  auth.onAuthStateChange((event,session)=>{
   user=session?.user||null
@@ -25,7 +27,7 @@ export function setupAccount(auth,doc){
   render()
  })
  open.hidden=false
- open.onclick=()=>{render();panel.showModal();if(!user)(address?code:email).focus()}
+ open.onclick=()=>{joining=open.dataset?.join==='yes';if(!user)skipInvite();render();panel.showModal();if(!user)(address?code:email).focus()}
  $('dismissAuth').onclick=()=>panel.close()
  $('changeEmail').onclick=()=>{address='';code.value='';render();email.focus()}
  $('loginForm').onsubmit=async e=>{
