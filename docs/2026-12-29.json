@@ -1,0 +1,1111 @@
+{
+  "date": "2026-12-29",
+  "cards": [
+    {
+      "kind": "Country",
+      "label": "France 2016",
+      "prompt": "Name a country at the 2016 men’s EURO finals.",
+      "note": "Final tournament in France · Qualifying only does not count",
+      "groups": [
+        [
+          "Portugal",
+          "France",
+          "Germany",
+          "England",
+          "Spain",
+          "Italy",
+          "Iceland",
+          "Wales",
+          "Belgium",
+          "Croatia"
+        ],
+        [
+          "Sweden",
+          "Poland",
+          "Russia",
+          "Switzerland",
+          "Turkey",
+          "Northern Ireland",
+          "Republic of Ireland"
+        ],
+        [
+          "Albania",
+          "Hungary",
+          "Austria",
+          "Czech Republic"
+        ],
+        [
+          "Ukraine",
+          "Slovakia"
+        ],
+        [
+          "Romania"
+        ]
+      ],
+      "aliases": {
+        "Portugal": [
+          "POR",
+          "Portuguese Republic"
+        ],
+        "France": [
+          "FRA"
+        ],
+        "Germany": [
+          "GER",
+          "Deutschland",
+          "Allemagne"
+        ],
+        "England": [
+          "ENG"
+        ],
+        "Spain": [
+          "ESP",
+          "España"
+        ],
+        "Italy": [
+          "ITA",
+          "Italia"
+        ],
+        "Iceland": [
+          "ISL",
+          "Ísland"
+        ],
+        "Wales": [
+          "WAL",
+          "Cymru"
+        ],
+        "Belgium": [
+          "BEL",
+          "Belgique",
+          "België"
+        ],
+        "Croatia": [
+          "CRO",
+          "Hrvatska"
+        ],
+        "Sweden": [
+          "SWE",
+          "Sverige"
+        ],
+        "Poland": [
+          "POL",
+          "Polska"
+        ],
+        "Russia": [
+          "RUS",
+          "Russian Federation"
+        ],
+        "Switzerland": [
+          "SUI",
+          "Schweiz",
+          "Suisse",
+          "Svizzera"
+        ],
+        "Turkey": [
+          "Türkiye",
+          "TUR",
+          "Turkiye"
+        ],
+        "Northern Ireland": [
+          "NIR",
+          "N Ireland"
+        ],
+        "Republic of Ireland": [
+          "Ireland",
+          "ROI",
+          "IRL",
+          "Eire",
+          "Éire"
+        ],
+        "Albania": [
+          "ALB",
+          "Shqipëria"
+        ],
+        "Hungary": [
+          "HUN",
+          "Magyarország"
+        ],
+        "Austria": [
+          "AUT",
+          "Österreich",
+          "Osterreich"
+        ],
+        "Czech Republic": [
+          "Czechia",
+          "CZE",
+          "Cesko"
+        ],
+        "Ukraine": [
+          "UKR",
+          "Ukraina"
+        ],
+        "Slovakia": [
+          "SVK",
+          "Slovak Republic",
+          "Slovensko"
+        ],
+        "Romania": [
+          "ROU",
+          "România"
+        ]
+      }
+    },
+    {
+      "kind": "Player",
+      "label": "Belgian bronze",
+      "prompt": "Name a player in Belgium’s final 2018 men’s World Cup squad.",
+      "note": "Official 23-player squad · Unused players count",
+      "groups": [
+        [
+          "Kevin De Bruyne",
+          "Eden Hazard",
+          "Romelu Lukaku",
+          "Thibaut Courtois",
+          "Vincent Kompany",
+          "Marouane Fellaini",
+          "Jan Vertonghen",
+          "Dries Mertens",
+          "Toby Alderweireld",
+          "Axel Witsel"
+        ],
+        [
+          "Youri Tielemans",
+          "Michy Batshuayi",
+          "Yannick Carrasco",
+          "Nacer Chadli",
+          "Thomas Meunier",
+          "Thorgan Hazard"
+        ],
+        [
+          "Mousa Dembélé",
+          "Thomas Vermaelen",
+          "Simon Mignolet",
+          "Adnan Januzaj"
+        ],
+        [
+          "Dedryck Boyata",
+          "Leander Dendoncker"
+        ],
+        [
+          "Koen Casteels"
+        ]
+      ],
+      "aliases": {
+        "Kevin De Bruyne": [
+          "De Bruyne",
+          "DeBruyne",
+          "KDB",
+          "Kevin Debruyne"
+        ],
+        "Eden Hazard": [
+          "Eden",
+          "E Hazard"
+        ],
+        "Romelu Lukaku": [
+          "Romelu",
+          "R Lukaku"
+        ],
+        "Thibaut Courtois": [
+          "Courtois",
+          "Thibault Courtois"
+        ],
+        "Vincent Kompany": [
+          "Kompany"
+        ],
+        "Marouane Fellaini": [
+          "Fellaini",
+          "Fellaini-Bakkioui"
+        ],
+        "Jan Vertonghen": [
+          "Vertonghen"
+        ],
+        "Dries Mertens": [
+          "Mertens"
+        ],
+        "Toby Alderweireld": [
+          "Alderweireld",
+          "Alderwiereld"
+        ],
+        "Axel Witsel": [
+          "Witsel"
+        ],
+        "Youri Tielemans": [
+          "Tielemans"
+        ],
+        "Michy Batshuayi": [
+          "Batshuayi",
+          "Batshuai",
+          "Batsman"
+        ],
+        "Yannick Carrasco": [
+          "Carrasco",
+          "Yannick Ferreira Carrasco",
+          "Ferreira Carrasco"
+        ],
+        "Nacer Chadli": [
+          "Chadli"
+        ],
+        "Thomas Meunier": [
+          "Meunier"
+        ],
+        "Thorgan Hazard": [
+          "Thorgan",
+          "T Hazard"
+        ],
+        "Mousa Dembélé": [
+          "Moussa Dembele",
+          "Moussa Dembélé",
+          "Mousa Dembele"
+        ],
+        "Thomas Vermaelen": [
+          "Vermaelen"
+        ],
+        "Simon Mignolet": [
+          "Mignolet"
+        ],
+        "Adnan Januzaj": [
+          "Januzaj"
+        ],
+        "Dedryck Boyata": [
+          "Boyata"
+        ],
+        "Leander Dendoncker": [
+          "Dendoncker",
+          "Dendonker"
+        ],
+        "Koen Casteels": [
+          "Casteels"
+        ]
+      }
+    },
+    {
+      "kind": "Club",
+      "label": "Thursday nights",
+      "prompt": "Name a club in the 2024/25 men’s Europa League league phase.",
+      "note": "36-team main stage · Qualifying-round-only clubs excluded",
+      "groups": [
+        [
+          "Manchester United",
+          "Tottenham Hotspur",
+          "Ajax",
+          "AS Roma",
+          "FC Porto",
+          "Galatasaray",
+          "Fenerbahçe",
+          "Bodø/Glimt",
+          "Lazio",
+          "Rangers",
+          "Eintracht Frankfurt",
+          "Athletic Club",
+          "Olympique Lyonnais",
+          "Olympiacos",
+          "Real Sociedad",
+          "Beşiktaş"
+        ],
+        [
+          "AZ Alkmaar",
+          "Dynamo Kyiv",
+          "PAOK",
+          "SC Braga",
+          "Hoffenheim",
+          "OGC Nice",
+          "Anderlecht",
+          "FCSB",
+          "Union Saint-Gilloise",
+          "Slavia Prague"
+        ],
+        [
+          "Malmö FF",
+          "Qarabağ",
+          "Viktoria Plzeň",
+          "FC Twente",
+          "Ferencváros",
+          "FC Midtjylland"
+        ],
+        [
+          "Maccabi Tel Aviv",
+          "Ludogorets Razgrad",
+          "IF Elfsborg"
+        ],
+        [
+          "RFS"
+        ]
+      ],
+      "aliases": {
+        "Manchester United": [
+          "Man Utd",
+          "Man United",
+          "Man U",
+          "MUFC"
+        ],
+        "Tottenham Hotspur": [
+          "Tottenham",
+          "Spurs",
+          "THFC"
+        ],
+        "Ajax": [
+          "AFC Ajax",
+          "Ajax Amsterdam"
+        ],
+        "AS Roma": [
+          "Roma"
+        ],
+        "FC Porto": [
+          "Porto",
+          "Oporto"
+        ],
+        "Galatasaray": [
+          "Galatasaray SK",
+          "Gala"
+        ],
+        "Fenerbahçe": [
+          "Fenerbahce",
+          "Fenerbahçe SK",
+          "Fener"
+        ],
+        "Bodø/Glimt": [
+          "Bodo Glimt",
+          "Bodø Glimt",
+          "Bodo/Glimt",
+          "Glimt"
+        ],
+        "Lazio": [
+          "SS Lazio"
+        ],
+        "Rangers": [
+          "Rangers FC",
+          "Glasgow Rangers"
+        ],
+        "Eintracht Frankfurt": [
+          "Frankfurt",
+          "Eintracht"
+        ],
+        "Athletic Club": [
+          "Athletic Bilbao",
+          "Bilbao",
+          "Athletic Club Bilbao"
+        ],
+        "Olympique Lyonnais": [
+          "Lyon",
+          "OL"
+        ],
+        "Olympiacos": [
+          "Olympiakos",
+          "Olympiacos Piraeus"
+        ],
+        "Real Sociedad": [
+          "Sociedad",
+          "La Real"
+        ],
+        "Beşiktaş": [
+          "Besiktas",
+          "Besiktas JK"
+        ],
+        "AZ Alkmaar": [
+          "AZ"
+        ],
+        "Dynamo Kyiv": [
+          "Dynamo Kiev",
+          "Dynamo Kiyiv",
+          "Dinamo Kyiv",
+          "Dinamo Kiev"
+        ],
+        "PAOK": [
+          "PAOK Salonika",
+          "PAOK Thessaloniki"
+        ],
+        "SC Braga": [
+          "Braga",
+          "Sporting Braga"
+        ],
+        "Hoffenheim": [
+          "TSG Hoffenheim",
+          "1899 Hoffenheim"
+        ],
+        "OGC Nice": [
+          "Nice"
+        ],
+        "Anderlecht": [
+          "RSC Anderlecht"
+        ],
+        "FCSB": [
+          "FC FCSB",
+          "FCSB Bucharest"
+        ],
+        "Union Saint-Gilloise": [
+          "Union SG",
+          "USG",
+          "Royale Union Saint-Gilloise",
+          "Union St Gilloise"
+        ],
+        "Slavia Prague": [
+          "Slavia Praha",
+          "SK Slavia Praha",
+          "Slavia Prag"
+        ],
+        "Malmö FF": [
+          "Malmo",
+          "Malmö",
+          "Malmo FF",
+          "Malmoe"
+        ],
+        "Qarabağ": [
+          "Qarabag",
+          "Karabakh",
+          "Qarabag FK",
+          "Qarabağ FK"
+        ],
+        "Viktoria Plzeň": [
+          "Viktoria Plzen",
+          "Plzen",
+          "Pilsen"
+        ],
+        "FC Twente": [
+          "Twente"
+        ],
+        "Ferencváros": [
+          "Ferencvaros",
+          "Ferencvarosi TC",
+          "FTC",
+          "Fradi"
+        ],
+        "FC Midtjylland": [
+          "Midtjylland"
+        ],
+        "Maccabi Tel Aviv": [
+          "Maccabi Tel-Aviv",
+          "Maccabi TA"
+        ],
+        "Ludogorets Razgrad": [
+          "Ludogorets",
+          "PFC Ludogorets"
+        ],
+        "IF Elfsborg": [
+          "Elfsborg"
+        ],
+        "RFS": [
+          "FC RFS",
+          "FK RFS",
+          "Rigas Futbola Skola"
+        ]
+      }
+    },
+    {
+      "kind": "Player",
+      "label": "Paris golden ball",
+      "prompt": "Name a player shortlisted for the 2019 men’s Ballon d’Or.",
+      "note": "France Football’s final 30 nominees · Zero votes still count",
+      "groups": [
+        [
+          "Lionel Messi",
+          "Virgil van Dijk",
+          "Cristiano Ronaldo",
+          "Mohamed Salah",
+          "Sadio Mané",
+          "Kylian Mbappé",
+          "Robert Lewandowski",
+          "Kevin De Bruyne",
+          "Alisson Becker",
+          "Son Heung-min",
+          "Eden Hazard",
+          "Riyad Mahrez"
+        ],
+        [
+          "Sergio Agüero",
+          "Frenkie de Jong",
+          "Matthijs de Ligt",
+          "Antoine Griezmann",
+          "Raheem Sterling",
+          "Bernardo Silva",
+          "Trent Alexander-Arnold",
+          "Karim Benzema",
+          "Pierre-Emerick Aubameyang"
+        ],
+        [
+          "Roberto Firmino",
+          "João Félix",
+          "Marc-André ter Stegen",
+          "Kalidou Koulibaly",
+          "Hugo Lloris"
+        ],
+        [
+          "Marquinhos",
+          "Georginio Wijnaldum",
+          "Dušan Tadić"
+        ],
+        [
+          "Donny van de Beek"
+        ]
+      ],
+      "aliases": {
+        "Lionel Messi": [
+          "Messi",
+          "Leo Messi"
+        ],
+        "Virgil van Dijk": [
+          "Van Dijk",
+          "VVD",
+          "Virgil"
+        ],
+        "Cristiano Ronaldo": [
+          "Cristiano",
+          "CR7",
+          "Cristiano Ronaldo dos Santos Aveiro",
+          "Ronaldo"
+        ],
+        "Mohamed Salah": [
+          "Salah",
+          "Mo Salah",
+          "Mohammed Salah"
+        ],
+        "Sadio Mané": [
+          "Mane",
+          "Mané"
+        ],
+        "Kylian Mbappé": [
+          "Mbappe",
+          "Mbappé",
+          "Kylian Mbappe"
+        ],
+        "Robert Lewandowski": [
+          "Lewandowski",
+          "Lewy"
+        ],
+        "Kevin De Bruyne": [
+          "De Bruyne",
+          "DeBruyne",
+          "KDB"
+        ],
+        "Alisson Becker": [
+          "Alisson",
+          "Allison Becker",
+          "Allison"
+        ],
+        "Son Heung-min": [
+          "Son",
+          "Heung-min Son",
+          "Heung Min Son",
+          "Son Heung Min",
+          "Sonny"
+        ],
+        "Eden Hazard": [
+          "Eden",
+          "E Hazard",
+          "Hazard"
+        ],
+        "Riyad Mahrez": [
+          "Mahrez"
+        ],
+        "Sergio Agüero": [
+          "Aguero",
+          "Agüero",
+          "Kun Aguero",
+          "Kun Agüero",
+          "Kun"
+        ],
+        "Frenkie de Jong": [
+          "Frenkie",
+          "F de Jong"
+        ],
+        "Matthijs de Ligt": [
+          "De Ligt",
+          "Deligt"
+        ],
+        "Antoine Griezmann": [
+          "Griezmann",
+          "Griezman"
+        ],
+        "Raheem Sterling": [
+          "Sterling"
+        ],
+        "Bernardo Silva": [
+          "Bernardo",
+          "B Silva"
+        ],
+        "Trent Alexander-Arnold": [
+          "Trent",
+          "TAA",
+          "Alexander Arnold"
+        ],
+        "Karim Benzema": [
+          "Benzema",
+          "KB9"
+        ],
+        "Pierre-Emerick Aubameyang": [
+          "Aubameyang",
+          "Auba",
+          "PEA"
+        ],
+        "Roberto Firmino": [
+          "Firmino",
+          "Bobby Firmino"
+        ],
+        "João Félix": [
+          "Joao Felix",
+          "João Felix",
+          "Felix",
+          "Félix"
+        ],
+        "Marc-André ter Stegen": [
+          "Ter Stegen",
+          "Marc Andre ter Stegen",
+          "MATS"
+        ],
+        "Kalidou Koulibaly": [
+          "Koulibaly"
+        ],
+        "Hugo Lloris": [
+          "Lloris"
+        ],
+        "Marquinhos": [
+          "Marcos Aoás Corrêa",
+          "Marcos Aoas Correa"
+        ],
+        "Georginio Wijnaldum": [
+          "Wijnaldum",
+          "Gini Wijnaldum",
+          "Gini"
+        ],
+        "Dušan Tadić": [
+          "Dusan Tadic",
+          "Tadic",
+          "Tadić"
+        ],
+        "Donny van de Beek": [
+          "Van de Beek",
+          "Donny",
+          "VDB"
+        ]
+      }
+    },
+    {
+      "kind": "Club",
+      "label": "Lille’s title year",
+      "prompt": "Name a Ligue 1 club from the 2020/21 season.",
+      "note": "France’s men’s top flight · Relegated clubs count",
+      "groups": [
+        [
+          "Paris Saint-Germain",
+          "Lille",
+          "AS Monaco",
+          "Olympique de Marseille",
+          "Olympique Lyonnais",
+          "OGC Nice",
+          "Stade Rennais",
+          "Saint-Étienne"
+        ],
+        [
+          "FC Nantes",
+          "Girondins de Bordeaux",
+          "RC Lens",
+          "Montpellier",
+          "RC Strasbourg Alsace",
+          "Stade de Reims"
+        ],
+        [
+          "Stade Brestois",
+          "FC Lorient",
+          "FC Metz"
+        ],
+        [
+          "Angers SCO",
+          "Dijon FCO"
+        ],
+        [
+          "Nîmes Olympique"
+        ]
+      ],
+      "aliases": {
+        "Paris Saint-Germain": [
+          "PSG",
+          "Paris SG",
+          "Paris Saint Germain"
+        ],
+        "Lille": [
+          "LOSC",
+          "LOSC Lille",
+          "Lille OSC",
+          "Lille Metropole"
+        ],
+        "AS Monaco": [
+          "Monaco",
+          "AS Monaco FC"
+        ],
+        "Olympique de Marseille": [
+          "Marseille",
+          "OM",
+          "Olympique Marseille"
+        ],
+        "Olympique Lyonnais": [
+          "Lyon",
+          "OL"
+        ],
+        "OGC Nice": [
+          "Nice"
+        ],
+        "Stade Rennais": [
+          "Rennes",
+          "Stade Rennais FC"
+        ],
+        "Saint-Étienne": [
+          "Saint Etienne",
+          "St Etienne",
+          "AS Saint Etienne",
+          "ASSE"
+        ],
+        "FC Nantes": [
+          "Nantes"
+        ],
+        "Girondins de Bordeaux": [
+          "Bordeaux",
+          "FC Girondins de Bordeaux"
+        ],
+        "RC Lens": [
+          "Lens",
+          "Racing Club de Lens"
+        ],
+        "Montpellier": [
+          "Montpellier HSC",
+          "MHSC",
+          "Montpellier Herault"
+        ],
+        "RC Strasbourg Alsace": [
+          "Strasbourg",
+          "Racing Strasbourg",
+          "RC Strasbourg"
+        ],
+        "Stade de Reims": [
+          "Reims"
+        ],
+        "Stade Brestois": [
+          "Brest",
+          "Stade Brestois 29",
+          "SB29"
+        ],
+        "FC Lorient": [
+          "Lorient"
+        ],
+        "FC Metz": [
+          "Metz"
+        ],
+        "Angers SCO": [
+          "Angers",
+          "SCO Angers"
+        ],
+        "Dijon FCO": [
+          "Dijon",
+          "DFCO"
+        ],
+        "Nîmes Olympique": [
+          "Nimes",
+          "Nîmes",
+          "Nimes Olympique"
+        ]
+      }
+    },
+    {
+      "kind": "Country",
+      "label": "Next generation",
+      "prompt": "Name a country at the 2023 men’s U-20 World Cup.",
+      "note": "Final tournament in Argentina · Unplayed qualifiers excluded",
+      "groups": [
+        [
+          "Argentina",
+          "Uruguay",
+          "Brazil",
+          "Italy",
+          "England",
+          "France",
+          "United States",
+          "Nigeria",
+          "Israel",
+          "Colombia"
+        ],
+        [
+          "Japan",
+          "South Korea",
+          "Uzbekistan",
+          "Senegal",
+          "Ecuador",
+          "New Zealand",
+          "Tunisia"
+        ],
+        [
+          "Fiji",
+          "Slovakia",
+          "Iraq",
+          "Gambia"
+        ],
+        [
+          "Honduras",
+          "Guatemala"
+        ],
+        [
+          "Dominican Republic"
+        ]
+      ],
+      "aliases": {
+        "Argentina": [
+          "ARG"
+        ],
+        "Uruguay": [
+          "URU"
+        ],
+        "Brazil": [
+          "BRA",
+          "Brasil"
+        ],
+        "Italy": [
+          "ITA",
+          "Italia"
+        ],
+        "England": [
+          "ENG"
+        ],
+        "France": [
+          "FRA"
+        ],
+        "United States": [
+          "USA",
+          "US",
+          "U.S.A.",
+          "United States of America",
+          "America",
+          "EEUU"
+        ],
+        "Nigeria": [
+          "NGA"
+        ],
+        "Israel": [
+          "ISR"
+        ],
+        "Colombia": [
+          "COL",
+          "Columbia"
+        ],
+        "Japan": [
+          "JPN",
+          "Nippon",
+          "Nihon"
+        ],
+        "South Korea": [
+          "Korea Republic",
+          "Republic of Korea",
+          "KOR",
+          "ROK"
+        ],
+        "Uzbekistan": [
+          "UZB",
+          "O‘zbekiston",
+          "Uzbekistan Republic"
+        ],
+        "Senegal": [
+          "SEN",
+          "Sénégal"
+        ],
+        "Ecuador": [
+          "ECU"
+        ],
+        "New Zealand": [
+          "NZ",
+          "NZL",
+          "Aotearoa"
+        ],
+        "Tunisia": [
+          "TUN",
+          "Tunisie"
+        ],
+        "Fiji": [
+          "FIJ",
+          "Fiyi"
+        ],
+        "Slovakia": [
+          "SVK",
+          "Slovak Republic",
+          "Slovensko"
+        ],
+        "Iraq": [
+          "IRQ"
+        ],
+        "Gambia": [
+          "The Gambia",
+          "GAM"
+        ],
+        "Honduras": [
+          "HON"
+        ],
+        "Guatemala": [
+          "GUA"
+        ],
+        "Dominican Republic": [
+          "DOM",
+          "República Dominicana",
+          "Republica Dominicana",
+          "Dominican Rep"
+        ]
+      }
+    },
+    {
+      "kind": "Player",
+      "label": "Russia’s double scorers",
+      "prompt": "Name a player who scored 2+ goals at the 2018 men’s World Cup.",
+      "note": "Official goal credit · In-match penalties count · No own goals or shootouts",
+      "groups": [
+        [
+          "Harry Kane",
+          "Cristiano Ronaldo",
+          "Kylian Mbappé",
+          "Antoine Griezmann",
+          "Romelu Lukaku",
+          "Luka Modrić",
+          "Mohamed Salah",
+          "Eden Hazard",
+          "Edinson Cavani",
+          "Son Heung-min",
+          "Neymar",
+          "Luis Suárez"
+        ],
+        [
+          "Mario Mandžukić",
+          "Ivan Perišić",
+          "Diego Costa",
+          "Denis Cheryshev",
+          "Yerry Mina",
+          "Sergio Agüero",
+          "Philippe Coutinho"
+        ],
+        [
+          "Artem Dzyuba",
+          "Ahmed Musa",
+          "John Stones",
+          "Takashi Inui"
+        ],
+        [
+          "Mile Jedinak",
+          "Wahbi Khazri"
+        ],
+        [
+          "Andreas Granqvist"
+        ]
+      ],
+      "aliases": {
+        "Harry Kane": [
+          "Kane"
+        ],
+        "Cristiano Ronaldo": [
+          "Cristiano",
+          "CR7",
+          "Cristiano Ronaldo dos Santos Aveiro",
+          "Ronaldo"
+        ],
+        "Kylian Mbappé": [
+          "Mbappe",
+          "Mbappé",
+          "Kylian Mbappe"
+        ],
+        "Antoine Griezmann": [
+          "Griezmann",
+          "Griezman"
+        ],
+        "Romelu Lukaku": [
+          "Romelu",
+          "R Lukaku",
+          "Lukaku"
+        ],
+        "Luka Modrić": [
+          "Modric",
+          "Modrić"
+        ],
+        "Mohamed Salah": [
+          "Salah",
+          "Mo Salah",
+          "Mohammed Salah"
+        ],
+        "Eden Hazard": [
+          "Eden",
+          "E Hazard",
+          "Hazard"
+        ],
+        "Edinson Cavani": [
+          "Cavani",
+          "Edi Cavani"
+        ],
+        "Son Heung-min": [
+          "Son",
+          "Heung-min Son",
+          "Heung Min Son",
+          "Son Heung Min"
+        ],
+        "Neymar": [
+          "Neymar Jr",
+          "Neymar Junior",
+          "Neymar da Silva Santos Junior"
+        ],
+        "Luis Suárez": [
+          "Luis Suarez",
+          "Suarez",
+          "Suárez"
+        ],
+        "Mario Mandžukić": [
+          "Mandzukic",
+          "Mandžukić"
+        ],
+        "Ivan Perišić": [
+          "Perisic",
+          "Perišić"
+        ],
+        "Diego Costa": [
+          "Diego da Silva Costa"
+        ],
+        "Denis Cheryshev": [
+          "Cheryshev",
+          "Denis Tcherychev",
+          "Tscheryschew",
+          "Cheryshev Denis"
+        ],
+        "Yerry Mina": [
+          "Yerry",
+          "Yerry Fernando Mina"
+        ],
+        "Sergio Agüero": [
+          "Aguero",
+          "Agüero",
+          "Kun Aguero",
+          "Kun Agüero"
+        ],
+        "Philippe Coutinho": [
+          "Coutinho"
+        ],
+        "Artem Dzyuba": [
+          "Dzyuba",
+          "Dzuba",
+          "Dziuba",
+          "Artyom Dzyuba",
+          "Artjom Dsjuba"
+        ],
+        "Ahmed Musa": [
+          "Musa",
+          "Ahmed Mousa"
+        ],
+        "John Stones": [
+          "Stones"
+        ],
+        "Takashi Inui": [
+          "Inui",
+          "Inui Takashi"
+        ],
+        "Mile Jedinak": [
+          "Jedinak"
+        ],
+        "Wahbi Khazri": [
+          "Khazri",
+          "Wahbi Kazri"
+        ],
+        "Andreas Granqvist": [
+          "Granqvist",
+          "Granquist"
+        ]
+      }
+    }
+  ]
+}
