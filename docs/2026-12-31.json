@@ -1,0 +1,909 @@
+{
+  "date": "2026-12-31",
+  "cards": [
+    {
+      "kind": "Club",
+      "label": "The miracle season",
+      "prompt": "Name a Premier League club from Leicester’s 2015/16 title season.",
+      "note": "Men’s English top flight · Champions included",
+      "groups": [
+        [
+          "Leicester City",
+          "Arsenal",
+          "Tottenham Hotspur",
+          "Chelsea",
+          "Manchester City",
+          "Liverpool",
+          "Manchester United",
+          "Newcastle United"
+        ],
+        [
+          "Aston Villa",
+          "West Ham United",
+          "Sunderland",
+          "Everton",
+          "Swansea City",
+          "Stoke City"
+        ],
+        [
+          "AFC Bournemouth",
+          "Southampton",
+          "Crystal Palace"
+        ],
+        [
+          "Watford",
+          "Norwich City"
+        ],
+        [
+          "West Bromwich Albion"
+        ]
+      ],
+      "aliases": {
+        "Leicester City": [
+          "Leicester",
+          "LCFC",
+          "Leicster"
+        ],
+        "Arsenal": [
+          "Arsenal FC",
+          "Gunners"
+        ],
+        "Tottenham Hotspur": [
+          "Spurs",
+          "Tottenham",
+          "Tottenham Hotspurs"
+        ],
+        "Chelsea": [
+          "CFC",
+          "Chelsea FC"
+        ],
+        "Manchester City": [
+          "Man City",
+          "MCFC",
+          "ManCity"
+        ],
+        "Liverpool": [
+          "LFC",
+          "Liverpool FC"
+        ],
+        "Manchester United": [
+          "Man Utd",
+          "Man United",
+          "MUFC",
+          "Man U"
+        ],
+        "Newcastle United": [
+          "Newcastle",
+          "NUFC",
+          "Newcastle Utd"
+        ],
+        "Aston Villa": [
+          "Villa",
+          "AVFC"
+        ],
+        "West Ham United": [
+          "West Ham",
+          "WHUFC",
+          "Hammers"
+        ],
+        "Sunderland": [
+          "Sunderland AFC",
+          "Black Cats"
+        ],
+        "Everton": [
+          "Everton FC",
+          "Toffees"
+        ],
+        "Swansea City": [
+          "Swansea",
+          "Swans"
+        ],
+        "Stoke City": [
+          "Stoke",
+          "Potters"
+        ],
+        "AFC Bournemouth": [
+          "Bournemouth",
+          "Cherries"
+        ],
+        "Southampton": [
+          "Saints",
+          "Southampton FC"
+        ],
+        "Crystal Palace": [
+          "Palace",
+          "CPFC"
+        ],
+        "Watford": [
+          "Watford FC",
+          "Hornets"
+        ],
+        "Norwich City": [
+          "Norwich",
+          "Canaries"
+        ],
+        "West Bromwich Albion": [
+          "West Brom",
+          "WBA",
+          "Baggies"
+        ]
+      }
+    },
+    {
+      "kind": "Player",
+      "label": "Wembley wings",
+      "prompt": "Name a starting teammate of Messi or Rooney in the 2011 Champions League final.",
+      "note": "Men’s final · Either starting XI except Messi and Rooney",
+      "groups": [
+        [
+          "Xavi",
+          "Andrés Iniesta",
+          "David Villa",
+          "Pedro",
+          "Edwin van der Sar",
+          "Ryan Giggs",
+          "Dani Alves",
+          "Gerard Piqué"
+        ],
+        [
+          "Sergio Busquets",
+          "Rio Ferdinand",
+          "Nemanja Vidić",
+          "Éric Abidal",
+          "Javier Hernández",
+          "Víctor Valdés"
+        ],
+        [
+          "Patrice Evra",
+          "Park Ji-sung",
+          "Javier Mascherano"
+        ],
+        [
+          "Michael Carrick",
+          "Antonio Valencia"
+        ],
+        [
+          "Fábio"
+        ]
+      ],
+      "aliases": {
+        "Xavi": [
+          "Xavi Hernandez",
+          "Xavi Hernández"
+        ],
+        "Andrés Iniesta": [
+          "Iniesta",
+          "Andres Iniesta"
+        ],
+        "David Villa": [
+          "Villa",
+          "El Guaje"
+        ],
+        "Pedro": [
+          "Pedro Rodríguez",
+          "Pedro Rodriguez"
+        ],
+        "Edwin van der Sar": [
+          "Van der Sar",
+          "Vandersar",
+          "Van der Saar"
+        ],
+        "Ryan Giggs": [
+          "Giggs",
+          "Giggsy"
+        ],
+        "Dani Alves": [
+          "Alves",
+          "Daniel Alves"
+        ],
+        "Gerard Piqué": [
+          "Pique",
+          "Gerard Pique"
+        ],
+        "Sergio Busquets": [
+          "Busquets",
+          "Busi"
+        ],
+        "Rio Ferdinand": [
+          "Ferdinand",
+          "Rio"
+        ],
+        "Nemanja Vidić": [
+          "Vidic",
+          "Nemanja Vidic"
+        ],
+        "Éric Abidal": [
+          "Abidal",
+          "Eric Abidal"
+        ],
+        "Javier Hernández": [
+          "Chicharito",
+          "Javier Hernandez",
+          "Chicha"
+        ],
+        "Víctor Valdés": [
+          "Valdes",
+          "Victor Valdes"
+        ],
+        "Patrice Evra": [
+          "Evra"
+        ],
+        "Park Ji-sung": [
+          "Park",
+          "Ji Sung Park",
+          "Park Ji Sung",
+          "Ji-Sung Park"
+        ],
+        "Javier Mascherano": [
+          "Mascherano",
+          "Mascherano Javier"
+        ],
+        "Michael Carrick": [
+          "Carrick"
+        ],
+        "Antonio Valencia": [
+          "Valencia",
+          "Tony Valencia"
+        ],
+        "Fábio": [
+          "Fabio",
+          "Fabio da Silva",
+          "Fábio da Silva"
+        ]
+      }
+    },
+    {
+      "kind": "Country",
+      "label": "Summer in Russia",
+      "prompt": "Name a country that played at the 2018 men’s World Cup.",
+      "note": "Final tournament in Russia · Hosts included",
+      "groups": [
+        [
+          "Russia",
+          "France",
+          "Croatia",
+          "Belgium",
+          "England",
+          "Germany",
+          "Portugal",
+          "Argentina",
+          "Brazil",
+          "Spain",
+          "Mexico",
+          "South Korea",
+          "Uruguay",
+          "Colombia"
+        ],
+        [
+          "Japan",
+          "Iceland",
+          "Sweden",
+          "Egypt",
+          "Saudi Arabia",
+          "Nigeria",
+          "Panama",
+          "Senegal",
+          "Peru"
+        ],
+        [
+          "Switzerland",
+          "Denmark",
+          "Morocco",
+          "Australia",
+          "Poland"
+        ],
+        [
+          "Iran",
+          "Costa Rica",
+          "Serbia"
+        ],
+        [
+          "Tunisia"
+        ]
+      ],
+      "aliases": {
+        "Russia": [
+          "Rossiya",
+          "Russian Federation"
+        ],
+        "France": [
+          "FRA"
+        ],
+        "Croatia": [
+          "Hrvatska"
+        ],
+        "Belgium": [
+          "Belgique",
+          "België"
+        ],
+        "England": [
+          "ENG"
+        ],
+        "Germany": [
+          "Deutschland"
+        ],
+        "Portugal": [
+          "POR"
+        ],
+        "Argentina": [
+          "ARG"
+        ],
+        "Brazil": [
+          "Brasil"
+        ],
+        "Spain": [
+          "España",
+          "Espana"
+        ],
+        "Mexico": [
+          "México",
+          "El Tri"
+        ],
+        "South Korea": [
+          "Korea Republic",
+          "Republic of Korea",
+          "Korea",
+          "KOR"
+        ],
+        "Uruguay": [
+          "URU"
+        ],
+        "Colombia": [
+          "Columbia"
+        ],
+        "Japan": [
+          "Nippon",
+          "Nihon"
+        ],
+        "Iceland": [
+          "Ísland"
+        ],
+        "Sweden": [
+          "Sverige"
+        ],
+        "Egypt": [
+          "Misr",
+          "Masr"
+        ],
+        "Saudi Arabia": [
+          "KSA",
+          "Saudi"
+        ],
+        "Nigeria": [
+          "Super Eagles"
+        ],
+        "Panama": [
+          "Panamá"
+        ],
+        "Senegal": [
+          "Sénégal"
+        ],
+        "Peru": [
+          "Perú"
+        ],
+        "Switzerland": [
+          "Schweiz",
+          "Suisse",
+          "Svizzera"
+        ],
+        "Denmark": [
+          "Danmark"
+        ],
+        "Morocco": [
+          "Maroc",
+          "Al Maghrib"
+        ],
+        "Australia": [
+          "Socceroos",
+          "AUS"
+        ],
+        "Poland": [
+          "Polska"
+        ],
+        "Iran": [
+          "IR Iran",
+          "Islamic Republic of Iran"
+        ],
+        "Costa Rica": [
+          "CRC",
+          "Los Ticos"
+        ],
+        "Serbia": [
+          "Srbija"
+        ],
+        "Tunisia": [
+          "Tunisie",
+          "Tounes"
+        ]
+      }
+    },
+    {
+      "kind": "Club",
+      "label": "The century",
+      "prompt": "Name a La Liga club from Real Madrid’s 100-point 2011/12 season.",
+      "note": "Men’s Spanish top flight · Champions included",
+      "groups": [
+        [
+          "Real Madrid",
+          "Barcelona",
+          "Atlético Madrid",
+          "Málaga",
+          "Athletic Bilbao",
+          "Valencia",
+          "Villarreal",
+          "Levante"
+        ],
+        [
+          "Sevilla",
+          "Real Sociedad",
+          "Real Betis",
+          "Espanyol",
+          "Rayo Vallecano",
+          "Osasuna"
+        ],
+        [
+          "Mallorca",
+          "Getafe",
+          "Real Zaragoza"
+        ],
+        [
+          "Granada",
+          "Sporting Gijón"
+        ],
+        [
+          "Racing Santander"
+        ]
+      ],
+      "aliases": {
+        "Real Madrid": [
+          "Real Madrid CF",
+          "R Madrid",
+          "RM"
+        ],
+        "Barcelona": [
+          "FC Barcelona",
+          "Barça",
+          "Barca",
+          "FCB"
+        ],
+        "Atlético Madrid": [
+          "Atletico Madrid",
+          "Atlético de Madrid",
+          "Atleti"
+        ],
+        "Málaga": [
+          "Malaga",
+          "Malaga CF"
+        ],
+        "Athletic Bilbao": [
+          "Athletic Club",
+          "Bilbao",
+          "Athletic Club de Bilbao"
+        ],
+        "Valencia": [
+          "Valencia CF"
+        ],
+        "Villarreal": [
+          "Villarreal CF",
+          "Villareal"
+        ],
+        "Levante": [
+          "Levante UD"
+        ],
+        "Sevilla": [
+          "Seville",
+          "Sevilla FC"
+        ],
+        "Real Sociedad": [
+          "Sociedad",
+          "La Real"
+        ],
+        "Real Betis": [
+          "Betis",
+          "Real Betis Balompié"
+        ],
+        "Espanyol": [
+          "RCD Espanyol",
+          "Espanol"
+        ],
+        "Rayo Vallecano": [
+          "Rayo",
+          "Vallecano"
+        ],
+        "Osasuna": [
+          "CA Osasuna"
+        ],
+        "Mallorca": [
+          "RCD Mallorca",
+          "Real Mallorca"
+        ],
+        "Getafe": [
+          "Getafe CF"
+        ],
+        "Real Zaragoza": [
+          "Zaragoza"
+        ],
+        "Granada": [
+          "Granada CF"
+        ],
+        "Sporting Gijón": [
+          "Sporting de Gijón",
+          "Gijon",
+          "Sporting Gijon"
+        ],
+        "Racing Santander": [
+          "Racing de Santander",
+          "Santander",
+          "Real Racing Club"
+        ]
+      }
+    },
+    {
+      "kind": "Player",
+      "label": "Lisbon lights",
+      "prompt": "Name a starting teammate of Neymar or Lewandowski in the 2020 Champions League final.",
+      "note": "Men’s final · Either starting XI except Neymar and Lewandowski",
+      "groups": [
+        [
+          "Kylian Mbappé",
+          "Manuel Neuer",
+          "Kingsley Coman",
+          "Thiago Silva",
+          "Alphonso Davies",
+          "Joshua Kimmich",
+          "Thomas Müller",
+          "Ángel Di María"
+        ],
+        [
+          "Keylor Navas",
+          "Marquinhos",
+          "David Alaba",
+          "Thiago Alcântara",
+          "Jérôme Boateng",
+          "Serge Gnabry"
+        ],
+        [
+          "Presnel Kimpembe",
+          "Leon Goretzka",
+          "Ander Herrera"
+        ],
+        [
+          "Leandro Paredes",
+          "Juan Bernat"
+        ],
+        [
+          "Thilo Kehrer"
+        ]
+      ],
+      "aliases": {
+        "Kylian Mbappé": [
+          "Mbappe",
+          "Kylian Mbappe",
+          "Mbape"
+        ],
+        "Manuel Neuer": [
+          "Neuer"
+        ],
+        "Kingsley Coman": [
+          "Coman"
+        ],
+        "Thiago Silva": [
+          "Silva",
+          "T Silva"
+        ],
+        "Alphonso Davies": [
+          "Davies",
+          "Phonzy"
+        ],
+        "Joshua Kimmich": [
+          "Kimmich"
+        ],
+        "Thomas Müller": [
+          "Muller",
+          "Mueller",
+          "Thomas Mueller"
+        ],
+        "Ángel Di María": [
+          "Di Maria",
+          "DiMaria",
+          "Angel Di Maria"
+        ],
+        "Keylor Navas": [
+          "Navas"
+        ],
+        "Marquinhos": [
+          "Marcos Aoás Corrêa"
+        ],
+        "David Alaba": [
+          "Alaba"
+        ],
+        "Thiago Alcântara": [
+          "Alcantara",
+          "Thiago Alcantara"
+        ],
+        "Jérôme Boateng": [
+          "Boateng",
+          "Jerome Boateng"
+        ],
+        "Serge Gnabry": [
+          "Gnabry"
+        ],
+        "Presnel Kimpembe": [
+          "Kimpembe"
+        ],
+        "Leon Goretzka": [
+          "Goretzka"
+        ],
+        "Ander Herrera": [
+          "Herrera"
+        ],
+        "Leandro Paredes": [
+          "Paredes"
+        ],
+        "Juan Bernat": [
+          "Bernat"
+        ],
+        "Thilo Kehrer": [
+          "Kehrer",
+          "Kerer"
+        ]
+      }
+    },
+    {
+      "kind": "Country",
+      "label": "Delayed summer",
+      "prompt": "Name a country that played at men’s EURO 2020.",
+      "note": "Final tournament played in 2021 · All six groups count",
+      "groups": [
+        [
+          "Italy",
+          "England",
+          "Denmark",
+          "Portugal",
+          "Spain",
+          "France",
+          "Belgium",
+          "Germany",
+          "Switzerland",
+          "Netherlands"
+        ],
+        [
+          "Ukraine",
+          "Czech Republic",
+          "Croatia",
+          "Poland",
+          "Wales",
+          "Scotland",
+          "Hungary"
+        ],
+        [
+          "Turkey",
+          "North Macedonia",
+          "Finland",
+          "Austria"
+        ],
+        [
+          "Russia",
+          "Sweden"
+        ],
+        [
+          "Slovakia"
+        ]
+      ],
+      "aliases": {
+        "Italy": [
+          "Italia"
+        ],
+        "England": [
+          "ENG"
+        ],
+        "Denmark": [
+          "Danmark"
+        ],
+        "Portugal": [
+          "POR"
+        ],
+        "Spain": [
+          "España",
+          "Espana"
+        ],
+        "France": [
+          "FRA"
+        ],
+        "Belgium": [
+          "Belgique",
+          "België",
+          "Belgien"
+        ],
+        "Germany": [
+          "Deutschland",
+          "GER"
+        ],
+        "Switzerland": [
+          "Schweiz",
+          "Suisse",
+          "Svizzera"
+        ],
+        "Netherlands": [
+          "Holland",
+          "Nederland"
+        ],
+        "Ukraine": [
+          "Ukraina"
+        ],
+        "Czech Republic": [
+          "Czechia",
+          "Česko"
+        ],
+        "Croatia": [
+          "Hrvatska"
+        ],
+        "Poland": [
+          "Polska"
+        ],
+        "Wales": [
+          "Cymru"
+        ],
+        "Scotland": [
+          "Alba"
+        ],
+        "Hungary": [
+          "Magyarország"
+        ],
+        "Turkey": [
+          "Türkiye",
+          "Turkiye"
+        ],
+        "North Macedonia": [
+          "Macedonia",
+          "FYROM",
+          "Severna Makedonija"
+        ],
+        "Finland": [
+          "Suomi"
+        ],
+        "Austria": [
+          "Österreich",
+          "Oesterreich"
+        ],
+        "Russia": [
+          "Russian Federation",
+          "Rossiya"
+        ],
+        "Sweden": [
+          "Sverige"
+        ],
+        "Slovakia": [
+          "Slovensko",
+          "Slovak Republic"
+        ]
+      }
+    },
+    {
+      "kind": "Player",
+      "label": "Three goals down",
+      "prompt": "Name a player who started the 2005 Champions League final in Istanbul.",
+      "note": "Men’s final · Both starting XIs count, substitutes excluded",
+      "groups": [
+        [
+          "Steven Gerrard",
+          "Paolo Maldini",
+          "Andriy Shevchenko",
+          "Jerzy Dudek",
+          "Xabi Alonso",
+          "Kaká",
+          "Hernán Crespo",
+          "Andrea Pirlo",
+          "Jamie Carragher",
+          "Cafu"
+        ],
+        [
+          "Alessandro Nesta",
+          "Dida",
+          "Clarence Seedorf",
+          "John Arne Riise",
+          "Gennaro Gattuso",
+          "Jaap Stam"
+        ],
+        [
+          "Sami Hyypiä",
+          "Luis García",
+          "Harry Kewell"
+        ],
+        [
+          "Milan Baroš",
+          "Steve Finnan"
+        ],
+        [
+          "Djimi Traoré"
+        ]
+      ],
+      "aliases": {
+        "Steven Gerrard": [
+          "Gerrard",
+          "Stevie G",
+          "Gerrard Steven"
+        ],
+        "Paolo Maldini": [
+          "Maldini"
+        ],
+        "Andriy Shevchenko": [
+          "Shevchenko",
+          "Sheva",
+          "Andrei Shevchenko",
+          "Shevchenko Andriy"
+        ],
+        "Jerzy Dudek": [
+          "Dudek"
+        ],
+        "Xabi Alonso": [
+          "Alonso",
+          "Xabi"
+        ],
+        "Kaká": [
+          "Kaka",
+          "Ricardo Kaka"
+        ],
+        "Hernán Crespo": [
+          "Crespo",
+          "Hernan Crespo"
+        ],
+        "Andrea Pirlo": [
+          "Pirlo"
+        ],
+        "Jamie Carragher": [
+          "Carragher",
+          "Carra"
+        ],
+        "Cafu": [
+          "Cafú"
+        ],
+        "Alessandro Nesta": [
+          "Nesta"
+        ],
+        "Dida": [
+          "Nelson Dida"
+        ],
+        "Clarence Seedorf": [
+          "Seedorf"
+        ],
+        "John Arne Riise": [
+          "Riise",
+          "John Riise"
+        ],
+        "Gennaro Gattuso": [
+          "Gattuso",
+          "Rino Gattuso"
+        ],
+        "Jaap Stam": [
+          "Stam"
+        ],
+        "Sami Hyypiä": [
+          "Hyypia",
+          "Hyypiä",
+          "Sami Hyypia"
+        ],
+        "Luis García": [
+          "Garcia",
+          "Luis Garcia"
+        ],
+        "Harry Kewell": [
+          "Kewell"
+        ],
+        "Milan Baroš": [
+          "Baros",
+          "Milan Baros"
+        ],
+        "Steve Finnan": [
+          "Finnan",
+          "Stephen Finnan"
+        ],
+        "Djimi Traoré": [
+          "Traore",
+          "Djimi Traore",
+          "Jimmy Traore"
+        ]
+      }
+    }
+  ]
+}
