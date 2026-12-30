@@ -1,3 +1,4 @@
+import {verified} from './analytics.js'
 import {skipInvite} from './guest.js'
 import {createClient} from '@supabase/supabase-js'
 export function connect(session){
@@ -43,7 +44,7 @@ export function setupAccount(auth,doc){
     await auth.signInWithOtp({email:target,options:{shouldCreateUser:true}})
    if(error)throw error
    if(logout){user=null;address='';panel.close()}
-   else if(verifying){if(!data?.session)throw Error();user=data.session.user;address='';code.value='';email.value=''}
+   else if(verifying){if(!data?.session)throw Error();user=data.session.user;verified(user);address='';code.value='';email.value=''}
    else address=target
    render()
    if(address&&panel.open)code.focus()

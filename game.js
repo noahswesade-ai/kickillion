@@ -1,5 +1,5 @@
 import {skipInvite,reserveInvite} from './guest.js'
-import {trackDaily,preferences} from './analytics.js'
+import {trackDaily,preferences,action,changed,shared} from './analytics.js'
 import {xpAt,level,title,items,motif,owned,colors,rarity,paint,numberLevel,shirtsAt} from './career.js'
 import {launchDays} from './archive.js'
 import {day,number,vienna,valid} from './daily.js'
@@ -120,7 +120,7 @@ $('play').onclick=()=>{
 }
 $('again').onclick=()=>{if(state==='result'&&index<6)startRound(false)}
 $('back').onclick=()=>{stopEffects();home()}
-function previewPremium(){if(premium)return track();dialog('<div class="premiumPreview"><h3>Kickillion Premium</h3><b>$4.99 · One-time purchase</b><p>Replay today and every past Daily Kick Off as often as you like.</p><p>Earn 50% more XP on official runs, unlock a gold-framed item at every level and play ad-free.</p><p>Only your first run counts in the rankings.</p><strong>Coming soon</strong></div>')}
+function previewPremium(){if(premium)return track();action("premium_view");dialog('<div class="premiumPreview"><h3>Kickillion Premium</h3><b>$4.99 · One-time purchase</b><p>Replay today and every past Daily Kick Off as often as you like.</p><p>Earn 50% more XP on official runs, unlock a gold-framed item at every level and play ad-free.</p><p>Only your first run counts in the rankings.</p><strong>Coming soon</strong></div>')}
 $('premium').onclick=previewPremium
 for(const id of ['replayHome','replayEnd']){
  $(id).classList.toggle('locked',!premium)
@@ -145,6 +145,7 @@ const join='<button class="join" type="button" data-join>Create account</button>
 function invite(copy){return guest()?'<div class="invite"><span>'+copy+'</span>'+join+'</div>':''}
 function signup(){
  if(!guest())return
+ action("signup_open")
  skipInvite()
  $('account').dataset.join='yes'
  $('account').click()
@@ -392,6 +393,7 @@ function download(){
  link.download=cardFile.name
  link.click()
  setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+ action('result_download')
  $('feedback').textContent='Card downloaded for sharing.'
 }
 $('download').onclick=download
@@ -400,7 +402,7 @@ $('share').onclick=async()=>{
  const files=[cardFile]
  try{
   if(navigator.share&&navigator.canShare?.({files})){
-   await navigator.share({files,title:'kickillion.io',text:shareText(run)})
+   await navigator.share({files,title:'kickillion.io',text:shareText(run)});shared("card")
    return
   }
  }catch(e){if(e.name==='AbortError')return}
@@ -409,8 +411,8 @@ $('share').onclick=async()=>{
 $('textShare').onclick=async()=>{
  const text=shareText(run)
  try{
-  if(navigator.share){await navigator.share({text});return}
-  await navigator.clipboard.writeText(text)
+  if(navigator.share){await navigator.share({text});shared("text");return}
+  await navigator.clipboard.writeText(text);action("result_copy")
   $('feedback').textContent='Result copied!'
  }catch(e){
   if(e.name==='AbortError')return
@@ -446,6 +448,7 @@ function update(p){
  world.change();refreshBadge()
  if(firstLoad&&$('modal').open&&$('modal').className.includes('wardrobe'))room()
 }
+let confirmedOutfit=null
 async function rpc(args={},epoch=version){
  if(epoch!==version||!uid)return
  const {data,error}=await client.rpc('kick_career',args)
@@ -459,6 +462,9 @@ async function rpc(args={},epoch=version){
   }
   waiting('Sync failed · tap to retry');$('edition').textContent=label+' · '+(args.answers?'XP pending · reload to retry':'Career sync unavailable');return}
  if(data.banned){waiting('Account restricted');premium=false;Object.assign(profile,starter);refreshBadge();world.change();$('edition').textContent='Account restricted';return}
+ const outfit={...starter,...data.outfit}
+ if(args.loadout&&data.outfit)changed(confirmedOutfit,outfit,starter)
+ confirmedOutfit=outfit
  update(data);$('edition').textContent=label
 }
 function sync(args){
@@ -473,7 +479,7 @@ function claim(){
 function session(c,id){
  if(uid===id&&client===c)return
  const initial=!client
- version++;xpRetries=0;client=c;uid=id;premium=false;Object.assign(profile,starter);refreshBadge();world.change()
+ confirmedOutfit=null;version++;xpRetries=0;client=c;uid=id;premium=false;Object.assign(profile,starter);refreshBadge();world.change()
  $('edition').textContent=label
  if($('modal').className.includes('wardrobe'))$('modal').close()
  if(uid){waiting('Loading career…');sync({});claim()}
