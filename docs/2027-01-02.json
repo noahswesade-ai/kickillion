@@ -1,0 +1,988 @@
+{
+  "date": "2027-01-02",
+  "cards": [
+    {
+      "kind": "Player",
+      "label": "Berlin starters",
+      "prompt": "2015 Champions League final — name a player who started with or against Messi.",
+      "note": "Barcelona v Juventus · Both starting XIs except Messi · No substitutes",
+      "groups": [
+        [
+          "Neymar",
+          "Luis Suárez",
+          "Andrés Iniesta",
+          "Gianluigi Buffon",
+          "Andrea Pirlo",
+          "Paul Pogba",
+          "Dani Alves",
+          "Álvaro Morata",
+          "Gerard Piqué"
+        ],
+        [
+          "Ivan Rakitić",
+          "Sergio Busquets",
+          "Carlos Tévez",
+          "Marc-André ter Stegen",
+          "Jordi Alba",
+          "Arturo Vidal"
+        ],
+        [
+          "Leonardo Bonucci",
+          "Javier Mascherano",
+          "Patrice Evra"
+        ],
+        [
+          "Claudio Marchisio",
+          "Andrea Barzagli"
+        ],
+        [
+          "Stephan Lichtsteiner"
+        ]
+      ],
+      "aliases": {
+        "Neymar": [
+          "Neymar Jr",
+          "Neymar Junior"
+        ],
+        "Luis Suárez": [
+          "Suarez",
+          "Luisito"
+        ],
+        "Andrés Iniesta": [
+          "Iniesta",
+          "Don Andres"
+        ],
+        "Gianluigi Buffon": [
+          "Buffon",
+          "Gigi Buffon",
+          "Gigi"
+        ],
+        "Andrea Pirlo": [
+          "Pirlo"
+        ],
+        "Paul Pogba": [
+          "Pogba"
+        ],
+        "Dani Alves": [
+          "Alves",
+          "Daniel Alves"
+        ],
+        "Álvaro Morata": [
+          "Morata"
+        ],
+        "Gerard Piqué": [
+          "Pique"
+        ],
+        "Ivan Rakitić": [
+          "Rakitic"
+        ],
+        "Sergio Busquets": [
+          "Busquets",
+          "Busi"
+        ],
+        "Carlos Tévez": [
+          "Tevez",
+          "Carlitos Tevez"
+        ],
+        "Marc-André ter Stegen": [
+          "Ter Stegen",
+          "Terstegen",
+          "MATS"
+        ],
+        "Jordi Alba": [
+          "Alba"
+        ],
+        "Arturo Vidal": [
+          "Vidal"
+        ],
+        "Leonardo Bonucci": [
+          "Bonucci"
+        ],
+        "Javier Mascherano": [
+          "Mascherano",
+          "El Jefecito"
+        ],
+        "Patrice Evra": [
+          "Evra"
+        ],
+        "Claudio Marchisio": [
+          "Marchisio"
+        ],
+        "Andrea Barzagli": [
+          "Barzagli"
+        ],
+        "Stephan Lichtsteiner": [
+          "Lichtsteiner",
+          "Lichsteiner",
+          "Lichtstainer"
+        ]
+      }
+    },
+    {
+      "kind": "Country",
+      "label": "Vuvuzela summer",
+      "prompt": "2010 men’s World Cup — name a country that played in South Africa.",
+      "note": "Final tournament · Hosts included",
+      "groups": [
+        [
+          "Spain",
+          "South Africa",
+          "Netherlands",
+          "Germany",
+          "Brazil",
+          "Argentina",
+          "Uruguay",
+          "Ghana",
+          "England",
+          "Portugal",
+          "France",
+          "Italy",
+          "Mexico",
+          "United States"
+        ],
+        [
+          "Japan",
+          "North Korea",
+          "Nigeria",
+          "South Korea",
+          "Australia",
+          "New Zealand",
+          "Ivory Coast",
+          "Cameroon",
+          "Chile"
+        ],
+        [
+          "Paraguay",
+          "Switzerland",
+          "Denmark",
+          "Serbia",
+          "Algeria"
+        ],
+        [
+          "Greece",
+          "Slovakia",
+          "Honduras"
+        ],
+        [
+          "Slovenia"
+        ]
+      ],
+      "aliases": {
+        "Spain": [
+          "España",
+          "ESP"
+        ],
+        "South Africa": [
+          "RSA",
+          "Bafana Bafana"
+        ],
+        "Netherlands": [
+          "Holland",
+          "Nederland",
+          "The Netherlands",
+          "NED"
+        ],
+        "Germany": [
+          "Deutschland",
+          "GER"
+        ],
+        "Brazil": [
+          "Brasil",
+          "BRA"
+        ],
+        "Argentina": [
+          "ARG"
+        ],
+        "Uruguay": [
+          "URU"
+        ],
+        "Ghana": [
+          "GHA"
+        ],
+        "England": [
+          "ENG"
+        ],
+        "Portugal": [
+          "POR"
+        ],
+        "France": [
+          "FRA"
+        ],
+        "Italy": [
+          "Italia",
+          "ITA"
+        ],
+        "Mexico": [
+          "MEX"
+        ],
+        "United States": [
+          "USA",
+          "US",
+          "United States of America",
+          "America"
+        ],
+        "Japan": [
+          "JPN",
+          "Nippon"
+        ],
+        "North Korea": [
+          "DPR Korea",
+          "Korea DPR",
+          "PRK"
+        ],
+        "Nigeria": [
+          "NGA"
+        ],
+        "South Korea": [
+          "Korea Republic",
+          "Republic of Korea",
+          "KOR"
+        ],
+        "Australia": [
+          "AUS",
+          "Socceroos"
+        ],
+        "New Zealand": [
+          "NZ",
+          "NZL",
+          "All Whites"
+        ],
+        "Ivory Coast": [
+          "Côte d’Ivoire",
+          "Cote d Ivoire",
+          "CIV"
+        ],
+        "Cameroon": [
+          "Cameroun",
+          "CMR"
+        ],
+        "Chile": [
+          "CHI"
+        ],
+        "Paraguay": [
+          "PAR"
+        ],
+        "Switzerland": [
+          "Swiss",
+          "Schweiz",
+          "Suisse",
+          "SUI"
+        ],
+        "Denmark": [
+          "Danmark",
+          "DEN"
+        ],
+        "Serbia": [
+          "Srbija",
+          "SRB"
+        ],
+        "Algeria": [
+          "Algérie",
+          "ALG"
+        ],
+        "Greece": [
+          "Hellas",
+          "GRE"
+        ],
+        "Slovakia": [
+          "Slovensko",
+          "SVK"
+        ],
+        "Honduras": [
+          "HON"
+        ],
+        "Slovenia": [
+          "Slovenija",
+          "SVN"
+        ]
+      }
+    },
+    {
+      "kind": "Club",
+      "label": "Haaland arrives",
+      "prompt": "2022/23 — name a Premier League club in Haaland’s first season.",
+      "note": "English Premier League · All 20 clubs including his own",
+      "groups": [
+        [
+          "Manchester City",
+          "Arsenal",
+          "Manchester United",
+          "Liverpool",
+          "Chelsea",
+          "Tottenham Hotspur",
+          "Newcastle United",
+          "Leicester City"
+        ],
+        [
+          "Leeds United",
+          "Brighton & Hove Albion",
+          "Southampton",
+          "Aston Villa",
+          "Everton",
+          "Nottingham Forest"
+        ],
+        [
+          "West Ham United",
+          "AFC Bournemouth",
+          "Wolverhampton Wanderers"
+        ],
+        [
+          "Brentford",
+          "Fulham"
+        ],
+        [
+          "Crystal Palace"
+        ]
+      ],
+      "aliases": {
+        "Manchester City": [
+          "Man City",
+          "Man C",
+          "MCFC",
+          "City"
+        ],
+        "Arsenal": [
+          "Gunners",
+          "AFC Arsenal"
+        ],
+        "Manchester United": [
+          "Man Utd",
+          "Man United",
+          "Man U",
+          "MUFC"
+        ],
+        "Liverpool": [
+          "LFC"
+        ],
+        "Chelsea": [
+          "CFC"
+        ],
+        "Tottenham Hotspur": [
+          "Tottenham",
+          "Spurs",
+          "THFC"
+        ],
+        "Newcastle United": [
+          "Newcastle",
+          "Newcastle Utd",
+          "NUFC"
+        ],
+        "Leicester City": [
+          "Leicester",
+          "LCFC"
+        ],
+        "Leeds United": [
+          "Leeds",
+          "Leeds Utd",
+          "LUFC"
+        ],
+        "Brighton & Hove Albion": [
+          "Brighton",
+          "Brighton and Hove Albion",
+          "BHA"
+        ],
+        "Southampton": [
+          "Saints"
+        ],
+        "Aston Villa": [
+          "Villa",
+          "AVFC"
+        ],
+        "Everton": [
+          "Toffees",
+          "EFC"
+        ],
+        "Nottingham Forest": [
+          "Forest",
+          "Nottm Forest",
+          "Notts Forest"
+        ],
+        "West Ham United": [
+          "West Ham",
+          "West Ham Utd",
+          "Hammers",
+          "WHUFC"
+        ],
+        "AFC Bournemouth": [
+          "Bournemouth",
+          "Cherries"
+        ],
+        "Wolverhampton Wanderers": [
+          "Wolves",
+          "Wolverhampton",
+          "WWFC"
+        ],
+        "Brentford": [
+          "Bees"
+        ],
+        "Fulham": [
+          "FFC",
+          "Fulham FC"
+        ],
+        "Crystal Palace": [
+          "Palace",
+          "CPFC",
+          "Eagles"
+        ]
+      }
+    },
+    {
+      "kind": "Player",
+      "label": "Moscow rain",
+      "prompt": "2008 Champions League final — name a player Ferguson or Grant started.",
+      "note": "Manchester United v Chelsea in Moscow · Starting XIs only",
+      "groups": [
+        [
+          "Cristiano Ronaldo",
+          "John Terry",
+          "Didier Drogba",
+          "Wayne Rooney",
+          "Frank Lampard",
+          "Edwin van der Sar",
+          "Paul Scholes",
+          "Petr Čech",
+          "Rio Ferdinand",
+          "Nemanja Vidić"
+        ],
+        [
+          "Carlos Tévez",
+          "Michael Ballack",
+          "Ashley Cole",
+          "Patrice Evra",
+          "Michael Essien",
+          "Claude Makélélé"
+        ],
+        [
+          "Michael Carrick",
+          "Owen Hargreaves",
+          "Wes Brown"
+        ],
+        [
+          "Ricardo Carvalho",
+          "Joe Cole"
+        ],
+        [
+          "Florent Malouda"
+        ]
+      ],
+      "aliases": {
+        "Cristiano Ronaldo": [
+          "Ronaldo",
+          "CR7",
+          "Cristiano"
+        ],
+        "John Terry": [
+          "Terry",
+          "JT"
+        ],
+        "Didier Drogba": [
+          "Drogba"
+        ],
+        "Wayne Rooney": [
+          "Rooney",
+          "Wazza"
+        ],
+        "Frank Lampard": [
+          "Lampard",
+          "Lamps"
+        ],
+        "Edwin van der Sar": [
+          "Van der Sar",
+          "Vandersar",
+          "VDS"
+        ],
+        "Paul Scholes": [
+          "Scholes",
+          "Scholesy"
+        ],
+        "Petr Čech": [
+          "Cech",
+          "Peter Cech"
+        ],
+        "Rio Ferdinand": [
+          "Ferdinand",
+          "Rio"
+        ],
+        "Nemanja Vidić": [
+          "Vidic"
+        ],
+        "Carlos Tévez": [
+          "Tevez",
+          "Carlitos Tevez"
+        ],
+        "Michael Ballack": [
+          "Ballack"
+        ],
+        "Ashley Cole": [
+          "A Cole",
+          "Ash Cole"
+        ],
+        "Patrice Evra": [
+          "Evra"
+        ],
+        "Michael Essien": [
+          "Essien"
+        ],
+        "Claude Makélélé": [
+          "Makelele",
+          "Makalele"
+        ],
+        "Michael Carrick": [
+          "Carrick"
+        ],
+        "Owen Hargreaves": [
+          "Hargreaves"
+        ],
+        "Wes Brown": [
+          "Brown",
+          "Wesley Brown"
+        ],
+        "Ricardo Carvalho": [
+          "Carvalho"
+        ],
+        "Joe Cole": [
+          "J Cole",
+          "Joseph Cole"
+        ],
+        "Florent Malouda": [
+          "Malouda",
+          "Maluda"
+        ]
+      }
+    },
+    {
+      "kind": "Country",
+      "label": "Cameroon nights",
+      "prompt": "2021 men’s AFCON — name a country that played in Cameroon.",
+      "note": "Final tournament played in 2022 · Hosts included",
+      "groups": [
+        [
+          "Senegal",
+          "Egypt",
+          "Cameroon",
+          "Nigeria",
+          "Morocco",
+          "Ghana",
+          "Algeria",
+          "Ivory Coast",
+          "Tunisia",
+          "Burkina Faso"
+        ],
+        [
+          "Mali",
+          "Comoros",
+          "Guinea",
+          "Gabon",
+          "Cape Verde",
+          "Equatorial Guinea",
+          "Gambia"
+        ],
+        [
+          "Zimbabwe",
+          "Sudan",
+          "Sierra Leone",
+          "Ethiopia"
+        ],
+        [
+          "Guinea-Bissau",
+          "Mauritania"
+        ],
+        [
+          "Malawi"
+        ]
+      ],
+      "aliases": {
+        "Senegal": [
+          "SEN"
+        ],
+        "Egypt": [
+          "EGY",
+          "Misr"
+        ],
+        "Cameroon": [
+          "Cameroun",
+          "CMR"
+        ],
+        "Nigeria": [
+          "NGA",
+          "Super Eagles"
+        ],
+        "Morocco": [
+          "Maroc",
+          "MAR"
+        ],
+        "Ghana": [
+          "GHA",
+          "Black Stars"
+        ],
+        "Algeria": [
+          "Algérie",
+          "ALG"
+        ],
+        "Ivory Coast": [
+          "Côte d’Ivoire",
+          "Cote d Ivoire",
+          "CIV"
+        ],
+        "Tunisia": [
+          "Tunisie",
+          "TUN"
+        ],
+        "Burkina Faso": [
+          "BFA",
+          "Burkina"
+        ],
+        "Mali": [
+          "MLI"
+        ],
+        "Comoros": [
+          "Comores",
+          "COM"
+        ],
+        "Guinea": [
+          "Guinée",
+          "Guinea Conakry",
+          "GUI"
+        ],
+        "Gabon": [
+          "GAB"
+        ],
+        "Cape Verde": [
+          "Cabo Verde",
+          "CPV"
+        ],
+        "Equatorial Guinea": [
+          "Guinea Ecuatorial",
+          "Guinée équatoriale",
+          "EQG"
+        ],
+        "Gambia": [
+          "The Gambia",
+          "GAM"
+        ],
+        "Zimbabwe": [
+          "ZIM"
+        ],
+        "Sudan": [
+          "SUD"
+        ],
+        "Sierra Leone": [
+          "SLE"
+        ],
+        "Ethiopia": [
+          "ETH"
+        ],
+        "Guinea-Bissau": [
+          "Guinea Bissau",
+          "Guiné Bissau",
+          "GNB"
+        ],
+        "Mauritania": [
+          "Mauritanie",
+          "MTN"
+        ],
+        "Malawi": [
+          "MWI",
+          "Flames"
+        ]
+      }
+    },
+    {
+      "kind": "Club",
+      "label": "Second star",
+      "prompt": "2023/24 — name a Serie A club when Inter won their 20th title.",
+      "note": "Italian top flight · Champions and relegated clubs count",
+      "groups": [
+        [
+          "Inter Milan",
+          "AC Milan",
+          "Juventus",
+          "Napoli",
+          "Roma",
+          "Lazio",
+          "Atalanta",
+          "Bologna"
+        ],
+        [
+          "Fiorentina",
+          "Torino",
+          "Sassuolo",
+          "Genoa",
+          "Monza",
+          "Frosinone"
+        ],
+        [
+          "Udinese",
+          "Salernitana",
+          "Hellas Verona"
+        ],
+        [
+          "Cagliari",
+          "Lecce"
+        ],
+        [
+          "Empoli"
+        ]
+      ],
+      "aliases": {
+        "Inter Milan": [
+          "Inter",
+          "Internazionale",
+          "FC Internazionale Milano",
+          "Inter Milano"
+        ],
+        "AC Milan": [
+          "Milan",
+          "ACM"
+        ],
+        "Juventus": [
+          "Juve",
+          "Juventus Turin"
+        ],
+        "Napoli": [
+          "SSC Napoli",
+          "Naples"
+        ],
+        "Roma": [
+          "AS Roma",
+          "Rome"
+        ],
+        "Lazio": [
+          "SS Lazio"
+        ],
+        "Atalanta": [
+          "Atalanta Bergamo",
+          "Atalanta BC"
+        ],
+        "Bologna": [
+          "Bologna FC"
+        ],
+        "Fiorentina": [
+          "ACF Fiorentina",
+          "Viola"
+        ],
+        "Torino": [
+          "Torino FC",
+          "Toro"
+        ],
+        "Sassuolo": [
+          "US Sassuolo"
+        ],
+        "Genoa": [
+          "Genoa CFC"
+        ],
+        "Monza": [
+          "AC Monza"
+        ],
+        "Frosinone": [
+          "Frosinone Calcio"
+        ],
+        "Udinese": [
+          "Udinese Calcio"
+        ],
+        "Salernitana": [
+          "US Salernitana"
+        ],
+        "Hellas Verona": [
+          "Verona",
+          "Hellas"
+        ],
+        "Cagliari": [
+          "Cagliari Calcio"
+        ],
+        "Lecce": [
+          "US Lecce"
+        ],
+        "Empoli": [
+          "Empoli FC"
+        ]
+      }
+    },
+    {
+      "kind": "Player",
+      "label": "Golden shortlist",
+      "prompt": "2023 — name a player nominated for the men’s Ballon d’Or.",
+      "note": "Final 30 nominees · Main award only",
+      "groups": [
+        [
+          "Lionel Messi",
+          "Erling Haaland",
+          "Kylian Mbappé",
+          "Kevin De Bruyne",
+          "Rodri",
+          "Vinícius Júnior",
+          "Jude Bellingham",
+          "Mohamed Salah",
+          "Karim Benzema",
+          "Harry Kane",
+          "Luka Modrić",
+          "Robert Lewandowski"
+        ],
+        [
+          "Julián Álvarez",
+          "Emiliano Martínez",
+          "Victor Osimhen",
+          "Bukayo Saka",
+          "Bernardo Silva",
+          "Antoine Griezmann",
+          "İlkay Gündoğan",
+          "Lautaro Martínez",
+          "Khvicha Kvaratskhelia"
+        ],
+        [
+          "André Onana",
+          "Martin Ødegaard",
+          "Jamal Musiala",
+          "Rúben Dias",
+          "Yassine Bounou"
+        ],
+        [
+          "Kim Min-jae",
+          "Joško Gvardiol",
+          "Nicolò Barella"
+        ],
+        [
+          "Randal Kolo Muani"
+        ]
+      ],
+      "aliases": {
+        "Lionel Messi": [
+          "Messi",
+          "Leo Messi",
+          "Leo",
+          "LM10"
+        ],
+        "Erling Haaland": [
+          "Haaland",
+          "Haland",
+          "Erling Braut Haaland"
+        ],
+        "Kylian Mbappé": [
+          "Mbappe",
+          "Kylian"
+        ],
+        "Kevin De Bruyne": [
+          "De Bruyne",
+          "DeBruyne",
+          "KDB"
+        ],
+        "Rodri": [
+          "Rodrigo Hernandez",
+          "Rodrigo Hernandez Cascante"
+        ],
+        "Vinícius Júnior": [
+          "Vinicius",
+          "Vini Jr",
+          "Vini",
+          "Vinicius Jr"
+        ],
+        "Jude Bellingham": [
+          "Bellingham",
+          "Jude"
+        ],
+        "Mohamed Salah": [
+          "Salah",
+          "Mo Salah",
+          "Mohammed Salah"
+        ],
+        "Karim Benzema": [
+          "Benzema",
+          "KB9"
+        ],
+        "Harry Kane": [
+          "Kane"
+        ],
+        "Luka Modrić": [
+          "Modric"
+        ],
+        "Robert Lewandowski": [
+          "Lewandowski",
+          "Lewa"
+        ],
+        "Julián Álvarez": [
+          "Alvarez",
+          "Julian"
+        ],
+        "Emiliano Martínez": [
+          "Emi Martinez",
+          "Dibu",
+          "Dibu Martinez"
+        ],
+        "Victor Osimhen": [
+          "Osimhen",
+          "Osihmen"
+        ],
+        "Bukayo Saka": [
+          "Saka"
+        ],
+        "Bernardo Silva": [
+          "Bernardo",
+          "Silva",
+          "B Silva"
+        ],
+        "Antoine Griezmann": [
+          "Griezmann",
+          "Griezman",
+          "Grizzi"
+        ],
+        "İlkay Gündoğan": [
+          "Gundogan",
+          "Gundo",
+          "Guendogan"
+        ],
+        "Lautaro Martínez": [
+          "Lautaro",
+          "L Martinez",
+          "El Toro"
+        ],
+        "Khvicha Kvaratskhelia": [
+          "Kvaratskhelia",
+          "Kvara",
+          "Khvicha",
+          "Kvaradona"
+        ],
+        "André Onana": [
+          "Onana"
+        ],
+        "Martin Ødegaard": [
+          "Odegaard",
+          "Oedegaard",
+          "Odegard"
+        ],
+        "Jamal Musiala": [
+          "Musiala",
+          "Bambi"
+        ],
+        "Rúben Dias": [
+          "Dias",
+          "Ruben Diaz"
+        ],
+        "Yassine Bounou": [
+          "Bounou",
+          "Bono",
+          "Yassine Bono"
+        ],
+        "Kim Min-jae": [
+          "Kim",
+          "Min Jae Kim",
+          "Kim Minjae",
+          "Minjae"
+        ],
+        "Joško Gvardiol": [
+          "Gvardiol",
+          "Guardiol"
+        ],
+        "Nicolò Barella": [
+          "Barella",
+          "Nicolo"
+        ],
+        "Randal Kolo Muani": [
+          "Kolo Muani",
+          "Kolomuani",
+          "Muani",
+          "Kolo"
+        ]
+      }
+    }
+  ]
+}
