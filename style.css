@@ -388,7 +388,9 @@ h3{font-size:17px;line-height:1.5}#close{font-size:16px;padding:3px}
 @media(max-width:540px){#groundName{font-size:7px;left:4px;padding:4px;overflow-wrap:anywhere;max-width:calc(50vw - var(--mark)/2 - 7px)}}
 .match .pitchMap{width:min(100%,max(165px,calc((var(--fit) - 342px)*.81)))}
 .match .pitchMap>svg{max-height:none}
-.match p.hint{font:8px/1.3 Arcade}
+#modal.match p.hint{font:700 14px/1.35 Body,sans-serif;color:#fff8db;margin:4px auto 8px;text-wrap:balance}
+#modal.match p.hint strong{display:block;color:#eaff83;font:clamp(10px,2.7vw,12px)/1.5 Arcade,monospace}
+#modal.match .laneTap{cursor:pointer}
 @media(max-height:750px){
 .match article>:is(.percent,.scale,svg,svg+.scale+p){display:none}
 .match .pitchMap{width:min(100%,max(160px,calc((var(--fit) - 257px)*.81)))}

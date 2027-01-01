@@ -224,6 +224,7 @@ function result(){
  total+=win?.points||0
  if(state==='answer'||$('result').hidden)reveal()
  persist();finishScreen()
+ if(complete(state,run))$('ticket').onclick()
  if(practice)return
  if(index===6){trackDaily('daily_complete',number);claim()}
  history.push(win?.points||0)

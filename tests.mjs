@@ -60,6 +60,8 @@ test('round controller, retries, expiry and replay with simulated clock and rend
  }
  assert.ok(renders>300)
  storage.clear();runInNewContext(bundle.outputFiles[0].text,env);nodes.play.onclick();advance(1201)
+ nodes.modal.close=()=>{nodes.modal.open=false}
+ nodes.modal.showModal=()=>{nodes.modal.open=true}
  for(let i=0;i<7;i++){
   assert.equal(nodes.list.hidden,true)
   assert.equal(nodes.question.innerHTML,questionHTML(cards[i]))
@@ -73,8 +75,9 @@ test('round controller, retries, expiry and replay with simulated clock and rend
   if(i<6){nodes.list.onclick();assert.equal(nodes.details.innerHTML,undefined);nodes.again.onclick()}
  }
  assert.match(nodes.points.textContent,/Full time 700 pts/)
- nodes.modal.close=()=>{nodes.modal.open=false}
- nodes.modal.showModal=()=>{nodes.modal.open=true}
+ assert.equal(nodes.modal.open,true)
+ assert.match(nodes.details.innerHTML,/Tap or click any ball/)
+ nodes.modal.close()
  nodes.details.querySelector=()=>({focus(){}})
  nodes.details.querySelectorAll=()=>Array.from({length:7},()=>({focus(){},setAttribute(){}}))
  nodes.list.onclick()
