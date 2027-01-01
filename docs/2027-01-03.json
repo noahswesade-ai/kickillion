@@ -1,0 +1,994 @@
+{
+  "date": "2027-01-03",
+  "cards": [
+    {
+      "kind": "Player",
+      "label": "Cardiff kick-off",
+      "prompt": "2017 Champions League final — name a player who started with or against Cristiano Ronaldo.",
+      "note": "Juventus v Real Madrid · Exclude Ronaldo and substitutes",
+      "groups": [
+        [
+          "Sergio Ramos",
+          "Karim Benzema",
+          "Luka Modrić",
+          "Gianluigi Buffon",
+          "Toni Kroos",
+          "Marcelo",
+          "Mario Mandžukić",
+          "Paulo Dybala",
+          "Casemiro"
+        ],
+        [
+          "Giorgio Chiellini",
+          "Dani Alves",
+          "Keylor Navas",
+          "Gonzalo Higuaín",
+          "Isco",
+          "Raphaël Varane"
+        ],
+        [
+          "Dani Carvajal",
+          "Leonardo Bonucci",
+          "Sami Khedira"
+        ],
+        [
+          "Miralem Pjanić",
+          "Andrea Barzagli"
+        ],
+        [
+          "Alex Sandro"
+        ]
+      ],
+      "aliases": {
+        "Sergio Ramos": [
+          "Ramos"
+        ],
+        "Karim Benzema": [
+          "Benzema",
+          "Big Benz"
+        ],
+        "Luka Modrić": [
+          "Modric",
+          "Lukita"
+        ],
+        "Gianluigi Buffon": [
+          "Buffon",
+          "Gigi"
+        ],
+        "Toni Kroos": [
+          "Kroos"
+        ],
+        "Marcelo": [
+          "Marcelo Vieira"
+        ],
+        "Mario Mandžukić": [
+          "Mandzukic",
+          "Mandzucic"
+        ],
+        "Paulo Dybala": [
+          "Dybala",
+          "La Joya"
+        ],
+        "Casemiro": [
+          "Case",
+          "Carlos Casemiro"
+        ],
+        "Giorgio Chiellini": [
+          "Chiellini"
+        ],
+        "Dani Alves": [
+          "Alves",
+          "Daniel Alves"
+        ],
+        "Keylor Navas": [
+          "Navas",
+          "Keylor"
+        ],
+        "Gonzalo Higuaín": [
+          "Higuain",
+          "Pipita"
+        ],
+        "Isco": [
+          "Francisco Alarcon",
+          "Isco Alarcon"
+        ],
+        "Raphaël Varane": [
+          "Varane"
+        ],
+        "Dani Carvajal": [
+          "Carvajal",
+          "Daniel Carvajal"
+        ],
+        "Leonardo Bonucci": [
+          "Bonucci"
+        ],
+        "Sami Khedira": [
+          "Khedira"
+        ],
+        "Miralem Pjanić": [
+          "Pjanic",
+          "Pjanich"
+        ],
+        "Andrea Barzagli": [
+          "Barzagli"
+        ],
+        "Alex Sandro": [
+          "Sandro",
+          "Alexsandro"
+        ]
+      }
+    },
+    {
+      "kind": "Country",
+      "label": "Zidane’s farewell",
+      "prompt": "2006 men’s World Cup — name a country that played in Germany.",
+      "note": "Final tournament · Hosts included · Use the teams as entered in 2006",
+      "groups": [
+        [
+          "Italy",
+          "France",
+          "Germany",
+          "Brazil",
+          "England",
+          "Portugal",
+          "Argentina",
+          "Spain",
+          "Netherlands",
+          "Australia",
+          "Ghana",
+          "Mexico",
+          "United States",
+          "Japan"
+        ],
+        [
+          "Croatia",
+          "Sweden",
+          "Ivory Coast",
+          "Trinidad and Tobago",
+          "South Korea",
+          "Switzerland",
+          "Ukraine",
+          "Poland",
+          "Czech Republic"
+        ],
+        [
+          "Serbia and Montenegro",
+          "Ecuador",
+          "Togo",
+          "Iran",
+          "Paraguay"
+        ],
+        [
+          "Costa Rica",
+          "Saudi Arabia",
+          "Tunisia"
+        ],
+        [
+          "Angola"
+        ]
+      ],
+      "aliases": {
+        "Italy": [
+          "Italia",
+          "ITA"
+        ],
+        "France": [
+          "FRA",
+          "Les Bleus"
+        ],
+        "Germany": [
+          "Deutschland",
+          "GER",
+          "DEU"
+        ],
+        "Brazil": [
+          "Brasil",
+          "BRA"
+        ],
+        "England": [
+          "ENG"
+        ],
+        "Portugal": [
+          "POR"
+        ],
+        "Argentina": [
+          "ARG"
+        ],
+        "Spain": [
+          "Espana",
+          "ESP"
+        ],
+        "Netherlands": [
+          "Holland",
+          "Nederland",
+          "NED"
+        ],
+        "Australia": [
+          "Socceroos",
+          "AUS"
+        ],
+        "Ghana": [
+          "GHA"
+        ],
+        "Mexico": [
+          "MEX"
+        ],
+        "United States": [
+          "USA",
+          "US",
+          "United States of America",
+          "USMNT"
+        ],
+        "Japan": [
+          "JPN",
+          "Nippon"
+        ],
+        "Croatia": [
+          "Hrvatska",
+          "CRO"
+        ],
+        "Sweden": [
+          "Sverige",
+          "SWE"
+        ],
+        "Ivory Coast": [
+          "Cote d Ivoire",
+          "Cote dIvoire",
+          "CIV"
+        ],
+        "Trinidad and Tobago": [
+          "Trinidad & Tobago",
+          "Trinidad and Tobago NT",
+          "TTO",
+          "Soca Warriors"
+        ],
+        "South Korea": [
+          "Korea Republic",
+          "Republic of Korea",
+          "KOR"
+        ],
+        "Switzerland": [
+          "Schweiz",
+          "Suisse",
+          "Svizzera",
+          "SUI"
+        ],
+        "Ukraine": [
+          "Ukraina",
+          "UKR"
+        ],
+        "Poland": [
+          "Polska",
+          "POL"
+        ],
+        "Czech Republic": [
+          "Czechia",
+          "Cesko",
+          "CZE"
+        ],
+        "Serbia and Montenegro": [
+          "Serbia & Montenegro",
+          "Serbia-Montenegro",
+          "SCG",
+          "Srbija i Crna Gora"
+        ],
+        "Ecuador": [
+          "ECU"
+        ],
+        "Togo": [
+          "TOG"
+        ],
+        "Iran": [
+          "IR Iran",
+          "IRN"
+        ],
+        "Paraguay": [
+          "PAR"
+        ],
+        "Costa Rica": [
+          "CRC"
+        ],
+        "Saudi Arabia": [
+          "KSA",
+          "Saudi"
+        ],
+        "Tunisia": [
+          "TUN",
+          "Tunisie"
+        ],
+        "Angola": [
+          "ANG",
+          "Palancas Negras"
+        ]
+      }
+    },
+    {
+      "kind": "Club",
+      "label": "Conte’s crown",
+      "prompt": "2016/17 — name a Premier League club in Chelsea’s title season.",
+      "note": "English top flight · All 20 clubs including relegated teams",
+      "groups": [
+        [
+          "Chelsea",
+          "Manchester United",
+          "Manchester City",
+          "Liverpool",
+          "Arsenal",
+          "Tottenham Hotspur",
+          "Leicester City",
+          "Everton"
+        ],
+        [
+          "West Ham United",
+          "Southampton",
+          "Sunderland",
+          "Stoke City",
+          "Crystal Palace",
+          "Bournemouth"
+        ],
+        [
+          "Swansea City",
+          "Burnley",
+          "Watford"
+        ],
+        [
+          "West Bromwich Albion",
+          "Hull City"
+        ],
+        [
+          "Middlesbrough"
+        ]
+      ],
+      "aliases": {
+        "Chelsea": [
+          "Chelsea FC",
+          "CFC",
+          "The Blues"
+        ],
+        "Manchester United": [
+          "Man United",
+          "Man Utd",
+          "Man U",
+          "ManUnited",
+          "MUFC",
+          "Red Devils"
+        ],
+        "Manchester City": [
+          "Man City",
+          "ManCity",
+          "MCFC",
+          "City"
+        ],
+        "Liverpool": [
+          "Liverpool FC",
+          "LFC",
+          "Reds"
+        ],
+        "Arsenal": [
+          "Arsenal FC",
+          "The Gunners",
+          "Gunners"
+        ],
+        "Tottenham Hotspur": [
+          "Spurs",
+          "Tottenham",
+          "Tottenham Hotspurs",
+          "THFC"
+        ],
+        "Leicester City": [
+          "Leicester",
+          "LCFC",
+          "Foxes"
+        ],
+        "Everton": [
+          "Everton FC",
+          "Toffees"
+        ],
+        "West Ham United": [
+          "West Ham",
+          "West Ham Utd",
+          "WHUFC",
+          "Hammers"
+        ],
+        "Southampton": [
+          "Saints",
+          "Southampton FC"
+        ],
+        "Sunderland": [
+          "Sunderland AFC",
+          "Black Cats"
+        ],
+        "Stoke City": [
+          "Stoke",
+          "Potters"
+        ],
+        "Crystal Palace": [
+          "Palace",
+          "CPFC",
+          "Eagles"
+        ],
+        "Bournemouth": [
+          "AFC Bournemouth",
+          "Cherries"
+        ],
+        "Swansea City": [
+          "Swansea",
+          "Swans"
+        ],
+        "Burnley": [
+          "Burnley FC",
+          "Clarets"
+        ],
+        "Watford": [
+          "Watford FC",
+          "Hornets"
+        ],
+        "West Bromwich Albion": [
+          "West Brom",
+          "WBA",
+          "Baggies",
+          "West Bromwich"
+        ],
+        "Hull City": [
+          "Hull",
+          "Tigers"
+        ],
+        "Middlesbrough": [
+          "Boro",
+          "Middlesborough",
+          "Middlesboro",
+          "Middlesbrough FC"
+        ]
+      }
+    },
+    {
+      "kind": "Player",
+      "label": "Berlin showdown",
+      "prompt": "EURO 2024 — name a player who started the men’s final.",
+      "note": "Spain v England · Starting XIs only",
+      "groups": [
+        [
+          "Lamine Yamal",
+          "Jude Bellingham",
+          "Harry Kane",
+          "Nico Williams",
+          "Bukayo Saka",
+          "Rodri",
+          "Phil Foden",
+          "Dani Olmo",
+          "Álvaro Morata",
+          "Declan Rice"
+        ],
+        [
+          "Marc Cucurella",
+          "Jordan Pickford",
+          "Dani Carvajal",
+          "Kyle Walker",
+          "Kobbie Mainoo",
+          "John Stones"
+        ],
+        [
+          "Luke Shaw",
+          "Unai Simón",
+          "Fabián Ruiz"
+        ],
+        [
+          "Marc Guéhi",
+          "Aymeric Laporte"
+        ],
+        [
+          "Robin Le Normand"
+        ]
+      ],
+      "aliases": {
+        "Lamine Yamal": [
+          "Yamal",
+          "Lamine",
+          "Lamin Yamal"
+        ],
+        "Jude Bellingham": [
+          "Bellingham",
+          "Jude"
+        ],
+        "Harry Kane": [
+          "Kane"
+        ],
+        "Nico Williams": [
+          "Williams",
+          "Nico",
+          "Nicholas Williams"
+        ],
+        "Bukayo Saka": [
+          "Saka",
+          "Starboy"
+        ],
+        "Rodri": [
+          "Rodrigo Hernandez",
+          "Rodri Hernandez"
+        ],
+        "Phil Foden": [
+          "Foden"
+        ],
+        "Dani Olmo": [
+          "Olmo"
+        ],
+        "Álvaro Morata": [
+          "Morata"
+        ],
+        "Declan Rice": [
+          "Rice"
+        ],
+        "Marc Cucurella": [
+          "Cucurella",
+          "Cucu",
+          "Cucurela"
+        ],
+        "Jordan Pickford": [
+          "Pickford"
+        ],
+        "Dani Carvajal": [
+          "Carvajal",
+          "Daniel Carvajal"
+        ],
+        "Kyle Walker": [
+          "Walker"
+        ],
+        "Kobbie Mainoo": [
+          "Mainoo",
+          "Kobe Mainoo"
+        ],
+        "John Stones": [
+          "Stones"
+        ],
+        "Luke Shaw": [
+          "Shaw"
+        ],
+        "Unai Simón": [
+          "Simon",
+          "Unai Simon Mendibil"
+        ],
+        "Fabián Ruiz": [
+          "Ruiz",
+          "Fabian"
+        ],
+        "Marc Guéhi": [
+          "Guehi",
+          "Geuhi"
+        ],
+        "Aymeric Laporte": [
+          "Laporte"
+        ],
+        "Robin Le Normand": [
+          "Le Normand",
+          "Lenormand",
+          "Normand",
+          "Robin Lenormand"
+        ]
+      }
+    },
+    {
+      "kind": "Club",
+      "label": "Spanish twenty",
+      "prompt": "2021/22 — name a La Liga club in Real Madrid’s title season.",
+      "note": "Spanish top flight · All 20 clubs including relegated teams",
+      "groups": [
+        [
+          "Real Madrid",
+          "Barcelona",
+          "Atlético Madrid",
+          "Sevilla",
+          "Valencia",
+          "Villarreal",
+          "Real Betis",
+          "Real Sociedad"
+        ],
+        [
+          "Athletic Bilbao",
+          "Espanyol",
+          "Celta Vigo",
+          "Getafe",
+          "Mallorca",
+          "Osasuna"
+        ],
+        [
+          "Rayo Vallecano",
+          "Granada",
+          "Cádiz"
+        ],
+        [
+          "Levante",
+          "Alavés"
+        ],
+        [
+          "Elche"
+        ]
+      ],
+      "aliases": {
+        "Real Madrid": [
+          "Real Madrid CF",
+          "Madrid",
+          "Los Blancos"
+        ],
+        "Barcelona": [
+          "FC Barcelona",
+          "Barca",
+          "FCB",
+          "Blaugrana"
+        ],
+        "Atlético Madrid": [
+          "Atletico de Madrid",
+          "Atleti",
+          "Atletico",
+          "ATM"
+        ],
+        "Sevilla": [
+          "Sevilla FC",
+          "Seville"
+        ],
+        "Valencia": [
+          "Valencia CF"
+        ],
+        "Villarreal": [
+          "Villarreal CF",
+          "Villareal",
+          "Yellow Submarine"
+        ],
+        "Real Betis": [
+          "Betis",
+          "Real Betis Balompie"
+        ],
+        "Real Sociedad": [
+          "Sociedad",
+          "La Real",
+          "Real Sociedad de Futbol"
+        ],
+        "Athletic Bilbao": [
+          "Athletic Club",
+          "Athletic",
+          "Bilbao",
+          "Athletic de Bilbao"
+        ],
+        "Espanyol": [
+          "RCD Espanyol",
+          "Espanol",
+          "Espanyol Barcelona"
+        ],
+        "Celta Vigo": [
+          "Celta",
+          "RC Celta",
+          "Celta de Vigo",
+          "RC Celta de Vigo"
+        ],
+        "Getafe": [
+          "Getafe CF"
+        ],
+        "Mallorca": [
+          "RCD Mallorca",
+          "Real Mallorca"
+        ],
+        "Osasuna": [
+          "CA Osasuna"
+        ],
+        "Rayo Vallecano": [
+          "Rayo",
+          "Vallecano",
+          "Rayo Vallecano de Madrid"
+        ],
+        "Granada": [
+          "Granada CF"
+        ],
+        "Cádiz": [
+          "Cadiz CF"
+        ],
+        "Levante": [
+          "Levante UD"
+        ],
+        "Alavés": [
+          "Deportivo Alaves",
+          "Depor Alaves"
+        ],
+        "Elche": [
+          "Elche CF"
+        ]
+      }
+    },
+    {
+      "kind": "Player",
+      "label": "All-German Wembley",
+      "prompt": "2013 Champions League final — name a player Klopp or Heynckes started.",
+      "note": "Dortmund v Bayern · Starting XIs only",
+      "groups": [
+        [
+          "Arjen Robben",
+          "Robert Lewandowski",
+          "Marco Reus",
+          "Franck Ribéry",
+          "Manuel Neuer",
+          "Thomas Müller",
+          "Philipp Lahm",
+          "Bastian Schweinsteiger",
+          "Mats Hummels",
+          "Mario Mandžukić"
+        ],
+        [
+          "İlkay Gündoğan",
+          "David Alaba",
+          "Jérôme Boateng",
+          "Roman Weidenfeller",
+          "Dante",
+          "Jakub Błaszczykowski"
+        ],
+        [
+          "Javi Martínez",
+          "Łukasz Piszczek",
+          "Kevin Großkreutz"
+        ],
+        [
+          "Neven Subotić",
+          "Marcel Schmelzer"
+        ],
+        [
+          "Sven Bender"
+        ]
+      ],
+      "aliases": {
+        "Arjen Robben": [
+          "Robben"
+        ],
+        "Robert Lewandowski": [
+          "Lewandowski",
+          "Lewa",
+          "Lewy"
+        ],
+        "Marco Reus": [
+          "Reus"
+        ],
+        "Franck Ribéry": [
+          "Ribery",
+          "Frank Ribery"
+        ],
+        "Manuel Neuer": [
+          "Neuer"
+        ],
+        "Thomas Müller": [
+          "Muller",
+          "Mueller"
+        ],
+        "Philipp Lahm": [
+          "Lahm",
+          "Philip Lahm"
+        ],
+        "Bastian Schweinsteiger": [
+          "Schweinsteiger",
+          "Schweini"
+        ],
+        "Mats Hummels": [
+          "Hummels"
+        ],
+        "Mario Mandžukić": [
+          "Mandzukic",
+          "Mandzucic"
+        ],
+        "İlkay Gündoğan": [
+          "Gundogan",
+          "Guendogan",
+          "Gundo"
+        ],
+        "David Alaba": [
+          "Alaba"
+        ],
+        "Jérôme Boateng": [
+          "Boateng"
+        ],
+        "Roman Weidenfeller": [
+          "Weidenfeller",
+          "Weidenfeler"
+        ],
+        "Dante": [
+          "Dante Bonfim"
+        ],
+        "Jakub Błaszczykowski": [
+          "Blaszczykowski",
+          "Kuba",
+          "Kuba Blaszczykowski",
+          "Blasczykowski"
+        ],
+        "Javi Martínez": [
+          "Martinez",
+          "Javier Martinez"
+        ],
+        "Łukasz Piszczek": [
+          "Piszczek",
+          "Pischek"
+        ],
+        "Kevin Großkreutz": [
+          "Grosskreutz",
+          "Grosskreuz",
+          "Kevin Grosskreutz"
+        ],
+        "Neven Subotić": [
+          "Subotic"
+        ],
+        "Marcel Schmelzer": [
+          "Schmelzer"
+        ],
+        "Sven Bender": [
+          "S Bender",
+          "SvenBender"
+        ]
+      }
+    },
+    {
+      "kind": "Player",
+      "label": "Benzema’s year",
+      "prompt": "2022 — name a player nominated for the men’s Ballon d’Or.",
+      "note": "All 30 nominees · Zero votes still count",
+      "groups": [
+        [
+          "Karim Benzema",
+          "Kylian Mbappé",
+          "Cristiano Ronaldo",
+          "Erling Haaland",
+          "Mohamed Salah",
+          "Kevin De Bruyne",
+          "Sadio Mané",
+          "Robert Lewandowski",
+          "Vinícius Júnior",
+          "Luka Modrić",
+          "Thibaut Courtois",
+          "Harry Kane"
+        ],
+        [
+          "Virgil van Dijk",
+          "Son Heung-min",
+          "Phil Foden",
+          "Trent Alexander-Arnold",
+          "Casemiro",
+          "Bernardo Silva",
+          "Rafael Leão",
+          "Joshua Kimmich",
+          "Riyad Mahrez"
+        ],
+        [
+          "Darwin Núñez",
+          "Antonio Rüdiger",
+          "João Cancelo",
+          "Luis Díaz",
+          "Dušan Vlahović"
+        ],
+        [
+          "Christopher Nkunku",
+          "Fabinho",
+          "Mike Maignan"
+        ],
+        [
+          "Sébastien Haller"
+        ]
+      ],
+      "aliases": {
+        "Karim Benzema": [
+          "Benzema",
+          "Big Benz"
+        ],
+        "Kylian Mbappé": [
+          "Mbappe",
+          "Kiki"
+        ],
+        "Cristiano Ronaldo": [
+          "Ronaldo",
+          "CR7",
+          "Cristiano"
+        ],
+        "Erling Haaland": [
+          "Haaland",
+          "Haland"
+        ],
+        "Mohamed Salah": [
+          "Salah",
+          "Mo Salah"
+        ],
+        "Kevin De Bruyne": [
+          "De Bruyne",
+          "DeBruyne",
+          "KDB"
+        ],
+        "Sadio Mané": [
+          "Mane"
+        ],
+        "Robert Lewandowski": [
+          "Lewandowski",
+          "Lewa",
+          "Lewy"
+        ],
+        "Vinícius Júnior": [
+          "Vinicius",
+          "Vini",
+          "Vini Jr",
+          "Vinicius Jr"
+        ],
+        "Luka Modrić": [
+          "Modric",
+          "Lukita"
+        ],
+        "Thibaut Courtois": [
+          "Courtois",
+          "Courtoise"
+        ],
+        "Harry Kane": [
+          "Kane"
+        ],
+        "Virgil van Dijk": [
+          "Van Dijk",
+          "VVD",
+          "Van Dyke",
+          "Virgil"
+        ],
+        "Son Heung-min": [
+          "Son",
+          "Heung Min Son",
+          "Sonny"
+        ],
+        "Phil Foden": [
+          "Foden"
+        ],
+        "Trent Alexander-Arnold": [
+          "Alexander Arnold",
+          "Trent",
+          "TAA",
+          "Trent AA"
+        ],
+        "Casemiro": [
+          "Case",
+          "Carlos Casemiro"
+        ],
+        "Bernardo Silva": [
+          "Bernardo",
+          "B Silva"
+        ],
+        "Rafael Leão": [
+          "Leao",
+          "Rafa Leao"
+        ],
+        "Joshua Kimmich": [
+          "Kimmich"
+        ],
+        "Riyad Mahrez": [
+          "Mahrez"
+        ],
+        "Darwin Núñez": [
+          "Nunez",
+          "Darwin"
+        ],
+        "Antonio Rüdiger": [
+          "Rudiger",
+          "Ruediger"
+        ],
+        "João Cancelo": [
+          "Cancelo"
+        ],
+        "Luis Díaz": [
+          "Diaz",
+          "Lucho Diaz"
+        ],
+        "Dušan Vlahović": [
+          "Vlahovic",
+          "Vlahovich"
+        ],
+        "Christopher Nkunku": [
+          "Nkunku"
+        ],
+        "Fabinho": [
+          "Fabio Tavares"
+        ],
+        "Mike Maignan": [
+          "Maignan",
+          "Magic Mike"
+        ],
+        "Sébastien Haller": [
+          "Haller",
+          "Sebastian Haller"
+        ]
+      }
+    }
+  ]
+}
